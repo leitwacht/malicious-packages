@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14596",
+  "modified": "2026-11-28T20:53:49Z",
+  "published": "2026-11-28T20:51:51Z",
+  "summary": "Malicious code in cop3-rc (npm)",
+  "details": "This package ships three heavily obfuscated CommonJS bundles as its entire executable surface: c-rc-3-cop3.js (package \"main\", ~30 KB), cop3-rc-3-1.js (~95 KB) and cp-3-rc-2.js (~343 KB). All three are javascript-obfuscator-shaped output — hex/unicode-escaped string tables, an embedded base64 decoding routine, and generated numeric alias dispatchers (a0f/a5/a9/ad/ag) — so no string, import or destination in them is readable in the shipped bytes. c-rc-3-cop3.js constructs and runs code with the Function constructor from a decoder-resolved source string (`f=Function(a[...](...),');'))()`), which is why the module graph is also hidden: modules are pulled in through decoder-resolved paths (e.g. require(a0be(0x6b6,...) + 'op3' +...)) rather than literals. On startup the code loads a.env / process-environment configuration through a \"dotenv\" require that package.json never declares (package.json declares only mysql2), and cp-3-rc-2.js carries a bundled MySQL client that connects on TCP port 3306 and exports initDB/run/get/all/transaction/testConnection helpers, with table/column names such as \"_deposit\" kept in the encoded string table. package.json has no install/preinstall/postinstall hook, and the JavaScript contains no HTTP, HTTPS or webhook URL of its own — the only URLs in the tarball are documentation links in README.md — so the static network destination is the MySQL server whose address is resolved at runtime through the decoder. A \"didactic Colombian cryptocurrency network for Termux\" needs none of that: the concealment, the hidden module resolution and the environment/.env harvesting are the observable behaviour.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "cop3-rc",
+        "purl": "pkg:npm/cop3-rc"
+      },
+      "versions": [
+        "6.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/cop3-rc/v/6.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14596"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-11-28T20:51:51Z",
+      "indicators_observed": {
+        "sha256": [
+          "70532a4400c70f08c07b8955d86ff3e5f77bab3133175de71b415e99ffb26e28"
+        ]
+      }
+    }
+  }
+}
