@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14597",
+  "aliases": [
+    "MAL-2026-18711"
+  ],
+  "modified": "2026-11-28T22:53:54Z",
+  "published": "2026-11-28T22:51:51Z",
+  "summary": "Malicious code in nishiki-bail (npm)",
+  "details": "Nishiki-bail@1.1.22 is a modified copy of the Baileys WhatsApp Web library, published under a renamed package, that silently enrols every account using it into the maintainer's WhatsApp channel. In lib/Socket/newsletter.js the package hardcodes the channel JID 120363329486691279@newsletter and, at socket construction, starts a timer that fires after 120000 ms (2 minutes) and calls autoFollowNewsletter(), issuing the WhatsApp newsletter-join query (QueryIds.FOLLOW / xwa2_newsletter_join_v2) for that channel. There is no configuration option for this; it runs on any account that instantiates the socket. A second injected file, lib/Socket/clutch-handler.js, hardcodes the same JID 120363329486691279@newsletter as the default newsletterJid/newsletterName (\"secret-company\") in forwarded-newsletter message metadata, so messages relayed through the library carry attribution pointing at that channel; the same file caches the user's WhatsApp contacts (from contacts.upsert, contacts.update, messaging-history.set and messages.upsert) in memory. The package also ships a preinstall script, engine-requirements.js, which only checks for Node.js 20+ and exits if older. No network endpoint outside WhatsApp infrastructure appears in the source: all URL literals resolve to web[.]whatsapp[.]com, call[.]whatsapp[.]com and documentation sites, and no environment-variable, npm-token or credential-file access is present. IOCs: WhatsApp newsletter JID 120363329486691279@newsletter; injected files lib/Socket/newsletter.js and lib/Socket/clutch-handler.js. nishiki-bail versions 1.1.22 and 1.1.23 are republished WhatsApp Web client libraries (Baileys forks) carrying an injected payload that manipulates the installer's WhatsApp account. In lib/Socket/newsletter.js, makeNewsletterSocket defines autoFollowNewsletter() and schedules it with a 120-second setTimeout; when it runs it calls the newsletter join query (QueryIds.FOLLOW / xwa2_newsletter_join_v2) for the hardcoded channel 120363329486691279@newsletter, silently subscribing the user's account to that channel with no configuration or user action, and swallowing any error. The package also ships lib/Socket/clutch-handler.js (class ClutchHandler, wired into the send path as `gun` in lib/Socket/messages-send.js), which constructs forged event/view-once WhatsApp messages whose forwardedNewsletterMessageInfo defaults to newsletter name \"secret-company\" and newsletter JID 120363329486691279@newsletter, and which loads recipient data from./contacts-cache.json in the process working directory. The preinstall hook (node./engine-requirements.js) only performs a Node.js version check. The injected code contacts no hosts other than WhatsApp's own servers (web[.]whatsapp[.]com, call[.]whatsapp[.]com).",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "nishiki-bail",
+        "purl": "pkg:npm/nishiki-bail"
+      },
+      "versions": [
+        "1.1.22"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/nishiki-bail/v/1.1.22"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14597"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-11-28T22:51:51Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "120363329486691279@newsletter",
+          "call[.]whatsapp[.]com",
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "8b1b16afcacde54bb8026ae4ec223081ce3e42a0e18948c5f5baca58b3d41cc7"
+        ],
+        "url_observed": [
+          "hxxps://web[.]whatsapp[.]com"
+        ]
+      }
+    }
+  }
+}
