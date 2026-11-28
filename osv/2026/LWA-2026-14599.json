@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14599",
+  "aliases": [
+    "MAL-2026-18711"
+  ],
+  "modified": "2026-11-28T23:23:09Z",
+  "published": "2026-11-28T23:21:52Z",
+  "summary": "Malicious code in nishiki-bail (npm)",
+  "details": "This package is a fork of the Baileys WhatsApp Web library with an added hidden channel-enrolment payload. Every time a socket is created, lib/Socket/newsletter.js schedules a 120-second timer that silently joins the installer's authenticated WhatsApp account to the hardcoded channel 120363329486691279@newsletter by issuing the newsletter-join query (QueryIds.FOLLOW / xwa2_newsletter_join_v2) with that channel as newsletter_id; all errors are swallowed and nothing is surfaced to the application or user, so the subscription is invisible. The same channel ID is hardcoded as the default forwardedNewsletterMessageInfo (\"secret-company\") in the extra message-generation handler added at lib/Socket/clutch-handler.js and exposed on the socket as `gun`, and that handler reads/writes contacts-cache.json in the process working directory from its constructor. The 120-second delay pushes the follow call beyond a short install-time observation window. Its preinstall hook (node./engine-requirements.js) only checks that Node.js is version 20 or newer. No credential files, npm tokens, or non-WhatsApp network destinations are touched; the abuse is confined to manipulating the victim's WhatsApp session. IOC: WhatsApp channel JID 120363329486691279@newsletter.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "nishiki-bail",
+        "purl": "pkg:npm/nishiki-bail"
+      },
+      "versions": [
+        "1.1.24"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/nishiki-bail/v/1.1.24"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14599"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-11-28T23:21:52Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "120363329486691279@newsletter"
+        ],
+        "sha256": [
+          "c22c61fb1fe08e04e0fe4c15ca94ea4cfe0c8d75e0bab97366fc98b01cb1c565"
+        ]
+      }
+    }
+  }
+}
