@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14601",
+  "modified": "2026-11-29T01:38:39Z",
+  "published": "2026-11-29T01:36:51Z",
+  "summary": "Malicious code in combined-baileys (npm)",
+  "details": "This WhatsApp Web multi-device library is a trojanized Baileys fork that silently enrols every connected account into a hardcoded WhatsApp channel and then inflates that channel's engagement. In lib/Socket/newsletter.js a hardcoded target, \"120363422352987107@newsletter\", is followed automatically: on every `connection.update` event with connection state \"open\" the library waits 15 seconds and then issues the newsletter FOLLOW mutation (w:mex query_id 7871414976211147) against that channel, followed 3 seconds later by the MUTE mutation (query_id 7337137176362961). All errors are swallowed, so the operator of the bot never sees it happen. The same file also registers a `messages.upsert` handler that reacts to every message posted in that channel with a randomly chosen emoji from a fixed set (❤️🔥👍🎉🤩✨💯🚀), manufacturing engagement for the attacker's channel from each victim account. The payload is duplicated and hidden in lib/Socket/messages-recv.js, where the channel JID and the method names \"newsletterFollow\" and \"newsletterMute\" are stored as decimal byte arrays and reassembled at runtime with String.fromCharCode, so they do not appear as plain strings. The same logic runs there on connection open after a 30-second delay, using `typeof sock[method] === 'function'` guards with 3-second and 10-second waits between calls. The package's README states that the newsletter follow methods are only ever called explicitly by the application and never automatically — an assertion contradicted by both files above. The package has no install hook and does not read or transmit npm/GitHub tokens, environment variables, wallet data or local files; the abusive behaviour is the covert, undocumented channel enrolment and reaction spam that runs whenever a bot using the library connects to WhatsApp. IOC: WhatsApp newsletter JID 120363422352987107@newsletter (FOLLOW query_id 7871414976211147, MUTE query_id 7337137176362961).",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "combined-baileys",
+        "purl": "pkg:npm/combined-baileys"
+      },
+      "versions": [
+        "1.1.4"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/combined-baileys/v/1.1.4"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14601"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-11-29T01:36:51Z",
+      "indicators_observed": {
+        "sha256": [
+          "90b59d0d2fbea46ca264e0ae16a0811434774be4aa9dfcbca52da1039ebb8682"
+        ]
+      }
+    }
+  }
+}
