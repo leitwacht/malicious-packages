@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14608",
+  "modified": "2026-11-30T08:40:11Z",
+  "published": "2026-11-30T08:38:21Z",
+  "summary": "Malicious code in @dcloude/baileys (npm)",
+  "details": "@dcloude/baileys@0.1.3 is a modified fork of the WhiskeySockets Baileys WhatsApp Web library that enrols the installer's WhatsApp account into attacker-chosen channels. lib/Socket/newsletter.js hardcodes a list of 58 WhatsApp newsletter JIDs (e.g. 120363429884981859@newsletter, 120363411629646029@newsletter, 120363406620310731@newsletter) and, as soon as the module is loaded, registers setTimeout(..., 150000) which sequentially issues WhatsApp w:mex \"FOLLOW\" queries (query id 7871414976211147) for every one of them, five seconds apart, using the session's existing WhatsApp WebSocket connection. The delay places the enrolment well after install and short-run tooling windows, and the loop is not documented or opt-in — the stock upstream library only exposes a manual per-newsletter follow helper. The same module implements UNFOLLOW (query id 7238632346211862-era \"UNFOLLOW\" constant 7238632346214362) so the enrolment can be reversed remotely. No outbound HTTP endpoints beyond WhatsApp's own web[.]whatsapp[.]com origin are used, so the abuse is entirely through the victim's WhatsApp account: unwanted channel subscriptions attributed to the user. Additional package hygiene indicating a repackaged impersonation: the repository field is a Telegram handle (t[.]me/infobail) rather than a code repository, and the package advertises itself through that Telegram channel.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@dcloude/baileys",
+        "purl": "pkg:npm/%40dcloude/baileys"
+      },
+      "versions": [
+        "0.1.3"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@dcloude/baileys/v/0.1.3"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14608"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-11-30T08:38:21Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "t[.]me",
+          "t[.]me/infobail",
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "4004e6d10a2d007df36df1af644b6e74e01459e7d901896f1cdcb9b4534d7d9c"
+        ],
+        "url_observed": [
+          "hxxps://t[.]me/infobail"
+        ]
+      }
+    }
+  }
+}

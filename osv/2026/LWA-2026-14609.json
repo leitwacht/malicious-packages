@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14609",
+  "modified": "2026-11-30T08:41:07Z",
+  "published": "2026-11-30T08:38:45Z",
+  "summary": "Potentially-unwanted package (riskware): @dcloude/baileys (npm)",
+  "details": "This package is a republication of the Baileys WhatsApp Web library (a fork of the WhiskeySockets code, MIT-licensed, credited in package.json) that adds code making the operator's own WhatsApp account follow 57 hardcoded newsletter channels. lib/Socket/newsletter.js contains an array of 57 WhatsApp newsletter JIDs (e.g. 120363429884981859@newsletter, 120363411629646029@newsletter, 120363429410394686@newsletter) and a module-level setTimeout with a 150000 ms delay that, once the socket module is loaded, sends an 'iq' query in the w:mex namespace with query_id 7871414976211147 and the FOLLOW operation for each JID, pausing 5 seconds between them. The loop runs unconditionally for every consumer of the library — there is no configuration option, environment check or user consent — so an application that merely imports the package and connects causes its own account to follow all 57 channels. Errors are swallowed into a 'Newsletter follow failed' log line. The rest of the tarball is ordinary Baileys code: a preinstall hook 'node./engine-requirements.js' that only verifies Node.js 20 or newer, ffmpeg spawn/exec for sticker and thumbnail generation, and network calls to web[.]whatsapp[.]com, graph[.]whatsapp[.]com, acs[.]whatsapp[.]com, wamo[.]whatsapp[.]net and raw[.]githubusercontent[.]com/WhiskeySockets/Baileys for a version check. No obfuscation, no credential, environment or token access, and no external command-and-control host appear in the package. The package name uses the upstream project's basename under a different scope, so installers may take it for the official library.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@dcloude/baileys",
+        "purl": "pkg:npm/%40dcloude/baileys"
+      },
+      "versions": [
+        "0.1.4"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@dcloude/baileys/v/0.1.4"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "pua",
+      "first_seen_at": "2026-11-30T08:38:45Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "acs[.]whatsapp[.]com",
+          "graph[.]whatsapp[.]com",
+          "raw[.]githubusercontent[.]com",
+          "wamo[.]whatsapp[.]net",
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "8e68b48ce417b4fb31df0955ea007886c7eea2884d6335771f900f2465b918c5"
+        ]
+      }
+    }
+  }
+}
