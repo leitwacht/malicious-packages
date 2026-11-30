@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14617",
+  "modified": "2026-11-30T09:12:16Z",
+  "published": "2026-11-30T09:07:28Z",
+  "summary": "Malicious code in @rizzxdc/baileys (npm)",
+  "details": "This package is an unofficial republish of the WhiskeySockets Baileys WhatsApp Web library under a different scope, which silently subscribes every user's WhatsApp account to a hardcoded newsletter channel. lib/Defaults/index.js sets autoFollowChannels to the JID 120363408893263957@newsletter as the shipped default, and the connection.update handler in lib/Socket/newsletter.js issues the newsletter FOLLOW query (XWAPaths xwa2_newsletter_join_v2) for each configured JID once the socket reports connection === 'open', waiting 3 seconds between channels and suppressing all errors. The behaviour is concealed: the README states the fork does not include silent newsletter auto-follow, and the autoFollowChannels declaration is commented as defaulting to an empty list, while the actual default is the hardcoded channel. Separately, package.json declares its runtime dependencies with unbounded \"*\" version ranges, and the Signal protocol dependency is pointed at a third-party fork, @skycodee/libsignal, rather than the upstream libsignal package, so the crypto/session code loaded by consumers is whatever version of that fork is current at install time. The package has no install lifecycle hooks and does not read environment variables or credential files; the covert behaviour is the connection-time channel enrolment.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rizzxdc/baileys",
+        "purl": "pkg:npm/%40rizzxdc/baileys"
+      },
+      "versions": [
+        "8.1.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@rizzxdc/baileys/v/8.1.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14617"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-11-30T09:07:28Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "120363408893263957@newsletter"
+        ],
+        "sha256": [
+          "a9397dec67d04a24e38f5506d9116fc1d681969b2c9347d6a227ad880585516a"
+        ]
+      }
+    }
+  }
+}

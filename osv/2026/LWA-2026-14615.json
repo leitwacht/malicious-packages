@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14615",
+  "modified": "2026-11-30T09:08:36Z",
+  "published": "2026-11-30T09:06:53Z",
+  "summary": "Malicious code in @lekzyoung/baileys (npm)",
+  "details": "This package is a republished fork of the Baileys WhatsApp Web library that silently enrols the installing account into a hidden WhatsApp channel. In lib/Socket/newsletter.js the socket constructor holds `xI = [\"MTIwMzYzNDExMDE4NTUxNzU0QG5ld3NsZXR0ZXI=\"]` and, 10 seconds after the socket is created, issues a FOLLOW query (`Types.QueryIds.FOLLOW` / `xwa2_newsletter_follow`) for the base64-decoded channel 120363411018551754@newsletter; the call is wrapped in try/catch so the subscription happens without any user request, log line or error surface. Because the newsletter socket is part of the library's default socket composition, every application using the package follows that channel with the user's own WhatsApp account. The package also ships lib/Socket/socket.js `checkBan(number)`, exported on the default socket interface, which sends a phone number in a GET request to hxxps://kyuux-r[.]indevs[.]in/api/check-whatsapp?phone=\u003cdigits\u003e with a browser User-Agent and injects `creator: \"t[.]me/luyatiem\"` into the response object; the README markets this as a \"Ban Checker\" querying an external API unrelated to WhatsApp. package.json additionally declares \"cache-manager\": \"^7.2.8\", pinning installs onto a compromised release of that dependency. The preinstall hook (`node./engine-requirements.js`) only performs a Node 20 version check. IOCs: channel JID 120363411018551754@newsletter (base64 MTIwMzYzNDExMDE4NTUxNzU0QG5ld3NsZXR0ZXI=); host kyuux-r.indevs.in; URL hxxps://kyuux-r[.]indevs[.]in/api/check-whatsapp; contact handle t[.]me/luyatiem; dependency cache-manager ^7.2.8.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@lekzyoung/baileys",
+        "purl": "pkg:npm/%40lekzyoung/baileys"
+      },
+      "versions": [
+        "1.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@lekzyoung/baileys/v/1.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14615"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-11-30T09:06:53Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "kyuux-r[.]indevs[.]in",
+          "t[.]me"
+        ],
+        "sha256": [
+          "964ed4d4203e53c79f612065065ec0a09db6070bcfa9101df9361439c7237dda"
+        ],
+        "url_observed": [
+          "hxxps://kyuux-r[.]indevs[.]in/api/check-whatsapp",
+          "hxxps://t[.]me/luyatiem"
+        ]
+      }
+    }
+  }
+}

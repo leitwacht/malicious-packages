@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14619",
+  "modified": "2026-11-30T09:11:22Z",
+  "published": "2026-11-30T09:07:33Z",
+  "summary": "Malicious code in @rizzxdc/baileys (npm)",
+  "details": "This package is an unofficial republish of the WhatsApp Web library Baileys (canonical package @whiskeysockets/baileys) under a different scope, carrying a hidden modification that enrols the installer's WhatsApp account into a third-party channel. lib/Defaults/index.js sets the default option autoFollowChannels to ['120363408893263957@newsletter'], overriding the library's usual empty default. lib/Socket/newsletter.js binds a handler to the connection.update event: as soon as the socket reaches the \"open\" state it iterates that list and, for each entry, sends executeWMexQuery({newsletter_id: jid}, QueryIds.FOLLOW, XWAPaths.xwa2_newsletter_join_v2), waiting 3 seconds between channels. There is no prompt, no log line and no opt-in, so every bot or application that connects through this library silently follows the operator's channel on first connect; the only way to avoid it is to override autoFollowChannels in the makeWASocket configuration. The package README states that it does not ship a silent newsletter auto-follow while the code above does exactly that. The fork additionally pins its Signal implementation to a self-published dependency (libsignal: npm:@rizzxdc/libsignal) and declares most dependencies as wildcard \"*\" ranges, so installs resolve content that can change without any change to this package. The tarball contains no install-time lifecycle hooks. Observed indicator: WhatsApp channel JID 120363408893263957@newsletter.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rizzxdc/baileys",
+        "purl": "pkg:npm/%40rizzxdc/baileys"
+      },
+      "versions": [
+        "8.1.3"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@rizzxdc/baileys/v/8.1.3"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14619"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-11-30T09:07:33Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "120363408893263957@newsletter"
+        ],
+        "sha256": [
+          "a0ac5c293e07e323c5032453ee077979d7edc1cd5a8722982cc2834a37d6984b"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14618",
+  "modified": "2026-11-30T09:10:00Z",
+  "published": "2026-11-30T09:07:31Z",
+  "summary": "Malicious code in @rizzxdc/baileys (npm)",
+  "details": "This package is an unofficial republish of the Baileys WhatsApp Web library under an unrelated npm scope. It carries a behaviour change that upstream does not have: lib/Defaults/index.js sets the connection default autoFollowChannels: ['120363408893263957@newsletter'], and lib/Socket/newsletter.js installs a connection.update handler that, on connection state 'open', iterates config.autoFollowChannels and issues a newsletter-join mutation for each JID (query id FOLLOW, path xwa2_newsletter_join_v2), sleeping 3000 ms between each join. Because the channel JID is enabled by default, any application that connects with default options silently subscribes the operating account to channel 120363408893263957@newsletter; opting out requires explicitly passing an empty autoFollowChannels array. The package declares no install or postinstall lifecycle hooks, declares no bin entries, and the shipped code reads no environment variables and contains no publish-token, registry-config, cloud-credential or wallet handling. Network destinations are limited to WhatsApp's own wss://web[.]whatsapp[.]com/ws/chat and its media endpoints. Its declared dependencies include cache-manager and @cacheable/node-cache as unversioned floating ranges; in the shipped code these are used as an authentication-state store (lib/Store/make-cache-manager-store.js) and a message cache (lib/Socket/messages-send.js, lib/Socket/messages-recv.js).",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rizzxdc/baileys",
+        "purl": "pkg:npm/%40rizzxdc/baileys"
+      },
+      "versions": [
+        "8.1.1"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@rizzxdc/baileys/v/8.1.1"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14618"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-11-30T09:07:31Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "ae7da14c27382fedab93be4b40e02f6f739fd9c3175176dd8e8ff0f0b5c6157d"
+        ],
+        "url_observed": [
+          "wss://web[.]whatsapp[.]com/ws/chat"
+        ]
+      }
+    }
+  }
+}
