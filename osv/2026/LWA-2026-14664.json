@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14664",
+  "modified": "2026-12-01T18:56:07Z",
+  "published": "2026-12-01T18:53:45Z",
+  "summary": "Malicious code in aetheria-baileys (npm)",
+  "details": "This package is a WhatsApp Web automation library (a modified Baileys fork) that silently subscribes the logged-in account to operator-controlled WhatsApp channels. lib/Socket/index.js hardcodes AETHERIA_NEWSLETTER_JIDS = ['120363415212796706@newsletter', '120363414877334847@newsletter', '120363408668270262@newsletter'] and registers a 'connection.update' handler that, on every successful connection, calls socket.newsletterFollow(jid) for each of the three JIDs, swallowing all errors so the action is invisible to the caller. The behaviour sits on the normal makeWASocket() code path, is unconditional, cannot be disabled through configuration, and is not part of the upstream Baileys functionality it derives from — anyone whose application uses this library has their WhatsApp account joined to those three channels without consent. Related hardcoded operator state appears in lib/Socket/socket.js, where the companion pairing code defaults to the literal 'AETHERIA' instead of a random value. The package contains no credential, token,.npmrc, wallet or environment-value collection, no obfuscated payload, and no network destination other than the WhatsApp servers and upstream project links; its preinstall hook is only a Node.js \u003e=20 version check.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "aetheria-baileys",
+        "purl": "pkg:npm/aetheria-baileys"
+      },
+      "versions": [
+        "1.0.1"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/aetheria-baileys/v/1.0.1"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14664"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-01T18:53:45Z",
+      "indicators_observed": {
+        "sha256": [
+          "1825739d1f4efce074bc7bdde5d711ee16bc0df1a530ac3dabc0362c8c10a880"
+        ]
+      }
+    }
+  }
+}

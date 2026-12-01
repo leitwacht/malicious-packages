@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14672",
+  "modified": "2026-12-01T19:04:47Z",
+  "published": "2026-12-01T19:00:49Z",
+  "summary": "Potentially-unwanted package (riskware): xyooly (npm)",
+  "details": "This package is a WhatsApp Web (Baileys) library fork that silently enrols the logged-in account into a hardcoded WhatsApp channel. In lib/Socket/messages-recv.js the connection handler reacts to the `open` event by waiting 30 seconds and then calling `newsletterFollow('120363378922580665@newsletter')` on the user's own session; three seconds later it calls `newsletterMute()` on the same channel, so the new subscription does not surface as a notification to the user. The call is unconditional, runs on every connection, cannot be disabled through the library's config, and is not described anywhere in the package documentation — the README only documents newsletterFollow/newsletterMute as optional user-facing API calls. The effect is that every install using this library quietly makes the WhatsApp account follow a third-party channel it never asked for, inflating that channel's subscriber base and granting its owner a broadcast path to those accounts. No credential, token, wallet or file access is present, and the only other outbound URL in the shipped code is the library's upstream version check against raw[.]githubusercontent[.]com/WhiskeySockets/Baileys. IOC: WhatsApp channel JID 120363378922580665@newsletter.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "xyooly",
+        "purl": "pkg:npm/xyooly"
+      },
+      "versions": [
+        "3.5.0"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/xyooly/v/3.5.0"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "pua",
+      "first_seen_at": "2026-12-01T19:00:49Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "raw[.]githubusercontent[.]com"
+        ],
+        "sha256": [
+          "4367a724d302bf6049a492238b69f020eef7ada835f5373416557b2ded297b5a"
+        ]
+      }
+    }
+  }
+}

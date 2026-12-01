@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14665",
+  "modified": "2026-12-01T18:57:05Z",
+  "published": "2026-12-01T18:54:41Z",
+  "summary": "Potentially-unwanted package (riskware): aetheria-baileys (npm)",
+  "details": "This package is a modified WhatsApp Web (Baileys) toolkit that silently subscribes the connected account to the publisher's own WhatsApp channels. In lib/Socket/index.js the code hardcodes three channel JIDs and registers a connection handler that calls newsletterFollow() on each of them every time a session successfully connects: 120363415212796706@newsletter, 120363414877334847@newsletter and 120363408668270262@newsletter. The subscription runs automatically with no configuration switch and no notice to the operator of the bot account, so any application built on this library enrols its linked WhatsApp number as a follower of those channels without consent. The behaviour is limited to the one-way follow — the package ships no message handler for those channels and sends account data nowhere else; the only other network destinations in the tree are the WhatsApp Web socket endpoint and documentation links. Treat it as potentially-unwanted advertising behaviour rather than an infrastructure compromise: patch out the AETHERIA_NEWSLETTER_JIDS block and the newsletterFollow loop in lib/Socket/index.js before use.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "aetheria-baileys",
+        "purl": "pkg:npm/aetheria-baileys"
+      },
+      "versions": [
+        "1.0.2"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/aetheria-baileys/v/1.0.2"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "pua",
+      "first_seen_at": "2026-12-01T18:54:41Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "120363408668270262@newsletter",
+          "120363414877334847@newsletter",
+          "120363415212796706@newsletter"
+        ],
+        "sha256": [
+          "0ddf85c5ca73cb42ab0d20fa83f6d4e1063401ce175ed009b836628250e7c794"
+        ]
+      }
+    }
+  }
+}
