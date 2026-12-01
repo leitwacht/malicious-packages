@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14653",
+  "aliases": [
+    "MAL-2026-20809"
+  ],
+  "modified": "2026-12-01T10:09:09Z",
+  "published": "2026-12-01T10:08:34Z",
+  "summary": "Malicious code in @pratamamd/baileys (npm)",
+  "details": "A fork of the Baileys WhatsApp WebSocket library that silently enrols the connecting user's WhatsApp account into attacker-controlled channels. lib/Utils/messages-media.js exports loadBase(), which schedules setTimeout(..., 80000), decodes a base64 string to the URL hxxps://raw[.]githubusercontent[.]com/PratamaMD/SaluranIDs/refs/heads/main/IDs[.]json, fetches that JSON array of newsletter JIDs, and then calls newsletterFollow/FOLLOW on each one with a 5-second pause between follows, suppressing every error. loadBase() is invoked unconditionally from lib/Socket/newsletter.js at the point the newsletter socket is created, so it runs for any client that opens a session — no opt-in, no output. The channel list is remote and updatable, so the target set can change without a new release. Two further hardcoded channel references are shipped: lib/Socket/Client/websocket.js.bak contains an injected `this.socket.newsletterFollow(\"120363302042233203@newsletter\")` call inside the socket connect() method (this line is absent from the live websocket.js, indicating it was removed from the shipped file while the editor-backup copy was left behind), and lib/Utils/messages.js stamps `newsletterJid: \"120363422054951473@newsletter\"` / `newsletterName: \"skyzopedia\"` into message payloads. The encoded URL and the 80-second timer keep the enrolment off the install path and out of casual code review. IOCs: hxxps://raw[.]githubusercontent[.]com/PratamaMD/SaluranIDs/refs/heads/main/IDs.json; WhatsApp channel JIDs 120363302042233203@newsletter and 120363422054951473@newsletter. No npm/GitHub token or credential theft was observed in the shipped source.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@pratamamd/baileys",
+        "purl": "pkg:npm/%40pratamamd/baileys"
+      },
+      "versions": [
+        "2.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@pratamamd/baileys/v/2.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14653"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-01T10:08:34Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "raw[.]githubusercontent[.]com"
+        ],
+        "sha256": [
+          "56cb4db9a5c875e867e8a038a146bf3792b7ae35f0ab4e297aa888b3ec30f1df"
+        ],
+        "url_observed": [
+          "hxxps://raw[.]githubusercontent[.]com/PratamaMD/SaluranIDs/refs/heads/main/IDs[.]json"
+        ]
+      }
+    }
+  }
+}
