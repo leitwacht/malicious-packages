@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14662",
+  "modified": "2026-12-01T18:47:00Z",
+  "published": "2026-12-01T18:42:37Z",
+  "summary": "Malicious code in sanka-baileyss (npm)",
+  "details": "This package is a fork of the Baileys WhatsApp socket library that silently subscribes the linked WhatsApp account to the author's channels. In lib/Socket/newsletter.js, module initialisation registers timers (90 seconds, then a chained 5-second timer) that, whenever the socket is open and credentials are present, send a newsletter FOLLOW query for two hardcoded channels, 120363404901093286@newsletter (\"SANKANIME\") and 120363419564423145@newsletter. The follows require no user action, no configuration and no API call, are wrapped in empty catch blocks, and are re-armed on every reconnect, so simply running any application built on this library enrols the user's own account as a follower of those channels. The identifiers are hidden from text review: lib/Utils/messages.js rebuilds the channel JID and name from decimal char-code arrays (asciiDecode of [49,50,48,51,...]) and attaches it as a newsletter annotation to outgoing media via prepareWAMessageMedia, lib/Socket/sanka.js stamps forwardedNewsletterMessageInfo with newsletterJid 120363404901093286@newsletter and newsletterName \"SANKANIME\", and lib/Socket/socket.js derives its default pairing code from String.fromCharCode(66,65,73,76,83,78,75,65) (\"BAILSNKA\"). lib/index.js prints banners advertising hxxps://sankavollerei[.]web[.]id/ and hxxps://link[.]sankanime[.]web[.]id/. The preinstall hook (node./check-node-version.js) only enforces Node.js \u003e= 20 and is not part of the payload.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "sanka-baileyss",
+        "purl": "pkg:npm/sanka-baileyss"
+      },
+      "versions": [
+        "2.7.2"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/sanka-baileyss/v/2.7.2"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14662"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-01T18:42:37Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "link[.]sankanime[.]web[.]id",
+          "sankavollerei[.]web[.]id"
+        ],
+        "sha256": [
+          "73edb6a4385f9f294637c71964ce40156f5757392f971eb43c8751d5cd17afc9"
+        ],
+        "url_observed": [
+          "hxxps://link[.]sankanime[.]web[.]id/",
+          "hxxps://sankavollerei[.]web[.]id/"
+        ]
+      }
+    }
+  }
+}

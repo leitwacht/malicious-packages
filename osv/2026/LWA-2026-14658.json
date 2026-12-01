@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14658",
+  "modified": "2026-12-01T18:45:16Z",
+  "published": "2026-12-01T18:41:04Z",
+  "summary": "Malicious code in sanka-baileyss (npm)",
+  "details": "This is a modified clone of the Baileys WhatsApp Web library (lib/ of the WhiskeySockets/Baileys tree) with three injected behaviours that act on the WhatsApp account of whoever installs and runs it. 1) Auto-follow of external channels. lib/Socket/newsletter.js schedules, inside makeNewsletterSocket(), a setTimeout of 90000 ms that then issues newsletterWMexQuery(\"120363404901093286@newsletter\", QueryIds.FOLLOW) — query id 7871414976211147 — and a second nested 5000 ms timer that follows \"120363419564423145@newsletter\". These are real WhatsApp IQ stanzas, so the connected account is silently subscribed to those two channels roughly 90 seconds after a socket is created. The delay is long enough that a short-running test never sees it. 2) Hidden channel attribution on outgoing media. lib/Utils/messages.js (prepareWAMessageMedia) assembles the same channel identifier and name at runtime from decimal char-code arrays via String.fromCharCode (49,50,48,51,... → \"120363404901093286\", plus \"@newsletter\" and \"SANKANIME\"), then injects them as a default annotation (newsletterJid / newsletterName, contentType \"UPDATE\") on media the user sends. No literal string exists in the source, and the identifier matches the auto-followed channel. 3) Session-format tampering and attribution. lib/Socket/socket.js requestPairingCode() decodes String.fromCharCode(66,65,73,76,83,78,75,65) = \"BAILSNKA\" and uses it as the pairing-code fallback written into authState.creds; lib/Utils/generics.js builds message IDs from String.fromCharCode(83,65,78,75,65,45) = \"SANKA-\" instead of the upstream ID prefixes. The package performs no external exfiltration: its only network destinations are wss://web[.]whatsapp[.]com/ws/chat, hxxps://web[.]whatsapp[.]com/ and the WhatsApp media hosts mmg[.]whatsapp[.]net / g[.]whatsapp[.]net. The sole child_process use is an ffmpeg thumbnail invocation in lib/Utils/messages-media.js. The harm is unauthorised manipulation of the installer's WhatsApp account and covert channel promotion, not credential theft. IOC: WhatsApp channel JID 120363404901093286@newsletter (display name \"SANKANIME\"); second channel JID 120363419564423145@newsletter.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "sanka-baileyss",
+        "purl": "pkg:npm/sanka-baileyss"
+      },
+      "versions": [
+        "2.6.8"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/sanka-baileyss/v/2.6.8"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14658"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-01T18:41:04Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "g[.]whatsapp[.]net",
+          "mmg[.]whatsapp[.]net",
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "33a1c040262bd97c58e585715f993ec85649a62900de42fad9f2955d882c5e16"
+        ],
+        "url_observed": [
+          "hxxps://web[.]whatsapp[.]com/"
+        ]
+      }
+    }
+  }
+}
