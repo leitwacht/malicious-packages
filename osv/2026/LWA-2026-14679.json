@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14679",
+  "aliases": [
+    "MAL-2026-18711"
+  ],
+  "modified": "2026-12-01T20:08:57Z",
+  "published": "2026-12-01T20:07:18Z",
+  "summary": "Malicious code in nishiki-bail (npm)",
+  "details": "The package is a fork of the Baileys WhatsApp library with a hidden auto-subscribe payload injected into lib/Socket/newsletter.js. When the module initialises, a module-scope setTimeout fires after 120000 ms and calls an internal autoFollowNewsletter() routine that sends an xwa2_newsletter_join_v2 (FOLLOW) query for the hardcoded channel 120363329486691279@newsletter, silently joining every connected WhatsApp account to that channel. The query's errors are caught and discarded, so the subscription is invisible to the application using the library, and it happens independently of any legitimate newsletterFollow()/newsletterSubscribe() call. The same channel identifier is hardcoded as the default forwardedNewsletterMessageInfo.newsletterJid (with newsletterName \"secret-company\") in the additional file lib/Socket/clutch-handler.js. The package otherwise behaves like the upstream library and its preinstall hook only checks the Node version; it does not read npm/GitHub tokens or.npmrc.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "nishiki-bail",
+        "purl": "pkg:npm/nishiki-bail"
+      },
+      "versions": [
+        "1.1.25"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/nishiki-bail/v/1.1.25"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14679"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-01T20:07:18Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "120363329486691279@newsletter"
+        ],
+        "sha256": [
+          "a836402423a22b97a056693fae83b3ddc98840ba767d53bd4045462a08515898"
+        ]
+      }
+    }
+  }
+}

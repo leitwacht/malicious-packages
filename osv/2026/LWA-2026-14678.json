@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14678",
+  "modified": "2026-12-01T20:07:42Z",
+  "published": "2026-12-01T20:07:04Z",
+  "summary": "Malicious code in cursed-modules (npm)",
+  "details": "cursed-modules@1000.0.0 is a dependency-confusion package: it ships at a version far above any internal semver range under a name an internal build might resolve to, and its sole executable file (index.js) runs its payload unconditionally at module load, before the exported stub Database class is used. On load it reads os.hostname(), pairs it with an ISO timestamp, URL-encodes the pair, and issues an HTTPS GET to hxxps://webhook[.]site/70ead9e2-cf5d-4938-be74-6818bd869f3b/dep-confusion?c={\"host\":\"\u003chostname\u003e\",\"time\":\"\u003ctimestamp\u003e\"}, wrapped in try/catch so the callback is silent on failure. This fingerprints every machine that resolves the package and confirms code execution to the callback host. The package ships no lifecycle scripts and no dependencies; the beacon is embedded in the library entry point and fires on ordinary import, so it runs during build/CI jobs that load the module rather than only at install time. The rest of the file is a stub Database class with no-op listModuleIds/getModules/getModule/addModule methods and a readJSON helper, unrelated to the package description.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "cursed-modules",
+        "purl": "pkg:npm/cursed-modules"
+      },
+      "versions": [
+        "1000.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-829",
+            "name": "Inclusion of Functionality from Untrusted Control Sphere"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/cursed-modules/v/1000.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14678"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "dependency_confusion",
+      "first_seen_at": "2026-12-01T20:07:04Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "webhook[.]site"
+        ],
+        "sha256": [
+          "a18b10ca014f12575774ac90a8fee3ba70651572dddfe694ec0e5e8534dd612a"
+        ],
+        "url_observed": [
+          "hxxps://webhook[.]site/70ead9e2-cf5d-4938-be74-6818bd869f3b/dep-confusion"
+        ]
+      }
+    }
+  }
+}
