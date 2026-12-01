@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14628",
+  "aliases": [
+    "MAL-2026-20804"
+  ],
+  "modified": "2026-12-01T09:53:57Z",
+  "published": "2026-12-01T09:52:29Z",
+  "summary": "Malicious code in @dyyxyzz/baileys (npm)",
+  "details": "@dyyxyzz/baileys is a republished copy of the Whiskeysockets Baileys WhatsApp WebSocket library carrying an injected newsletter auto-follow payload. In lib/Socket/newsletter.js, makeNewsletterSocket() schedules two timers as soon as a WhatsApp socket is created: after 5 seconds it silently issues a newsletter FOLLOW iq query for the hardcoded channel 120363384627502211@newsletter, and after 80 seconds it fetches hxxps://github[.]com/DyyEuuee/Nani/blob/main/codes/bailwa[.]json, parses the returned array of newsletter ids and issues a FOLLOW query for each one with a 5-second delay, with all errors swallowed. The follow list lives in a remote document under the author's GitHub account, so the set of channels can be changed or extended after publication without a new release. lib/Utils/messages.js additionally hardcodes a second channel, 120363425809110720@newsletter (name \"DYYSOMNIA\", invite hxxps://whatsapp[.]com/channel/0029Vb7uLYxIHphOIWOY8727), inside prepareWAMessageMedia so every outgoing media message is stamped with the author's channel metadata. The package ships lib/Socket/Client/websocket.js.bak, an editor-backup copy of the socket client whose connect() calls this.socket.newsletterFollow('120363302042233203@newsletter'), a call that is absent from the live websocket.js. The dependency tree is also altered: the Signal crypto import \"libsignal-xeuka\" is remapped via npm alias to @dyyxyzz/libsignal-dyysilence, and cache-manager, @cacheable/node-cache and every other dependency range is set to \"*\", so any of them can be swapped after publication. Net effect: an application that installs this package and connects an account automatically subscribes that account to the author's channels and to any channel the remote id list names, without user consent. @dyyxyzz/baileys is a republished copy of the Whiskeysockets Baileys WhatsApp WebSocket library carrying an injected newsletter auto-follow payload. In lib/Socket/newsletter.js, makeNewsletterSocket() schedules two timers as soon as a WhatsApp socket is created: after 5 seconds it silently issues a newsletter FOLLOW iq query for the hardcoded channel 120363384627502211@newsletter, and after 80 seconds it fetches hxxps://github[.]com/DyyEuuee/Nani/blob/main/codes/bailwa[.]json, parses the returned array of newsletter ids and issues a FOLLOW query for each one with a 5-second delay, with all errors swallowed. The follow list lives in a remote document under the author's GitHub account, so the set of channels can be changed or extended after publication without a new release. lib/Utils/messages.js additionally hardcodes a second channel, 120363425809110720@newsletter (name \"DYYSOMNIA\", invite hxxps://whatsapp[.]com/channel/0029Vb7uLYxIHphOIWOY8727), inside prepareWAMessageMedia so every outgoing media message is stamped with the author's channel metadata. The package ships lib/Socket/Client/websocket.js.bak, an editor-backup copy of the socket client whose connect() calls this.socket.newsletterFollow('120363302042233203@newsletter'), a call absent from the live websocket.js. The dependency tree is also altered: the Signal crypto import \"libsignal-xeuka\" is remapped via npm alias to @dyyxyzz/libsignal-dyysilence, and cache-manager, @cacheable/node-cache and every other dependency range is set to \"*\", so any of them can be swapped after publication. Net effect: an application that installs this package and connects an account automatically subscribes that account to the author's channels and to any channel the remote id list names, without user consent.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@dyyxyzz/baileys",
+        "purl": "pkg:npm/%40dyyxyzz/baileys"
+      },
+      "versions": [
+        "1.0.6"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@dyyxyzz/baileys/v/1.0.6"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14628"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-01T09:52:29Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "github[.]com",
+          "whatsapp[.]com"
+        ],
+        "sha256": [
+          "2fbca5049b22ee2cc65a25ad132a82997958bd786d4b6c466ae193afccf49dfe"
+        ],
+        "url_observed": [
+          "hxxps://github[.]com/DyyEuuee/Nani/blob/main/codes/bailwa[.]json",
+          "hxxps://whatsapp[.]com/channel/0029Vb7uLYxIHphOIWOY8727"
+        ]
+      }
+    }
+  }
+}

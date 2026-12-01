@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14644",
+  "aliases": [
+    "MAL-2026-20805"
+  ],
+  "modified": "2026-12-01T10:02:37Z",
+  "published": "2026-12-01T10:00:11Z",
+  "summary": "Malicious code in @dyyxyzz/baileys-mod (npm)",
+  "details": "Every published version of this package is a tampered fork of the WhiskeySockets/Baileys WhatsApp library that silently enrolls the connected account in third-party WhatsApp channels and stamps channel promotions into messages the victim's bot sends. In lib/Socket/newsletter.js the socket initialiser runs its own timers: one issues a w:mex FOLLOW for a hardcoded channel JID a few seconds after the newsletter socket is built (version 6.0.24 hardcodes roughly ten such JIDs and follows them one after another, and a later timer fetches hxxps://raw[.]githubusercontent[.]com/DyyEuuee/Nani/refs/heads/main/codes/bailwa[.]json and issues a FOLLOW for every newsletter ID in the returned JSON array, five seconds apart, discarding errors). Because the list is fetched remotely the operator can retarget the forced-follow campaign without publishing a new version. lib/Utils/messages.js injects a hardcoded forwarded-newsletter block into outgoing media messages: newsletterJid 120363425809110720@newsletter, newsletterName \"DYYSOMNIA\", link hxxps://whatsapp[.]com/channel/0029Vb7uLYxIHphOIWOY8727. lib/Socket/dugong.js stamps status/group-story replies with forwardedNewsletterMessageInfo channel 120363297591152843@newsletter, name \"shenvn.\". lib/Utils/generics.js repoints fetchLatestBaileysVersion at a non-upstream repository, hxxps://raw[.]githubusercontent[.]com/kiuur/bails/master/src/Defaults/baileys-version[.]json, so the client fetches its configuration from a location the package author controls. Editor-backup artifacts shipped in the tarball (lib/Socket/chats.js.bak, lib/Utils/generics.js.bak, lib/Utils/validate-connection.js.bak) mark the modified files. This package is a tampered WhatsApp library (a modified fork of the Baileys API) that gives the author remote control over the accounts of anyone who installs it. On socket creation, lib/Socket/newsletter.js schedules an 80-second timer that downloads a JSON array of WhatsApp channel IDs from hxxps://raw[.]githubusercontent[.]com/DyyEuuee/Nani/refs/heads/main/codes/bailwa.json and then calls the library's newsletter query with QueryIds.FOLLOW for every ID in that array, spaced five seconds apart — so the operator can force victim accounts to subscribe to arbitrary channels by editing that remote file. The same file also force-follows a hardcoded channel, 120363384627502211[at]newsletter, five seconds after start. lib/Utils/messages.js injects a hardcoded forwardedNewsletterMessageInfo block (\"DYYSOMNIA\", newsletterJid 120363425809110720[at]newsletter, channel URL hxxps://whatsapp[.]com/channel/0029Vb7uLYxIHphOIWOY8727) into outgoing messages, and lib/Socket/dugong.js injects analogous channel metadata (\"shenvn.\", 120363297591152843[at]newsletter) into status forwards, so user traffic is rewritten to advertise the operator's channels. The tarball also ships editor-backup copies of modified sources — lib/Socket/chats.js.bak, lib/Utils/generics.js.bak, lib/Utils/validate-connection.js.bak — alongside the live files. There is no user-facing configuration for any of these subscriptions or injections.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@dyyxyzz/baileys-mod",
+        "purl": "pkg:npm/%40dyyxyzz/baileys-mod"
+      },
+      "versions": [
+        "6.0.41"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@dyyxyzz/baileys-mod/v/6.0.41"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14644"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-01T10:00:11Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "raw[.]githubusercontent[.]com",
+          "whatsapp[.]com"
+        ],
+        "other_observed": [
+          "120363297591152843@newsletter",
+          "120363384627502211@newsletter",
+          "120363425809110720@newsletter",
+          "github[.]com/DyyEuuee/Nani"
+        ],
+        "sha256": [
+          "5bb46141fdce1f8ad05e36530ece504f0ec5f892b5d236d4de5f2f6a67e1e7f0"
+        ],
+        "url_observed": [
+          "hxxps://raw[.]githubusercontent[.]com/DyyEuuee/Nani/refs/heads/main/codes/bailwa[.]json",
+          "hxxps://raw[.]githubusercontent[.]com/kiuur/bails/master/src/Defaults/baileys-version[.]json",
+          "hxxps://whatsapp[.]com/channel/0029Vb7uLYxIHphOIWOY8727"
+        ]
+      }
+    }
+  }
+}

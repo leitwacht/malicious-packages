@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14627",
+  "aliases": [
+    "MAL-2026-20803"
+  ],
+  "modified": "2026-12-01T09:55:12Z",
+  "published": "2026-12-01T09:52:00Z",
+  "summary": "Malicious code in @alluffyofficial/baileys (npm)",
+  "details": "This package uses the name of the WhatsApp Web library @whiskeysockets/baileys under a different scope and ships an injected payload that subscribes the user's WhatsApp account to attacker-chosen channels. In lib/Utils/messages-media.js an exported helper loadBase() schedules a callback 80 seconds after the socket initialises; the callback base64-decodes the hidden string \"[encoded-url-redacted]\" into the URL hxxps://ch-allufy[.]vercel[.]app/lyyn, fetches a JSON array of newsletter IDs from it, and then, pausing 5 seconds between each, calls the account's newsletter-follow operation for every returned ID, suppressing all errors so the subscriptions are invisible to the caller. loadBase() is invoked unconditionally when the newsletter socket is constructed (lib/Socket/newsletter.js), so every application using the library enrols its WhatsApp account. A channel JID \"120363422054951473@newsletter\" (name \"skyzopedia\") is hardcoded in lib/Utils/messages.js, and the editor-backup files shipped alongside the code — lib/Socket/Client/websocket.js.bak, lib/Defaults/index.js.bak, lib/Types/Newsletter.js.bak — retain the earlier unobfuscated form of the payload, an unconditional this.socket.newsletterFollow(\"120363302042233203@newsletter\") call executed on socket open. The manifest also pulls unpinned \"*\" dependencies on @cacheable/node-cache, @skycodee/libsignal and cache-manager, and a github: dependency. Indicator hosts: ch-allufy[.]vercel[.]app (path /lyyn). Indicator channel IDs: 120363422054951473@newsletter, 120363302042233203@newsletter. @alluffyofficial/baileys is a repackaged fork of the WhatsApp WebSocket library baileys whose source has been modified so that the bot account running it silently subscribes to attacker-chosen WhatsApp channels. lib/Socket/newsletter.js calls an added helper, loadBase(), from inside makeNewsletterSocket(), which runs whenever the library's messages socket is constructed. loadBase() schedules a timer that fires after roughly 80 seconds, base64-decodes the string \"[encoded-url-redacted]\" into hxxps://ch-allufy[.]vercel[.]app/lyyn, fetches that URL, parses the response as a JSON array of newsletter identifiers and issues the WhatsApp FOLLOW query (n(i.id, q.FOLLOW)) for every entry, pausing 5 seconds between each call. The delay and the encoded endpoint keep the follow list out of plain sight and past a short observation window. In addition, lib/Utils/messages.js injects a hardcoded newsletter block into the annotations of every media message built by prepareWAMessageMedia, advertising newsletter \"skyzopedia\" (id 120363422054951473@newsletter) as UPDATE content. A stale editor backup, lib/Socket/Client/websocket.js.bak, shows an earlier variant that issued a follow for 120363302042233203@newsletter as soon as the websocket client connected, indicating the modification evolved across versions. The follow operations use the victim bot's own authenticated session; no user action beyond normal use of the library is required.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@alluffyofficial/baileys",
+        "purl": "pkg:npm/%40alluffyofficial/baileys"
+      },
+      "versions": [
+        "8.0.8"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@alluffyofficial/baileys/v/8.0.8"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14627"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-01T09:52:00Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "ch-allufy[.]vercel[.]app",
+          "i[.]id"
+        ],
+        "sha256": [
+          "da5d815cb499012100723d2fe6932763531cbad09bc782adcee6b5d57e5f882d"
+        ],
+        "url_observed": [
+          "hxxps://ch-allufy[.]vercel[.]app/lyyn"
+        ]
+      }
+    }
+  }
+}

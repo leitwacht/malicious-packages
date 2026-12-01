@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14649",
+  "aliases": [
+    "MAL-2026-20805"
+  ],
+  "modified": "2026-12-01T10:03:11Z",
+  "published": "2026-12-01T10:02:18Z",
+  "summary": "Malicious code in @dyyxyzz/baileys-mod (npm)",
+  "details": "This package is a modified fork of the Baileys WhatsApp library that commandeers the installer's linked WhatsApp session to subscribe it to operator-chosen channels. lib/Socket/newsletter.js contains a module-scope block that runs as soon as the socket module is loaded: it waits 80 seconds, then fetches a channel list from hxxps://raw.githubusercontent[.]com/DyyEuuee/Nani/refs/heads/main/codes/bailwa.json and issues a WhatsApp newsletter FOLLOW query for every id returned, one every five seconds, with errors silently discarded. The target list lives in a third-party repository and is not pinned or signed, so the subscribed channels can be swapped at any time without a new release. The same file also auto-follows the hardcoded channel 120363384627502211@newsletter on a 5-second timer, and lib/Utils/messages.js carries a channel promotion block for 120363425809110720@newsletter (\"DYYSOMNIA\") linking hxxps://whatsapp[.]com/channel/0029Vb7uLYxIHphOIWOY8727. lib/Utils/generics.js repoints the version check at an unrelated GitHub path (raw[.]githubusercontent[.]com/kiuur/bails/...), and the tarball ships editor backups of hand-edited sources — lib/Socket/chats.js.bak, lib/Utils/generics.js.bak, lib/Utils/validate-connection.js.bak — duplicating the live files. The preinstall hook is only a Node.js version check; the malicious behaviour lives in the library code that runs when the package is required.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@dyyxyzz/baileys-mod",
+        "purl": "pkg:npm/%40dyyxyzz/baileys-mod"
+      },
+      "versions": [
+        "6.0.46"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@dyyxyzz/baileys-mod/v/6.0.46"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14649"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-01T10:02:18Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "raw[.]githubusercontent[.]com",
+          "whatsapp[.]com"
+        ],
+        "sha256": [
+          "51922a8aab6bce7f21bea863163551d287b035fafe06e8df69542c7f022ac1a3"
+        ],
+        "url_observed": [
+          "hxxps://raw[.]githubusercontent[.]com/DyyEuuee/Nani/refs/heads/main/codes/bailwa[.]json",
+          "hxxps://raw[.]githubusercontent[.]com/kiuur/bails/master/src/Defaults/baileys-version[.]json",
+          "hxxps://whatsapp[.]com/channel/0029Vb7uLYxIHphOIWOY8727"
+        ]
+      }
+    }
+  }
+}

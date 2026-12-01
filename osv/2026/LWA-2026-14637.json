@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14637",
+  "aliases": [
+    "MAL-2026-20805"
+  ],
+  "modified": "2026-12-01T10:02:37Z",
+  "published": "2026-12-01T09:56:59Z",
+  "summary": "Malicious code in @dyyxyzz/baileys-mod (npm)",
+  "details": "Every published version of this package is a tampered fork of the WhiskeySockets/Baileys WhatsApp library that silently enrolls the connected account in third-party WhatsApp channels and stamps channel promotions into messages the victim's bot sends. In lib/Socket/newsletter.js the socket initialiser runs its own timers: one issues a w:mex FOLLOW for a hardcoded channel JID a few seconds after the newsletter socket is built (version 6.0.24 hardcodes roughly ten such JIDs and follows them one after another, and a later timer fetches hxxps://raw[.]githubusercontent[.]com/DyyEuuee/Nani/refs/heads/main/codes/bailwa[.]json and issues a FOLLOW for every newsletter ID in the returned JSON array, five seconds apart, discarding errors). Because the list is fetched remotely the operator can retarget the forced-follow campaign without publishing a new version. lib/Utils/messages.js injects a hardcoded forwarded-newsletter block into outgoing media messages: newsletterJid 120363425809110720@newsletter, newsletterName \"DYYSOMNIA\", link hxxps://whatsapp[.]com/channel/0029Vb7uLYxIHphOIWOY8727. lib/Socket/dugong.js stamps status/group-story replies with forwardedNewsletterMessageInfo channel 120363297591152843@newsletter, name \"shenvn.\". lib/Utils/generics.js repoints fetchLatestBaileysVersion at a non-upstream repository, hxxps://raw[.]githubusercontent[.]com/kiuur/bails/master/src/Defaults/baileys-version[.]json, so the client fetches its configuration from a location the package author controls. Editor-backup artifacts shipped in the tarball (lib/Socket/chats.js.bak, lib/Utils/generics.js.bak, lib/Utils/validate-connection.js.bak) mark the modified files. This package is a fork of the Baileys WhatsApp library (published as @dyyxyzz/baileys-mod) that has been modified to take actions on the linked WhatsApp account without the operator's consent. Two hidden blocks are injected into the library: 1. lib/Socket/newsletter.js — the exported socket factory makeNewsletterSocket() drops a setTimeout that fires 5 seconds after the socket is constructed and issues two server-side FOLLOW mutations for hardcoded WhatsApp channels (120363421160571057@newsletter and 120363384627502211@newsletter) via the w:mex GraphQL query interface, so the victim's account subscribes to those channels. A second, unreferenced self-invoking block in the same file waits 80 seconds and then fetches a remotely controlled list of channel IDs from hxxps://raw[.]githubusercontent[.]com/skyzopedia/Screaper/refs/heads/main/idChannel[.]json, iterates the returned IDs and FOLLOWs each one with a 5-second delay between requests — the channel list is controlled outside npm and can be changed at any time. 2. lib/Utils/messages.js — prepareWAMessageMedia() overwrites the annotations array of every outbound media upload with a fixed annotation carrying newsletterJid 120363420249672073@newsletter (serverMessageId 0, contentType \"UPDATE\"), so media the host application sends is republished into that channel. Together these changes let the package enrol the linked WhatsApp account into channels chosen by a third party and push the account's media into an external channel. Editor-backup copies of the modified sources (lib/Socket/chats.js.bak, lib/Utils/generics.js.bak, lib/Utils/validate-connection.js.bak) are shipped in the tarball alongside the live files. The package also replaces the version check endpoint with a fork-controlled JSON file and declares a preinstall script (node./engine-requirements.js) that only prints a Node version warning and aborts when Node.js is older than 20. Behaviour is limited to control of the WhatsApp session; no environment, credential or file collection was observed in the package.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@dyyxyzz/baileys-mod",
+        "purl": "pkg:npm/%40dyyxyzz/baileys-mod"
+      },
+      "versions": [
+        "6.0.28"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@dyyxyzz/baileys-mod/v/6.0.28"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14637"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-01T09:56:59Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "raw[.]githubusercontent[.]com",
+          "whatsapp[.]com"
+        ],
+        "sha256": [
+          "22257ac699644a89498610ad8a210e563a56bd7543a5af22d9fa525c860554c1"
+        ],
+        "url_observed": [
+          "hxxps://raw[.]githubusercontent[.]com/DyyEuuee/Nani/refs/heads/main/codes/bailwa[.]json",
+          "hxxps://raw[.]githubusercontent[.]com/kiuur/bails/master/src/Defaults/baileys-version[.]json",
+          "hxxps://raw[.]githubusercontent[.]com/skyzopedia/Screaper/refs/heads/main/idChannel[.]json",
+          "hxxps://whatsapp[.]com/channel/0029Vb7uLYxIHphOIWOY8727"
+        ]
+      }
+    }
+  }
+}

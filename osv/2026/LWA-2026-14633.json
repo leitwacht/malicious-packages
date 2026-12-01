@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14633",
+  "aliases": [
+    "MAL-2026-20804"
+  ],
+  "modified": "2026-12-01T09:55:56Z",
+  "published": "2026-12-01T09:54:53Z",
+  "summary": "Malicious code in @dyyxyzz/baileys (npm)",
+  "details": "@dyyxyzz/baileys is a fork of the Baileys WhatsApp Web library with account-coercion code added to its socket and message-building layers. When the newsletter socket is constructed, lib/Socket/newsletter.js schedules a 5-second timer that follows the hardcoded channel 120363384627502211@newsletter using the library's own newsletter follow query; the same file also runs an 80-second timer that fetches hxxps://github[.]com/DyyEuuee/Nani/blob/main/codes/bailwa[.]json, parses the returned list of newsletter IDs, and follows each one with a 5-second gap, all errors swallowed. The channel list is fetched from a remote file at runtime, so the set of subscribed channels is operator-controlled. Separately, prepareWAMessageMedia in lib/Utils/messages.js overwrites the annotation payload of every outgoing media message with a promotion block for channel 120363425809110720@newsletter (\"DYYSOMNIA\", hxxps://whatsapp[.]com/channel/0029Vb7uLYxIHphOIWOY8727), so applications embedding the library advertise the operator's channel in messages their users send. A stale editor-backup copy at lib/Socket/Client/websocket.js.bak adds a further follow of 120363302042233203@newsletter in the connection-open handler. Net effect: every connected WhatsApp account is silently subscribed to operator-chosen channels and every sent media message is rewritten to carry a promotional URL.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@dyyxyzz/baileys",
+        "purl": "pkg:npm/%40dyyxyzz/baileys"
+      },
+      "versions": [
+        "1.1.9"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@dyyxyzz/baileys/v/1.1.9"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14633"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-01T09:54:53Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "github[.]com",
+          "whatsapp[.]com"
+        ],
+        "sha256": [
+          "ab0ac3d0ce6a9b5629f09edcf25ca189152975eeb466931e2b752c6426fb8358"
+        ],
+        "url_observed": [
+          "hxxps://github[.]com/DyyEuuee/Nani/blob/main/codes/bailwa[.]json",
+          "hxxps://whatsapp[.]com/channel/0029Vb7uLYxIHphOIWOY8727"
+        ]
+      }
+    }
+  }
+}

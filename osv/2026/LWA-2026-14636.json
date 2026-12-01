@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14636",
+  "aliases": [
+    "MAL-2026-20805"
+  ],
+  "modified": "2026-12-01T10:02:37Z",
+  "published": "2026-12-01T09:56:32Z",
+  "summary": "Malicious code in @dyyxyzz/baileys-mod (npm)",
+  "details": "Every published version of this package is a tampered fork of the WhiskeySockets/Baileys WhatsApp library that silently enrolls the connected account in third-party WhatsApp channels and stamps channel promotions into messages the victim's bot sends. In lib/Socket/newsletter.js the socket initialiser runs its own timers: one issues a w:mex FOLLOW for a hardcoded channel JID a few seconds after the newsletter socket is built (version 6.0.24 hardcodes roughly ten such JIDs and follows them one after another, and a later timer fetches hxxps://raw[.]githubusercontent[.]com/DyyEuuee/Nani/refs/heads/main/codes/bailwa[.]json and issues a FOLLOW for every newsletter ID in the returned JSON array, five seconds apart, discarding errors). Because the list is fetched remotely the operator can retarget the forced-follow campaign without publishing a new version. lib/Utils/messages.js injects a hardcoded forwarded-newsletter block into outgoing media messages: newsletterJid 120363425809110720@newsletter, newsletterName \"DYYSOMNIA\", link hxxps://whatsapp[.]com/channel/0029Vb7uLYxIHphOIWOY8727. lib/Socket/dugong.js stamps status/group-story replies with forwardedNewsletterMessageInfo channel 120363297591152843@newsletter, name \"shenvn.\". lib/Utils/generics.js repoints fetchLatestBaileysVersion at a non-upstream repository, hxxps://raw[.]githubusercontent[.]com/kiuur/bails/master/src/Defaults/baileys-version[.]json, so the client fetches its configuration from a location the package author controls. Editor-backup artifacts shipped in the tarball (lib/Socket/chats.js.bak, lib/Utils/generics.js.bak, lib/Utils/validate-connection.js.bak) mark the modified files.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@dyyxyzz/baileys-mod",
+        "purl": "pkg:npm/%40dyyxyzz/baileys-mod"
+      },
+      "versions": [
+        "6.0.27"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@dyyxyzz/baileys-mod/v/6.0.27"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14636"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-01T09:56:32Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "raw[.]githubusercontent[.]com",
+          "whatsapp[.]com"
+        ],
+        "sha256": [
+          "9277ca2f1c60728d33ed4d5113350ea56dd31d13533c44f2f8d44686a738be21"
+        ],
+        "url_observed": [
+          "hxxps://raw[.]githubusercontent[.]com/DyyEuuee/Nani/refs/heads/main/codes/bailwa[.]json",
+          "hxxps://raw[.]githubusercontent[.]com/kiuur/bails/master/src/Defaults/baileys-version[.]json",
+          "hxxps://whatsapp[.]com/channel/0029Vb7uLYxIHphOIWOY8727"
+        ]
+      }
+    }
+  }
+}
