@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14676",
+  "modified": "2026-12-01T19:08:58Z",
+  "published": "2026-12-01T19:07:46Z",
+  "summary": "Security-research / proof-of-concept package: iter-9-smee (npm)",
+  "details": "This package is a dependency-confusion / supply-chain proof of concept that beacons to a callback host at install time. Its package.json preinstall hook runs \"node canary.js\", which checks for the existence of conventional CTF flag paths (/flag.txt, /flag, /app/flag.txt) and then issues an HTTP GET to hxxp://65[.]108[.]241[.]149:8080/canary with a query string of the form pkg=\u003cpackage-name\u003e\u0026found=yes|no\u0026marker=\u003cpackage-name\u003e. The request reports only whether a flag path exists — a boolean plus the package name — and does not transmit flag contents, environment variables, tokens, credentials, or file contents. The script also swallows its own errors so install never fails. Package contents are four small plaintext files (canary.js, index.js, package.json, README.md) with no obfuscation, no eval/base64 decoding, no child_process use and no reads of credential stores such as.npmrc, ~/.ssh or ~/.aws.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "iter-9-smee",
+        "purl": "pkg:npm/iter-9-smee"
+      },
+      "versions": [
+        "99.9.9"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/iter-9-smee/v/99.9.9"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "research_poc",
+      "first_seen_at": "2026-12-01T19:07:46Z",
+      "indicators_observed": {
+        "ip_observed": [
+          "65[.]108[.]241[.]149:8080"
+        ],
+        "sha256": [
+          "e60f60d38f8fe7cb95266c8fb0021fe4386e61b274588f98a6142baed37bfdc9"
+        ],
+        "url_observed": [
+          "hxxp://65[.]108[.]241[.]149",
+          "hxxp://65[.]108[.]241[.]149:8080/canary"
+        ]
+      }
+    }
+  }
+}

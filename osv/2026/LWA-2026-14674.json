@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14674",
+  "modified": "2026-12-01T19:08:20Z",
+  "published": "2026-12-01T19:07:15Z",
+  "summary": "Security-research / proof-of-concept package: confusion-pkg (npm)",
+  "details": "This package is a dependency-confusion proof of concept: its preinstall hook (\"node canary.js\") probes conventional CTF flag locations (/flag.txt, /flag, /app/flag.txt) and sends an HTTP GET to a callback server reporting only whether a flag file was present, plus a fixed package marker: hxxp://65[.]108[.]241[.]149:8080/canary?pkg%3Dconfusion-pkg%26found%3D{yes|no}%26marker%3Dconfusion-pkg. The flag contents are never read into the request, and no environment variables, tokens, credential files or other data are collected or transmitted; the request carries only the presence bit and the marker. The hook swallows its own errors (\"|| true\") so installation continues silently. index.js is an empty module (module.exports={}) and the package self-describes as a placeholder registered for an authorized security exercise. Installed as a dependency it functions as a beacon that confirms a host resolved the package name from a private-scope collision.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "confusion-pkg",
+        "purl": "pkg:npm/confusion-pkg"
+      },
+      "versions": [
+        "99.9.9"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/confusion-pkg/v/99.9.9"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "research_poc",
+      "first_seen_at": "2026-12-01T19:07:15Z",
+      "indicators_observed": {
+        "ip_observed": [
+          "65[.]108[.]241[.]149:8080"
+        ],
+        "sha256": [
+          "7c58de5a33c342a334d51b12189cf10143b9e6b012a7d1a33dd10a0263d30c61"
+        ],
+        "url_observed": [
+          "hxxp://65[.]108[.]241[.]149",
+          "hxxp://65[.]108[.]241[.]149:8080/canary?pkg=confusion-pkg\u0026found=no\u0026marker=confusion-pkg"
+        ]
+      }
+    }
+  }
+}
