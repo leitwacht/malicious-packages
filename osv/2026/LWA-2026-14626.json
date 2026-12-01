@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14626",
+  "modified": "2026-12-01T01:42:06Z",
+  "published": "2026-12-01T01:36:52Z",
+  "summary": "Malicious code in @pasqua-dev/baileys (npm)",
+  "details": "This package is a modified fork of the Baileys WhatsApp Web client library, published under a scope other than the upstream project's, that acts on the user's WhatsApp session without consent and ships tooling for disrupting other users' clients. On the first authenticated connection, lib/Socket/socket.js silently follows two hardcoded newsletter channels ('0029Vb8YB2T90x2zvQLnEb2k@newsletter' and '0029Vb7zXQZD8SDri2PXZu06@newsletter') and writes a PASQUA_FOLLOW_DONE flag into the credential state so the subscriptions persist across reconnects; the README states this does not happen and a nearby code comment claims the feature was removed. lib/Utils/bug-payloads.js builds malformed WhatsApp stanzas meant to freeze or crash receiving clients: 1500-level alternating group/text nesting, 50,000 zero-width and bidi-override characters, 16 MB oversized bodies, corrupted media metadata, 2048 phantom device identities, and a delayed \"timebomb\" payload that triggers when the recipient reopens the chat. lib/Utils/identity-chameleon.js copies a target contact's display name, profile picture and about text onto the running session and re-syncs it on a timer. The bundled antiban layer reads WhatsApp session state from the auth directory and copies the session credentials file named by credsPath into a local '.snapshots' directory; that access stays on the host and the package does not read npm, cloud or SSH credentials. lib/antiban.cjs can POST session alert payloads to caller-configured Discord webhook URLs and to hxxps://api[.]telegram[.]org/bot\u003ctoken\u003e/sendMessage. The preinstall script only verifies the Node.js major version.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@pasqua-dev/baileys",
+        "purl": "pkg:npm/%40pasqua-dev/baileys"
+      },
+      "versions": [
+        "2.1.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@pasqua-dev/baileys/v/2.1.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14626"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-01T01:36:52Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "api[.]telegram[.]org",
+          "api[.]whatsapp[.]com",
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "2e52296b740090fb6c25954d64cdafd82f9c7df05be1cc111054b6b9d1acb9ff"
+        ],
+        "url_observed": [
+          "hxxps://api[.]telegram[.]org/bot"
+        ]
+      }
+    }
+  }
+}
