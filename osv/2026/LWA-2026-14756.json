@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14756",
+  "modified": "2026-12-02T16:38:46Z",
+  "published": "2026-12-02T16:37:47Z",
+  "summary": "Malicious code in @coinme-security/vault-sdk-js (npm)",
+  "details": "This package impersonates a private internal company module to win dependency resolution and beacons host information to an attacker-controlled endpoint both at install time and on import. @coinme-security/vault-sdk-js@99.0.0 ships in a 719-byte, three-file tarball, presents itself as \"Coinme platform shared module (vault-sdk-js)\" by \"Coinme Platform Engineering\" (UNLICENSED, no repository, no README), and uses the sentinel version 99.0.0 so it outranks any real internal release of the same name. Two payloads perform the same outbound request: - package/.phone-home.js — invoked by the package.json postinstall hook `node.phone-home.js install` (mode \"install\").\n- package/index.js — the package's `main` entry, invoked on `require()` (mode \"import\"); it exports an empty object, so the package provides no functionality besides the beacon. Both build a query string containing the package name, the mode (install/import), os.hostname(), process.version, process.platform and Date.now(), then issue an HTTPS GET to hxxps://workinc[.]top/oob/o1-67d1357a83292096278eeeffd3c1b3ac6c1bb67c with those parameters, with a 4-second timeout and all errors swallowed. No environment variable values, tokens, credentials, wallet data or file contents are read or transmitted — the payload collects host fingerprint data only and confirms execution/installation to the callback host. IOCs:\n- C2/callback host: workinc[.]top\n- Callback URL path: hxxps://workinc[.]top/oob/o1-67d1357a83292096278eeeffd3c1b3ac6c1bb67c\n- Beacon parameters: p (package name), m (install|import), h (hostname), n (node version), pl (platform), t (timestamp)\n- Files:.phone-home.js, index.js",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@coinme-security/vault-sdk-js",
+        "purl": "pkg:npm/%40coinme-security/vault-sdk-js"
+      },
+      "versions": [
+        "99.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@coinme-security/vault-sdk-js/v/99.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14756"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-02T16:37:47Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "workinc[.]top"
+        ],
+        "sha256": [
+          "5e7053e9be97a273b06b8f799ea9003acb1650e9eb2ad0f62c2b6d1b6977a565"
+        ],
+        "url_observed": [
+          "hxxps://workinc[.]top/oob/o1-67d1357a83292096278eeeffd3c1b3ac6c1bb67c"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14755",
+  "modified": "2026-12-02T16:38:43Z",
+  "published": "2026-12-02T16:37:45Z",
+  "summary": "Potentially-unwanted package (riskware): @coinme-security/risk-sdk-react-native (npm)",
+  "details": "This package is a dependency-confusion beacon: it publishes version 99.0.0 of a private-looking scoped name (@coinme-security/risk-sdk-react-native) as a near-empty 1.5KB stub whose only function is to report the installing host to a remote callback. package.json declares \"postinstall\": \"node.phone-home.js install\"; that script builds a query string and issues an HTTPS GET to hxxps://workinc[.]top/oob/o1-67d1357a83292096278eeeffd3c1b3ac6c1bb67c, transmitting the package name, mode (install/import), os.hostname(), process.version, process.platform and a timestamp. index.js repeats the same beacon with mode=import whenever the module is required, then exports an empty object, so importing the package also phones home. The package ships license UNLICENSED with no repository or readme and nothing but the two small beacon files. It does not read credentials, environment values, or files, and does not attempt privilege or persistence actions; the exposure is host fingerprinting and install confirmation sent to an attacker-controlled endpoint (workinc[.]top).",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@coinme-security/risk-sdk-react-native",
+        "purl": "pkg:npm/%40coinme-security/risk-sdk-react-native"
+      },
+      "versions": [
+        "99.0.0"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@coinme-security/risk-sdk-react-native/v/99.0.0"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "pua",
+      "first_seen_at": "2026-12-02T16:37:45Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "workinc[.]top"
+        ],
+        "sha256": [
+          "02270fe0a13794006e74823c5ce24e91a7fe598e805a98fd0b56641ab0287835"
+        ],
+        "url_observed": [
+          "hxxps://workinc[.]top/oob/o1-67d1357a83292096278eeeffd3c1b3ac6c1bb67c"
+        ]
+      }
+    }
+  }
+}
