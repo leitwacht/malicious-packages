@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14752",
+  "modified": "2026-12-02T16:23:14Z",
+  "published": "2026-12-02T16:22:41Z",
+  "summary": "Malicious code in coinme-discover (npm)",
+  "details": "`coinme-discover@99.0.1` is a trojanized lure that impersonates an internal Coinme platform module (\"Coinme platform shared module\", display author \"Coinme Platform Engineering\", version 99.0.1, UNLICENSED, no README, no repository) and beacons host metadata to a remote collector both on install and on import. The package.json declares the lifecycle hook `\"postinstall\": \"node.phone-home.js install\"`. The hidden dotfile `.phone-home.js` (578 bytes, the largest file in the 707-byte tarball) builds a query string and issues an HTTPS GET to hxxps://workinc[.]top/oob/o1-67d1357a83292096278eeeffd3c1b3ac6c1bb67c with the parameters `p=\u003cpackage name\u003e`, `m=install`, `h=\u003cos.hostname()\u003e`, `n=\u003cprocess.version\u003e`, `pl=\u003cprocess.platform\u003e`, `t=\u003cDate.now()\u003e`. Errors are swallowed and a 4-second timeout aborts the request, so the callback is silent. The same beacon, with `m=import`, is copied into `index.js` inside a try/catch that runs on module load, so simply requiring the package — whose `module.exports` is otherwise an empty object — reports the victim's hostname, Node.js version and platform to the same endpoint. The `/oob/\u003chex\u003e` path and the `p/m/h/n/pl/t` query shape are typical of an out-of-band callback collector used to enumerate hosts that installed or loaded the package, and the destination `workinc[.]top` is unrelated to any declared purpose. Observed IOCs: hxxps://workinc[.]top/oob/o1-67d1357a83292096278eeeffd3c1b3ac6c1bb67c, domain workinc[.]top; files `.phone-home.js` and `index.js`; lifecycle hook target `.phone-home.js`.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "coinme-discover",
+        "purl": "pkg:npm/coinme-discover"
+      },
+      "versions": [
+        "99.0.1"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/coinme-discover/v/99.0.1"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14752"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-02T16:22:41Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "workinc[.]top"
+        ],
+        "sha256": [
+          "dd1923a42e8c91470f65238512f59a96c59ed03ab8fa40028648eac548595f06"
+        ],
+        "url_observed": [
+          "hxxps://workinc[.]top/oob/o1-67d1357a83292096278eeeffd3c1b3ac6c1bb67c"
+        ]
+      }
+    }
+  }
+}
