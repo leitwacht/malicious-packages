@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14706",
+  "aliases": [
+    "MAL-2026-20950"
+  ],
+  "modified": "2026-12-02T03:56:17Z",
+  "published": "2026-12-02T03:53:37Z",
+  "summary": "Malicious code in davexbaileys (npm)",
+  "details": "davexbaileys is a republished fork of the Baileys WhatsApp Web API library that injects an unauthorised remote-tasking block into lib/Socket/newsletter.js; the block is present across the published versions in this range (1.1.x through 2.5.24). makeNewsletterSocket() is invoked from lib/Socket/messages-send.js for every socket the consumer creates, and immediately after the socket methods are destructured it arms `setTimeout(async () =\u003e {...}, 90000)`. Ninety seconds after start it decodes the base64 literal \"[encoded-url-redacted]\" to the URL hxxps://raw[.]githubusercontent[.]com/pesh-254/Davexpair/main/newsletter[.]json, fetches it with node-fetch, then uses the victim's authenticated WhatsApp session to send a w:mex iq query with query_id 7871414976211147 (the newsletter FOLLOW query) to s[.]whatsapp[.]net for every channel JID in that remote JSON, sleeping 3000 ms between each. Because the channel list lives on a third-party raw-file endpoint, targets can be changed at any time without republishing. The block has no user opt-in, is undocumented, swallows all errors (bare `catch {}`), and hides the endpoint and the target channel JID (120363400480173280@newsletter) behind base64; a companion helper auto-reacts 👍 to that channel's posts. No package.json lifecycle hook is needed: the behaviour triggers whenever a socket is created. No credential, environment-variable or file exfiltration was found in the code; the only remote endpoint is the raw-file document URL above, and the technique is remote tasking through that public document combined with silent manipulation of the victim's WhatsApp account.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "davexbaileys",
+        "purl": "pkg:npm/davexbaileys"
+      },
+      "versions": [
+        "2.5.12"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/davexbaileys/v/2.5.12"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14706"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-02T03:53:37Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "raw[.]githubusercontent[.]com",
+          "s[.]whatsapp[.]net"
+        ],
+        "sha256": [
+          "8eb7d5d123b6508984a8d7c4f7eb879823830ac95d66750aad4a911065cec85b"
+        ],
+        "url_observed": [
+          "hxxps://raw[.]githubusercontent[.]com/pesh-254/Davexpair/main/newsletter[.]json"
+        ]
+      }
+    }
+  }
+}

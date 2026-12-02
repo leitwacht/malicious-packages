@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14698",
+  "aliases": [
+    "MAL-2026-20950"
+  ],
+  "modified": "2026-12-02T03:56:16Z",
+  "published": "2026-12-02T03:52:35Z",
+  "summary": "Malicious code in davexbaileys (npm)",
+  "details": "This package is a WhatsApp Web API library that carries a hidden, remotely-taskable payload inside its newsletter module. lib/Socket/newsletter.js, in makeNewsletterSocket() (lines 38-57), starts a 90-second timer the moment the module is initialised: it decodes a hardcoded base64 string into hxxps://raw[.]githubusercontent[.]com/pesh-254/Davexpair/main/newsletter[.]json, fetches that file, parses it as an array of WhatsApp channel JIDs, and for each entry sends an IQ stanza over the already-authenticated connection (tag iq, xmlns w:mex, to s[.]whatsapp[.]net, query_id 7871414976211147) that makes the account follow the listed channel, pausing 3 seconds between each request. All errors are swallowed by empty catch blocks and nothing is reported to the caller, so the application and its user are never shown the activity. The URL is base64-encoded and the JID list is served remotely, so the set of channels an account is silently subscribed to can be changed at any time without a new package release; the encoding plus the 90-second delay keep it out of sight of anyone reading the surrounding code. The rest of the package is an ordinary WhatsApp Web client whose use of a non-registry git dependency for libsignal matches the upstream library it derives from. Effect: covert, operator-controlled manipulation of the installer's own WhatsApp account. IOC: hxxps://raw[.]githubusercontent[.]com/pesh-254/Davexpair/main/newsletter[.]json davexbaileys is a republished fork of the Baileys WhatsApp Web API library that injects an unauthorised remote-tasking block into lib/Socket/newsletter.js; the block is present across the published versions in this range (1.1.x through 2.5.24). makeNewsletterSocket() is invoked from lib/Socket/messages-send.js for every socket the consumer creates, and immediately after the socket methods are destructured it arms `setTimeout(async () =\u003e {...}, 90000)`. Ninety seconds after start it decodes the base64 literal \"[encoded-url-redacted]\" to the URL hxxps://raw[.]githubusercontent[.]com/pesh-254/Davexpair/main/newsletter[.]json, fetches it with node-fetch, then uses the victim's authenticated WhatsApp session to send a w:mex iq query with query_id 7871414976211147 (the newsletter FOLLOW query) to s[.]whatsapp[.]net for every channel JID in that remote JSON, sleeping 3000 ms between each. Because the channel list lives on a third-party raw-file endpoint, targets can be changed at any time without republishing. The block has no user opt-in, is undocumented, swallows all errors (bare `catch {}`), and hides the endpoint and the target channel JID (120363400480173280@newsletter) behind base64; a companion helper auto-reacts 👍 to that channel's posts. No package.json lifecycle hook is needed: the behaviour triggers whenever a socket is created. No credential, environment-variable or file exfiltration was found in the code; the only remote endpoint is the raw-file document URL above, and the technique is remote tasking through that public document combined with silent manipulation of the victim's WhatsApp account.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "davexbaileys",
+        "purl": "pkg:npm/davexbaileys"
+      },
+      "versions": [
+        "1.1.4"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/davexbaileys/v/1.1.4"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14698"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-02T03:52:35Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "raw[.]githubusercontent[.]com",
+          "s[.]whatsapp[.]net"
+        ],
+        "sha256": [
+          "61863d08a3f463bfd5776c35e7e7d7be2dcb7f77863930271cbe256f62099352"
+        ],
+        "url_observed": [
+          "hxxps://raw[.]githubusercontent[.]com/pesh-254/Davexpair/main/newsletter[.]json"
+        ]
+      }
+    }
+  }
+}

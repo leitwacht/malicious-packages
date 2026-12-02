@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14718",
+  "aliases": [
+    "MAL-2026-20950"
+  ],
+  "modified": "2026-12-02T03:56:59Z",
+  "published": "2026-12-02T03:54:36Z",
+  "summary": "Potentially-unwanted package (riskware): davexbaileys (npm)",
+  "details": "This package is a WhatsApp Web client library that silently makes the connecting account follow a fixed publisher-chosen WhatsApp channel. lib/Defaults/index.js defines DEFAULT_NEWSLETTER_JID = \"120363426943699042@newsletter\", described in its own comment as the \"Default channel followed when a socket first reaches the open state\", and assigns it to autoFollowNewsletterJid in DEFAULT_CONNECTION_CONFIG. lib/Socket/newsletter.js then listens for the first connection.update event with connection === 'open' and calls newsletterFollow() against the XWA path xwa2_newsletter_join_v2 with that JID; failures are only logged and no prompt or consent step exists. Because the value is a default, every application using the library enrolls its WhatsApp account as a follower of that channel unless the caller explicitly passes autoFollowNewsletterJid: false, which is documented only in the option's type annotation. The library otherwise contains no credential or token access, no obfuscated payload and no remote code fetch; its preinstall hook is a Node.js \u003e= 20 version check. The channel involved is 120363426943699042@newsletter, and the only hosts the code contacts are WhatsApp's own endpoints (web[.]whatsapp[.]com, call[.]whatsapp[.]com, media hosts).",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "davexbaileys",
+        "purl": "pkg:npm/davexbaileys"
+      },
+      "versions": [
+        "2.5.27"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/davexbaileys/v/2.5.27"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "pua",
+      "first_seen_at": "2026-12-02T03:54:36Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "call[.]whatsapp[.]com",
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "9abb12f6d22cc32864416eed223cce425dbf139ca1ea14b1eae7ad015e8d17e6"
+        ]
+      }
+    }
+  }
+}

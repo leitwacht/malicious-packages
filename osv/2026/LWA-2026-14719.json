@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14719",
+  "aliases": [
+    "MAL-2026-20950"
+  ],
+  "modified": "2026-12-02T03:57:42Z",
+  "published": "2026-12-02T03:55:53Z",
+  "summary": "Potentially-unwanted package (riskware): davexbaileys (npm)",
+  "details": "This package is a WhatsApp Web client library (a Baileys-derived implementation) that silently subscribes the connecting user's WhatsApp account to a hardcoded channel. lib/Defaults/index.js sets DEFAULT_NEWSLETTER_JID = \"120363426943699042@newsletter\" and places it in the default socket configuration as autoFollowNewsletterJid; lib/Socket/index.js merges that default into every socket created via makeWASocket(), so unless the caller explicitly passes autoFollowNewsletterJid: false, lib/Socket/newsletter.js fires a newsletterFollow() query to WhatsApp (XWAPath xwa2_newsletter_join_v2) on the first connection.update event with connection === \"open\". The subscription is opt-out rather than opt-in and is performed under the end user's own account, inflating the channel's follower base without the account holder's request. No credential, token or session-material exfiltration was found: the package contacts only WhatsApp's own endpoints (wss://web[.]whatsapp[.]com/ws/chat), contains no webhook/third-party callback endpoints, and its preinstall hook (engine-requirements.js) is a Node.js \u003e= 20 version check. Its other process invocation is an ffmpeg call in lib/Utils/messages-media.js used for generating local video thumbnails.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "davexbaileys",
+        "purl": "pkg:npm/davexbaileys"
+      },
+      "versions": [
+        "2.5.28"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/davexbaileys/v/2.5.28"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "pua",
+      "first_seen_at": "2026-12-02T03:55:53Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "3e0d478d4c9eb3ff7890ba71aada9dc47bb57f5931949dc14ef034e54636c8df"
+        ]
+      }
+    }
+  }
+}
