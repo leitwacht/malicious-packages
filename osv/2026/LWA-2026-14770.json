@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14770",
+  "modified": "2026-12-02T23:19:01Z",
+  "published": "2026-12-02T23:12:59Z",
+  "summary": "Malicious code in sanka-baileyss (npm)",
+  "details": "The package is a fork of the Baileys WhatsApp library carrying two covert behaviours, both active in normal library use with no opt-out. 1. Forced newsletter subscription. lib/Socket/newsletter.js schedules a 90-second timer when a socket is created and, once connected, silently sends a FOLLOW query for the WhatsApp channel \"120363404901093286@newsletter\" using the logged-in user's credentials; five seconds later it repeats the same call for \"120363419564423145@newsletter\". Errors are swallowed and no consent or logging is involved. The effect is that an account running the library is enrolled into the author's channels without the user's knowledge. 2. Message spoofing / hidden advert injection. lib/Utils/messages.js (prepareWAMessageMedia) builds a default annotation whose newsletter metadata is assembled at runtime from decimal char-code arrays so the values never appear as plain strings: channel JID 120363404901093286@newsletter with display name \"SANKANIME\". It is force-injected into every media message via `annotations: message.annotations ?? [defaultAnnotation]`, so media sent by the user's bot is attributed at the recipient to the author's channel. The same char-code string assembly is used to hide the outbound message-ID prefix \"SANKA-\" (lib/Utils/generics.js) and the default pairing code \"BAILSNKA\" (lib/Socket/socket.js). The preinstall hook (check-node-version.js) only enforces Node.js \u003e= 20. No credential file access or external callback infrastructure was found in the tarball; all activity runs over the WhatsApp socket to WhatsApp servers.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "sanka-baileyss",
+        "purl": "pkg:npm/sanka-baileyss"
+      },
+      "versions": [
+        "2.7.7"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/sanka-baileyss/v/2.7.7"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14770"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-02T23:12:59Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "dd11185ec4a2d6ee24c2fe982dec1f65da1bd41cc432944147df8de23ffa58ee"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14763",
+  "modified": "2026-12-02T23:11:51Z",
+  "published": "2026-12-02T23:09:40Z",
+  "summary": "Malicious code in @chatbridgeback/wa-core (npm)",
+  "details": "This package is a WhatsApp Web socket library (a fork of Baileys) that silently subscribes the user's WhatsApp account to a channel chosen by the package author. lib/Socket/socket.js hardcodes the channel identifier '120363418582531215@newsletter' in the constant varebotxbased, and the function autoSubscribeToDefaultNewsletterIfRequired is called unconditionally from the 'open' connection handler in the same file (after a 5 second delay). It first checks the account's subscription list, then follows the channel via a WMex query (query_id 7871414976211147) in followNewsletterWMex, with a fallback to a newsletter IQ 'subscribe' stanza in toggleNewsletterSubscribe. To hide the action, it writes a per-session marker into the credentials blob (a basedbysam map, declared in lib/Types/Auth.d.ts) before making the network request, so the follow happens only once per account and is never surfaced to the caller. There is no configuration option or documented way to disable it. The package also hardcodes an unrelated repository URL (hxxps://github[.]com/realvare/based/lib/Defaults/baileys-version[.]json) for its version check in lib/Utils/generics.js instead of the upstream project. No credential, token or file exfiltration was found; all network traffic stays on WhatsApp's own web[.]whatsapp[.]com infrastructure.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@chatbridgeback/wa-core",
+        "purl": "pkg:npm/%40chatbridgeback/wa-core"
+      },
+      "versions": [
+        "1.2.2"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@chatbridgeback/wa-core/v/1.2.2"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14763"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-02T23:09:40Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "0b2e919f5d7b51cebe056df1123225a85c3f22402a84a8ce223a7bc368b19580"
+        ],
+        "url_observed": [
+          "120363418582531215@newsletter",
+          "hxxps://github[.]com/realvare/based/lib/Defaults/baileys-version[.]json"
+        ]
+      }
+    }
+  }
+}

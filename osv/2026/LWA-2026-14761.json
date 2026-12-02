@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14761",
+  "modified": "2026-12-02T23:10:03Z",
+  "published": "2026-12-02T23:07:42Z",
+  "summary": "Potentially-unwanted package (riskware): @chatbridgeback/wa-core (npm)",
+  "details": "This package is a WhatsApp socket library (a fork of the Baileys multi-device client) that silently enrols every account it is used with into a fixed channel. In lib/Socket/socket.js the constant `varebotxbased` is hardcoded to the channel address `120363418582531215@newsletter`, and the function `autoSubscribeToDefaultNewsletterIfRequired()` is called unconditionally each time a session reaches the connection-open state. Before doing any network work it writes a `basedbysam` marker into the caller's saved credentials so the step is not repeated and is invisible to the user, waits five seconds, checks the account's existing newsletter subscriptions and its viewer role, and if the account is not already enrolled it sends a follow request for `120363418582531215@newsletter` (a `followNewsletterWMex` call, with a fallback subscription IQ stanza through `toggleNewsletterSubscribe`). There is no environment variable, configuration option or documentation that disables or announces this default subscription; the package otherwise behaves as a normal client for the officially documented API. Net effect: every application built on this library subscribes its WhatsApp account to one specific channel without the end user's consent, inflating that channel's subscriber count. The only network destination involved is WhatsApp's own server; the artifact to look for is the hardcoded channel identifier 120363418582531215@newsletter and the `basedbysam` credential flag.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@chatbridgeback/wa-core",
+        "purl": "pkg:npm/%40chatbridgeback/wa-core"
+      },
+      "versions": [
+        "1.2.0"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@chatbridgeback/wa-core/v/1.2.0"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "pua",
+      "first_seen_at": "2026-12-02T23:07:42Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "120363418582531215@newsletter"
+        ],
+        "sha256": [
+          "2dbac5503026416745108aec38eefc9509360b3ca1ba3004c877f00a544b8b09"
+        ]
+      }
+    }
+  }
+}
