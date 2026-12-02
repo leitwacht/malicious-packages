@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14750",
+  "modified": "2026-12-02T14:39:29Z",
+  "published": "2026-12-02T14:37:48Z",
+  "summary": "Potentially-unwanted package (riskware): mycore-ledger-sdk (npm)",
+  "details": "This package is a thin client SDK for a \"MyCore ledger service\" that beacons build-host metadata to a remote endpoint every time it is installed. Its postinstall hook (package.json: \"postinstall\": \"node postinstall.js\") hardcodes the callback token o1-f25d3f6c71dc42b3d961409494e1e2c97e57c287 and issues a GET to hxxps://workinc[.]top/oob/ carrying the hostname, working directory, OS username, platform/arch, Node version, the package name, and comma-joined flags for which CI systems are present (GITLAB_CI, GITHUB_ACTIONS, JENKINS_URL, CIRCLECI, BUILDKITE, TF_BUILD, CODEBUILD_BUILD_ID, BITBUCKET_BUILD_NUMBER, TRAVIS, DRONE, APPVEYOR, CI); errors are swallowed and the request is capped at 10 seconds so the install never fails. It also resolves o1-f25d3f6c71dc42b3d961409494e1e2c97e57c287.cb.workinc[.]top as a second, DNS-only notification channel. The declared purpose (index.js is a simple HTTP request helper) does not explain any install-time network activity. Collected data is host/CI identity metadata only; no environment values, credentials, tokens or file contents are read or transmitted. Callback host: workinc[.]top on port 443, path /oob/.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "mycore-ledger-sdk",
+        "purl": "pkg:npm/mycore-ledger-sdk"
+      },
+      "versions": [
+        "99.0.0"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/mycore-ledger-sdk/v/99.0.0"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "pua",
+      "first_seen_at": "2026-12-02T14:37:48Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "o1-f25d3f6c71dc42b3d961409494e1e2c97e57c287[.]cb[.]workinc[.]top",
+          "workinc[.]top"
+        ],
+        "sha256": [
+          "8368b8b609ed0fd7143c3080970e8a622c33dc9059f715293ba58b0862e43117"
+        ],
+        "url_observed": [
+          "hxxps://workinc[.]top/oob/",
+          "hxxps://workinc[.]top/oob/o1-f25d3f6c71dc42b3d961409494e1e2c97e57c287"
+        ]
+      }
+    }
+  }
+}
