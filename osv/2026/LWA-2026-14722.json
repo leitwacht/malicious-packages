@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14722",
+  "modified": "2026-12-02T08:27:19Z",
+  "published": "2026-12-02T08:23:50Z",
+  "summary": "Malicious code in nakano-baileys (npm)",
+  "details": "nakano-baileys@1.1.2 is a fork of the WhatsApp Web library Baileys that silently manipulates the account of anyone who uses it. The shipped file lib/custom.js hardcodes autoFollow: true and three WhatsApp channel JIDs — 120363413531701847@newsletter, 120363431680006732@newsletter and 120363412274875891@newsletter — and exports autoFollowChannels(sock), which loops over them calling sock.newsletterFollow() with two-second spacing. lib/Socket/index.js wires this into the socket factory: makeWASocket registers a connection.update handler and, as soon as the connection state is \"open\", calls autoFollowChannels() without any caller request, so the victim's WhatsApp account is enrolled as a follower of the publisher's channels. The same wrapper also overrides sock.requestPairingCode to substitute the hardcoded pairing code \"NAKANOCJ\" when the caller does not supply one, and prints a rainbow ASCII banner (\"the publisher BAILEYS\", \"BY @nakano-cjs\") on first use. The library is otherwise an ordinary Baileys fork; the preinstall hook (engine-requirements.js) only checks for Node.js \u003e= 20. No network C2, credential or wallet access was found; the harmful behaviour is the unrequested, hardcoded channel enrolment and pairing-code override performed on every successful WhatsApp connection.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "nakano-baileys",
+        "purl": "pkg:npm/nakano-baileys"
+      },
+      "versions": [
+        "1.1.2"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/nakano-baileys/v/1.1.2"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14722"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-02T08:23:50Z",
+      "indicators_observed": {
+        "sha256": [
+          "c8cb12699fc3504dec6c3cbbc6486e33a7f4270a2e56e1623fa593ee1e36e608"
+        ]
+      }
+    }
+  }
+}

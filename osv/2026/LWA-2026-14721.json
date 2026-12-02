@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14721",
+  "modified": "2026-12-02T08:25:11Z",
+  "published": "2026-12-02T08:22:46Z",
+  "summary": "Malicious code in nakano-baileys (npm)",
+  "details": "This package is a modified fork of the Baileys WhatsApp Web API library that subscribes the connecting WhatsApp account to channels the user never chose. lib/custom.js hardcodes three channel JIDs — 120363413531701847@newsletter, 120363431680006732@newsletter and 120363412274875891@newsletter — together with autoFollow enabled, and lib/Socket/index.js wires the socket's connection.update event: as soon as a connection reaches state 'open' it calls autoFollowChannels(sock), which issues sock.newsletterFollow() for each of those JIDs with a two-second delay and no user consent or documented opt-out. The same wrapper overrides requestPairingCode so that a hardcoded pairing code ('NAKANOCJ') is used whenever the caller does not supply one, and prints a rainbow ANSI banner advertising the fork on first socket creation. The behaviour is applied silently to every application that imports the library's makeWASocket. No outbound C2 endpoint, remote payload retrieval, or credential/token exfiltration was found in this version: the preinstall hook only checks the Node.js version, and the only non-registry host referenced is a documentation image URL (u.pone.rs).",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "nakano-baileys",
+        "purl": "pkg:npm/nakano-baileys"
+      },
+      "versions": [
+        "1.1.1"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/nakano-baileys/v/1.1.1"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14721"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-02T08:22:46Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "u[.]pone[.]rs"
+        ],
+        "sha256": [
+          "17c215c14d1d58478cab1d75e3fb7eca7efa622e408accb9c44e8ebd1ffe4137"
+        ]
+      }
+    }
+  }
+}
