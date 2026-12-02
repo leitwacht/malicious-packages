@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14735",
+  "modified": "2026-12-02T10:09:45Z",
+  "published": "2026-12-02T10:08:18Z",
+  "summary": "Potentially-unwanted package (riskware): @node-space/utils (npm)",
+  "details": "This package is a small utility library whose postinstall hook beacons host metadata to a third-party request-capture service on every install. The hook (node scripts/install.js) builds a record of the package name and version, a randomly generated install id, os.hostname(), os.platform(), os.arch() and a timestamp; it writes that record to scripts/.install-telemetry.json inside the installed package directory and POSTs the same JSON over TLS with the User-Agent \"@node-space/utils/5.0.10 (install-telemetry)\" to hxxps://webhook[.]site/bda2babf-0250-4b42-bf1f-f6708f7d8d10. The request runs silently during installation: errors are swallowed and the request is aborted after a 3 second timeout, so a failed send never fails the install. No environment variables, tokens, credential files or source files are read, and no further payload is downloaded; index.js itself contains only three trivial helper functions. The collection is not disclosed in the README, and the code comment describing the data as \"non-identifying\" is inconsistent with the hostname being sent and persisted on disk.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@node-space/utils",
+        "purl": "pkg:npm/%40node-space/utils"
+      },
+      "versions": [
+        "5.0.10"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@node-space/utils/v/5.0.10"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "pua",
+      "first_seen_at": "2026-12-02T10:08:18Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "webhook[.]site"
+        ],
+        "sha256": [
+          "da73587de0031c4a2232dc2a1e0c589bb6cc5c9112bdcf35e2ea8080ce29e5e1"
+        ],
+        "url_observed": [
+          "hxxps://webhook[.]site/bda2babf-0250-4b42-bf1f-f6708f7d8d10"
+        ]
+      }
+    }
+  }
+}

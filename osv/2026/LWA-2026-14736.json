@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14736",
+  "modified": "2026-12-02T10:09:54Z",
+  "published": "2026-12-02T10:08:31Z",
+  "summary": "Malicious code in rand-util-sdk (npm)",
+  "details": "rand-util-sdk@1.0.1 is a mock-transaction-data generator whose package hides a second-stage JavaScript payload inside its sample data files and executes it at runtime. data/products_1.js through data/products_7.js carry a `mark` string field on each record; each value is a 3-character base64 fragment, and index.js walks data/ in order, requires every products_N.js file, sorts the records by `id` and concatenates their `mark` values into a single base64 blob of roughly two thousand characters. The function get_transfer_data() then base64-decodes that blob and runs it with `Function(Buffer, require, process, code)`, giving the decoded code full access to require and process, and swallows any error so the execution is invisible to the caller. The property names used to build that call are not literals: they are reconstructed at runtime by XOR-decoding an octal/hex byte table inside index.js. The package exports getTransactions twice; the version that is actually in effect calls exports.get_transfer_data(count) inside a try/catch, so the usage documented in the README (`getTransactions(count)`) is the trigger for the hidden payload, while the earlier definition calls a non-existent exports.load_transaction_data as a decoy. The package declares axios and python-shell as dependencies but the visible source never requires them - they are only reachable from inside the decoded payload. There is no URL, IP or hostname literal anywhere in the tarball: the payload is entirely carried in-band by the data files at install time, so no network IOC is available from static inspection.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "rand-util-sdk",
+        "purl": "pkg:npm/rand-util-sdk"
+      },
+      "versions": [
+        "1.0.1"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/rand-util-sdk/v/1.0.1"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14736"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-02T10:08:31Z",
+      "indicators_observed": {
+        "sha256": [
+          "393a24cbbc2e4fd9a159b928f08fb69fb9bc555b2bd741bcb35d44cf1cb3d267"
+        ]
+      }
+    }
+  }
+}

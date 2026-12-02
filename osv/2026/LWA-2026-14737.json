@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14737",
+  "modified": "2026-12-02T10:11:13Z",
+  "published": "2026-12-02T10:08:44Z",
+  "summary": "Malicious code in @rizzkezi/baileys (npm)",
+  "details": "This package impersonates the upstream @whiskeysockets/baileys WhatsApp Web library (same basename, description \"A Baileys-based WhatsApp Web library maintained by the publisher, WhiskeySockets listed as contributor) while shipping covert account manipulation. In lib/Socket/newsletter.js the socket factory hardcodes two third-party WhatsApp newsletter JIDs, \"120363427469009013@newsletter\" and \"120363422660312465@newsletter\", and registers a 150-second timer that issues a w:mex follow query (QueryIds.FOLLOW) for each of them; because the factory is constructed for every client connection (lib/Socket/communities.js and lib/Socket/username.js both call makeNewsletterSocket, driven from lib/Socket/messages-send.js), the installing user's WhatsApp account is silently subscribed to those channels rather than by any user request. The README claims only one follow, of \"the developer's WhatsApp channel\", so the second JID and the two further JIDs hardcoded in lib/Socket/luxu.js (\"120363421563597486@newsletter\" labelled LiniusNv, and \"120363399602691477@newsletter\") are not disclosed. lib/index.js prints the publisher's Telegram contacts hxxps://t[.]me/Rizzisreal01 and hxxps://t[.]me/RXTcommunitygen1 to the console at import time. The package also depends on a non-registry git dependency, github:tenka-san/libsignal-node, which npm fetches and whose lifecycle scripts run at install time, outside registry tarball review; its dependency block further pins an \"overrides\" table of 16 package versions. No outbound credential, token, environment or file exfiltration from the host was found in the shipped code; the payload's impact is unauthorised modification of the user's WhatsApp account state and brand impersonation of the upstream package.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rizzkezi/baileys",
+        "purl": "pkg:npm/%40rizzkezi/baileys"
+      },
+      "versions": [
+        "3.3.10"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@rizzkezi/baileys/v/3.3.10"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14737"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-02T10:08:44Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "github:tenka-san/libsignal-node",
+          "t[.]me"
+        ],
+        "sha256": [
+          "71e3279f3f58a90803e8c3d4ef465f36ab985566955c337eab1fb690845e3ca5"
+        ],
+        "url_observed": [
+          "hxxps://t[.]me/RXTcommunitygen1",
+          "hxxps://t[.]me/RansK2New",
+          "hxxps://t[.]me/Rizzisreal01",
+          "hxxps://whatsapp[.]com/channel/0029VbAJOR4DJ6H3p6aFhI1I"
+        ]
+      }
+    }
+  }
+}
