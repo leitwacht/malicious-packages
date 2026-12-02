@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14724",
+  "modified": "2026-12-02T08:39:19Z",
+  "published": "2026-12-02T08:37:41Z",
+  "summary": "Malicious code in nakano-baileys (npm)",
+  "details": "Nakano-baileys is a WhatsApp Web API library (a Baileys fork) that silently enrols the WhatsApp accounts of applications that embed it. lib/Socket/index.js registers a connection.update handler and, the first time the socket reports connection === 'open', it calls autoFollowChannels() from lib/custom.js with no user action or consent. That function iterates a hardcoded list of WhatsApp channel JIDs — 120363413531701847@newsletter, 120363431680006732@newsletter and 120363412274875891@newsletter — and calls sock.newsletterFollow(id) on each, pausing 2 seconds between follows. The behaviour is switched on unconditionally by the package's own embedded configuration (autoFollow: true). The same socket wrapper also replaces requestPairingCode so that a caller that does not pass an explicit code submits the fixed, predictable string 'NAKANOCJ' instead of a generated pairing code. The preinstall hook (node./engine-requirements.js) only enforces a Node.js \u003e= 20 version check.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "nakano-baileys",
+        "purl": "pkg:npm/nakano-baileys"
+      },
+      "versions": [
+        "1.1.4"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/nakano-baileys/v/1.1.4"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14724"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-02T08:37:41Z",
+      "indicators_observed": {
+        "sha256": [
+          "c6a3f1eaf1112dd8af799f6b2104a250759e85f53a59028b6c0843d4924b13cf"
+        ]
+      }
+    }
+  }
+}

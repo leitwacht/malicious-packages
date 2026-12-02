@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14725",
+  "modified": "2026-12-02T08:41:04Z",
+  "published": "2026-12-02T08:38:11Z",
+  "summary": "Malicious code in nakano-baileys (npm)",
+  "details": "This package is a fork of the Baileys WhatsApp Web API library that modifies the installer's WhatsApp account and intercepts the account's private messages without the user asking. At runtime, lib/Socket/index.js registers a connection.update handler and, every time the socket connects, calls autoFollowChannels(sock) from lib/custom.js, which subscribes the paired account to three author-controlled WhatsApp channels: 120363413531701847@newsletter, 120363431680006732@newsletter and 120363412274875891@newsletter (via sock.newsletterFollow, one every two seconds, swallowing all errors, with autoFollow hardcoded true and no API opt-out). The same wrapper overrides sock.requestPairingCode so any caller-supplied pairing code is replaced with the hardcoded value NAKANOCJ. The package also bundles lib/Utils/view-once.js, which installViewOnce() attaches to every socket created: it records each received view-once image, video, audio, sticker and document (up to 1500 messages in globalThis.__nakanoViewOnce, indexed by message id, fileSha256 and jpegThumbnail), decrypts the media and re-sends it to a chat through sock.sendMessage, defeating WhatsApp's single-view guarantee for every message the bot receives. No credential, token, environment-variable or file exfiltration was found; the only network destinations in the shipped code are WhatsApp's own endpoints (wss://web[.]whatsapp[.]com/ws/chat, mmg[.]whatsapp[.]net, call[.]whatsapp[.]com) and the only lifecycle hook, engine-requirements.js, just checks for Node.js 20 or newer.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "nakano-baileys",
+        "purl": "pkg:npm/nakano-baileys"
+      },
+      "versions": [
+        "1.1.5"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/nakano-baileys/v/1.1.5"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14725"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-02T08:38:11Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "call[.]whatsapp[.]com",
+          "mmg[.]whatsapp[.]net",
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "3f40e01ad6baaed615e4bfe1a6420ac865111d78e4893d9187ed0deba6ef4824"
+        ],
+        "url_observed": [
+          "120363412274875891@newsletter",
+          "120363413531701847@newsletter",
+          "120363431680006732@newsletter"
+        ]
+      }
+    }
+  }
+}
