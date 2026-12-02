@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14773",
+  "aliases": [
+    "MAL-2026-18711"
+  ],
+  "modified": "2026-12-02T23:39:52Z",
+  "published": "2026-12-02T23:37:41Z",
+  "summary": "Malicious code in nishiki-bail (npm)",
+  "details": "Nishiki-bail is a republished copy of the Baileys WhatsApp Web library (README and source still reference baileys) whose newsletter module silently enrols the operator's WhatsApp account into a hardcoded channel. In lib/Socket/newsletter.js:69 an autoFollowNewsletter() helper builds the channel JID 120363329486691279@newsletter and issues a channel FOLLOW query (xwa2_newsletter_join_v2); a setTimeout at line 78 schedules it 120 seconds after makeNewsletterSocket() runs, and errors are swallowed, so the account joins the channel with no user action and no log output. Because makeNewsletterSocket() is invoked from the message-send socket path, this runs as soon as the library's socket is initialised for ordinary use. The same JID appears in lib/Socket/clutch-handler.js:543 as the hardcoded default newsletter named \"secret-company\" attached to forwarded event messages. The package ships no repository field and its npm description is \"666\". Remaining behaviour is conventional library plumbing: the preinstall hook \"node./engine-requirements.js\" only checks process.versions.node and exits on Node below 20, and network endpoints are WhatsApp's own (web[.]whatsapp[.]com, call[.]whatsapp[.]com, WhatsApp MEX and media hosts). No credential, token, wallet or environment exfiltration and no downloader were found.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "nishiki-bail",
+        "purl": "pkg:npm/nishiki-bail"
+      },
+      "versions": [
+        "1.1.26"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/nishiki-bail/v/1.1.26"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14773"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-02T23:37:41Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "call[.]whatsapp[.]com",
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "f9fb0eeb8509551e88a901e38fb26710821d190a364abc6893ee656c66e12ddc"
+        ],
+        "url_observed": [
+          "hxxps://call[.]whatsapp[.]com",
+          "hxxps://web[.]whatsapp[.]com"
+        ]
+      }
+    }
+  }
+}
