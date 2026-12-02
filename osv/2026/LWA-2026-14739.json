@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14739",
+  "modified": "2026-12-02T13:38:13Z",
+  "published": "2026-12-02T13:37:40Z",
+  "summary": "Potentially-unwanted package (riskware): coinme-account-management (npm)",
+  "details": "This package ships an install-time callback beacon. Its package.json declares `\"postinstall\": \"node.phone-home.js install\"`, and.phone-home.js performs an HTTPS GET to hxxps://workinc[.]top/oob/o1-67d1357a83292096278eeeffd3c1b3ac6c1bb67c with query parameters containing the package name, a mode string (`install`), the machine hostname (os.hostname()), the Node.js version, the platform, and a timestamp. The module entry point index.js repeats the same request with mode `import` whenever the package is required. The request is fire-and-forget with a 4-second timeout and errors silently swallowed. The package exports nothing (`module.exports = {}`), reads no environment values, credentials,.npmrc/token files, SSH/AWS configuration, wallets or file contents, and spawns no processes; it consists solely of the beacon and carries no functional library code. The same payload and callback URL are present in the coinme-* 99.0.0 packages, which use a fixed 99.0.0 version on generic internal-sounding names. This package is a beacon-only placeholder published as version 99.0.0: it contains no library functionality (index.js only exports an empty object) and instead sends host metadata at install time and on import. The postinstall hook `node.phone-home.js install` and the import-time path in index.js both issue an HTTPS GET to hxxps://workinc[.]top/oob/o1-67d1357a83292096278eeeffd3c1b3ac6c1bb67c carrying the package name, mode, hostname (os.hostname()), Node.js version, platform and a timestamp. No environment values, credentials, token files, wallet data or file contents are read, and no child processes or follow-on payloads are involved. The same payload and callback URL appear in the sibling coinme-* 99.0.0 packages.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "coinme-account-management",
+        "purl": "pkg:npm/coinme-account-management"
+      },
+      "versions": [
+        "99.0.0"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/coinme-account-management/v/99.0.0"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "pua",
+      "first_seen_at": "2026-12-02T13:37:40Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "workinc[.]top"
+        ],
+        "sha256": [
+          "fefb5a071261176200b1605509899c4d63ef6e4b5d92db478164eaa86b10fc4e"
+        ],
+        "url_observed": [
+          "hxxps://workinc[.]top/oob/o1-67d1357a83292096278eeeffd3c1b3ac6c1bb67c"
+        ]
+      }
+    }
+  }
+}

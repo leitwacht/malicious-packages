@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14740",
+  "modified": "2026-12-02T13:38:17Z",
+  "published": "2026-12-02T13:37:41Z",
+  "summary": "Malicious code in coinme-discover (npm)",
+  "details": "This package is a trojanized-clone-shaped dependency-confusion package: it publishes version 99.0.0 under a name and description (\"Coinme platform shared module\") presented as an internal platform module, ships no functionality other than a callback, and beacons host metadata to a remote endpoint on both install and import. It declares the postinstall hook \"node.phone-home.js install\";.phone-home.js issues an HTTPS GET to hxxps://workinc[.]top/oob/o1-67d1357a83292096278eeeffd3c1b3ac6c1bb67c with query parameters carrying the package name, the invocation mode, os.hostname(), process.version, process.platform and a millisecond timestamp. The main entry index.js performs the same request with mode=import and then exports an empty object, so merely requiring the module triggers the callback. The /oob/ path is an out-of-band callback used to confirm that the install resolved on the victim host. The code discards the response body and does not read environment variables, tokens, credentials, wallet data or files; the only data sent is the host and runtime fingerprint. The publisher identity in the manifest does not match the organization the package claims to represent.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "coinme-discover",
+        "purl": "pkg:npm/coinme-discover"
+      },
+      "versions": [
+        "99.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-829",
+            "name": "Inclusion of Functionality from Untrusted Control Sphere"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/coinme-discover/v/99.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14740"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "dependency_confusion",
+      "first_seen_at": "2026-12-02T13:37:41Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "workinc[.]top"
+        ],
+        "sha256": [
+          "d47b36c538f97ac0b76036fb4608ece1c1e5f01a6908e4acb9e6f5820268f05a"
+        ],
+        "url_observed": [
+          "hxxps://workinc[.]top/oob/o1-67d1357a83292096278eeeffd3c1b3ac6c1bb67c"
+        ]
+      }
+    }
+  }
+}
