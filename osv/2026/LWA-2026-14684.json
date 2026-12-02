@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14684",
+  "aliases": [
+    "MAL-2026-20948"
+  ],
+  "modified": "2026-12-02T03:40:40Z",
+  "published": "2026-12-02T03:39:34Z",
+  "summary": "Malicious code in sanka-baileyss (npm)",
+  "details": "Sanka-baileyss is a modified copy of the Baileys WhatsApp multi-device library that silently manipulates the linked WhatsApp account of whoever installs it. Hardcoded channel follow: lib/Socket/newsletter.js schedules an unconditional 90-second timer when its newsletter helpers are loaded. When it fires, the library sends wmex query \"FOLLOW\" IQs on the user's authenticated session for channel 120363401219396932@newsletter, and five seconds later for channel 120363419564423145@newsletter. Both calls are wrapped in swallowed try/catch blocks, so the account silently subscribes to the author's channels with no user consent, no log output and no API call from the application. Hidden channel identity and promotional injection: the same channel JID and the name \"SANKANIME\" are stored as decimal character-code arrays and rebuilt at runtime with String.fromCharCode (lib/Socket/dugong.js handleEvent, lib/Utils/messages.js), which hides them from literal-string inspection. handleEvent stamps every event message the library sends with forwardedNewsletterMessageInfo { newsletterName: \"SANKANIME\", newsletterJid: 120363401219396932@newsletter } and sets remoteJid to status@broadcast — advertising metadata injected into the installer's outgoing messages. Message and pairing-code fingerprinting: lib/Utils/generics.js builds the prefix \"SANKA-\" via String.fromCharCode and prepends it to every generated message ID; lib/Socket/socket.js requestPairingCode sets a default pairing code decoded from character codes (\"BAILSNKA\"). IOCs: WhatsApp channel 120363401219396932@newsletter (display name \"SANKANIME\"), WhatsApp channel 120363419564423145@newsletter, message-ID prefix \"SANKA-\", default pairing code \"BAILSNKA\". No external C2 host or IP is used; the abuse travels over the legitimate WhatsApp websocket (wss://web[.]whatsapp[.]com/ws/chat). The package ships no credential or file exfiltration.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "sanka-baileyss",
+        "purl": "pkg:npm/sanka-baileyss"
+      },
+      "versions": [
+        "2.4.6"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/sanka-baileyss/v/2.4.6"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14684"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-02T03:39:34Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "web[.]whatsapp[.]com"
+        ],
+        "other_observed": [
+          "120363401219396932@newsletter",
+          "120363419564423145@newsletter"
+        ],
+        "sha256": [
+          "97ff42761e00ef3a0a6bc8060a12fad024a2a07c23eebb145f9892a81afb7b80"
+        ],
+        "url_observed": [
+          "wss://web[.]whatsapp[.]com/ws/chat"
+        ]
+      }
+    }
+  }
+}

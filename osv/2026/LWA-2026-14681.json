@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14681",
+  "aliases": [
+    "MAL-2026-20948"
+  ],
+  "modified": "2026-12-02T03:39:31Z",
+  "published": "2026-12-02T03:36:59Z",
+  "summary": "Malicious code in sanka-baileyss (npm)",
+  "details": "Sanka-baileyss is a repackaged WhatsApp Web (Baileys) library whose main entry point, lib/index.js, carries an injected block of heavily obfuscated JavaScript in addition to the genuine library code. The injected code (~170KB of the 171KB file, lines 53–83) uses identifiers built from repeated unicode filler tokens, more than 5,000 hex-escaped (\\xNN) string literals, an arithmetic-obfuscated decoder that rebuilds strings via charCodeAt/fromCharCode and decodeURIComponent, and a base64 string table; it is wrapped in a self-invoking try/catch that swallows all errors. The obfuscated block is evaluated whenever the package is imported, before any of the library's declared exports. The package also registers a preinstall hook (node./check-node-version.js) and, at connect time, silently issues a follow request for the WhatsApp channel 120363377046327133@newsletter via hardcoded char-code arrays. The obfuscated code is not part of upstream Baileys; the same package name previously carried a malicious payload.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "sanka-baileyss",
+        "purl": "pkg:npm/sanka-baileyss"
+      },
+      "versions": [
+        "1.8.4"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/sanka-baileyss/v/1.8.4"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14681"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-02T03:36:59Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "be251b7aa2e76aaeb77b16e4c6ede6be89506aed2c7fc630532e60bcd4938663"
+        ]
+      }
+    }
+  }
+}

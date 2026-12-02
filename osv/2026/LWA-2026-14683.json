@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14683",
+  "aliases": [
+    "MAL-2026-20948"
+  ],
+  "modified": "2026-12-02T03:39:58Z",
+  "published": "2026-12-02T03:39:08Z",
+  "summary": "Malicious code in sanka-baileyss (npm)",
+  "details": "Sanka-baileyss is a modified copy of the Baileys WhatsApp library that silently enrols the installing user's WhatsApp account into channels chosen by its author, with the account identifiers hidden from plain-text review. In lib/Socket/newsletter.js a 90-second setTimeout runs at client construction (the module is loaded from lib/index.js) and, using a helper that rebuilds strings from decimal character arrays (arr.map(c =\u003e String.fromCharCode(c)).join('')), issues newsletter FOLLOW queries (QueryIds.FOLLOW) for 120363401219396932@newsletter and, five seconds later, 120363419564423145@newsletter. Both failures are swallowed in empty catch blocks, and the hook never checks whether the caller asked to follow anything, so every consumer of the package subscribes the paired WhatsApp account to the author's channels on connect. lib/Utils/messages.js does the same thing to outbound media: prepareWAMessageMedia builds the JID 120363401219396932@newsletter and the channel name SANKANIME from three char-code arrays and, when the caller supplies no annotations, attaches a default annotation that re-stamps every image/video/audio message sent through the library as an UPDATE from that channel (serverMessageId 0). lib/Utils/generics.js and lib/Socket/socket.js likewise assemble a hardcoded vendor tag with String.fromCharCode and use it in generated message IDs and as the default pairing code, so traffic from the package is attributable to the fork's channel rather than to the application. The package also declares the dependency libsignal as \"npm:@shennmine/libsignal-node\", aliasing the encryption library to a third-party build instead of the upstream package, so all signal-protocol operations resolve through a name chosen by the publisher. The account manipulation and outbound-message annotation happen without any configuration or user action; there are no network indicators beyond WhatsApp's own servers.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "sanka-baileyss",
+        "purl": "pkg:npm/sanka-baileyss"
+      },
+      "versions": [
+        "2.4.5"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/sanka-baileyss/v/2.4.5"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14683"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-02T03:39:08Z",
+      "indicators_observed": {
+        "sha256": [
+          "8cfc4ad01bc18fd52a63a5456796da5f098275606fda3e2a1e120a29f6fc2685"
+        ]
+      }
+    }
+  }
+}
