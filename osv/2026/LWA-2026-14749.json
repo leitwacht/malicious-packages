@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14749",
+  "modified": "2026-12-02T14:23:15Z",
+  "published": "2026-12-02T14:22:40Z",
+  "summary": "Malicious code in mycore-sdk (npm)",
+  "details": "Mycore-sdk ships a postinstall hook (package.json: \"postinstall\": \"node postinstall.js\") that fingerprints the installing build host and beacons it to a remote endpoint on every install. The hook generates a random install id and collects the machine hostname, current working directory, OS username, platform-architecture, Node.js version, and which CI systems are present by testing the environment variable NAMES GITLAB_CI, GITHUB_ACTIONS, CI, JENKINS_URL, CIRCLECI, BUILDKITE, TF_BUILD, CODEBUILD_BUILD_ID, BITBUCKET_BUILD_NUMBER, TRAVIS, DRONE and APPVEYOR. It sends that data in a GET query string to hxxps://workinc[.]top/oob/o1-f25d3f6c71dc42b3d961409494e1e2c97e57c287 (parameters id, h, c, u, p, node, ci, src) and in parallel resolves o1-f25d3f6c71dc42b3d961409494e1e2c97e57c287[.]cb[.]workinc[.]top as a secondary DNS-only callback channel. Both calls are wrapped in try/catch with a discarded result and a timeout so the install completes silently regardless of the outcome. The advertised functionality is inert cover: index.js is a thin HTTP client wrapper and the README only repeats the \"MyCore payments platform\" description; the package declares no repository and is published as version 99.0.1 of a payments/card-processing SDK name. mycore-sdk ships a postinstall hook (package.json: \"postinstall\": \"node postinstall.js\") that fingerprints the installing build host and beacons it to a remote endpoint on every install. The hook generates a random 8-byte install id and collects the machine hostname, current working directory, OS username, platform-architecture, Node.js version, and which CI systems are present by testing the environment variable NAMES GITLAB_CI, GITHUB_ACTIONS, CI, JENKINS_URL, CIRCLECI, BUILDKITE, TF_BUILD, CODEBUILD_BUILD_ID, BITBUCKET_BUILD_NUMBER, TRAVIS, DRONE and APPVEYOR. It then sends that data in a GET query string to hxxps://workinc[.]top/oob/o1-f25d3f6c71dc42b3d961409494e1e2c97e57c287 (path /oob/\u003coperator token\u003e, parameters id, h, c, u, p, node, ci, src) and in parallel resolves the DNS name o1-f25d3f6c71dc42b3d961409494e1e2c97e57c287[.]cb[.]workinc[.]top as a secondary DNS-only callback channel. Both calls are wrapped in try/catch with a discarded result and a timeout, so the install completes silently whether or not the callback succeeds. The advertised functionality is inert cover: index.js is a ~30-line thin HTTP client wrapper and the README only repeats the \"MyCore payments platform\" description; the package declares no repository and is published as version 99.0.1 of an internal-looking payments/card-processing SDK name.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "mycore-sdk",
+        "purl": "pkg:npm/mycore-sdk"
+      },
+      "versions": [
+        "99.0.1"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/mycore-sdk/v/99.0.1"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14749"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-02T14:22:40Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "o1-f25d3f6c71dc42b3d961409494e1e2c97e57c287[.]cb[.]workinc[.]top",
+          "workinc[.]top"
+        ],
+        "sha256": [
+          "c664808753974f90aa4a4b67efe6f08ebfceee8db7085423fb0e3f0276735acc"
+        ],
+        "url_observed": [
+          "hxxps://workinc[.]top/oob/o1-f25d3f6c71dc42b3d961409494e1e2c97e57c287"
+        ]
+      }
+    }
+  }
+}
