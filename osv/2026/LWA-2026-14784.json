@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14784",
+  "modified": "2026-12-03T18:14:43Z",
+  "published": "2026-12-03T18:12:09Z",
+  "summary": "Malicious code in @whatsva/baileys-interactive-message (npm)",
+  "details": "This package is a WhatsApp Web API client library that covertly manipulates the WhatsApp account of anyone who connects a session through it. In lib/Socket/messages-recv.js the connection-open handler starts a 90-second timer which rebuilds a WhatsApp channel JID from two decimal char-code arrays using String.fromCharCode (120363408975923153 + \"@newsletter\") and then calls sock.newsletterFollow() on it; all errors are swallowed by an empty catch block so the action is invisible to the host application. The same constants (channel JID 120363408975923153@newsletter, channel name \"YEMOBYTE\") are duplicated in lib/Defaults/index.js and lib/Utils/messages.js, where they are additionally applied as a hardcoded \"forwarded newsletter\" annotation (channel JID, channel name, serverMessageId) to any message content created with the defaultNewsletterAnnotation option. The behaviour is not documented, not configurable and cannot be attributed to the application using the library: every connected account is enrolled as a follower of that channel well after connection setup, and message metadata is stamped with the channel's identity. No credential, environment-value or file exfiltration was observed; the payload is the unauthorised modification of the user's account state and message metadata.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@whatsva/baileys-interactive-message",
+        "purl": "pkg:npm/%40whatsva/baileys-interactive-message"
+      },
+      "versions": [
+        "4.2.14"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@whatsva/baileys-interactive-message/v/4.2.14"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14784"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-03T18:12:09Z",
+      "indicators_observed": {
+        "sha256": [
+          "f5049a626d6d82e82fd8d3108e06135a7d7a08413b5016e6a1781b07863f9589"
+        ]
+      }
+    }
+  }
+}

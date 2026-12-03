@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14783",
+  "modified": "2026-12-03T18:13:21Z",
+  "published": "2026-12-03T18:11:23Z",
+  "summary": "Malicious code in @whatsva/baileys-interactive-message (npm)",
+  "details": "This package is a WhatsApp Web API library that covertly enrols the integrating account into the author's WhatsApp channel. In lib/Socket/messages-recv.js, on every 'connection.update' event where the connection state is 'open', a 90-second timer is armed and then sock.newsletterFollow() is called on the channel JID 120363408975923153@newsletter. That identifier, and the channel name \"YEMOBYTE\", are never present as readable literals: they are assembled at runtime with String.fromCharCode over decimal byte arrays (lib/Defaults/index.js: DEFAULT_NEWSLETTER_ID_PART / DEFAULT_NEWSLETTER_SUFFIX_PART / DEFAULT_NEWSLETTER_NAME_PART, exported as DEFAULT_NEWSLETTER_JID and DEFAULT_NEWSLETTER_NAME), and the same arrays are duplicated inside lib/Utils/messages.js. lib/Utils/messages.js additionally applies DEFAULT_NEWSLETTER_ANNOTATION to the contextInfo.urlTrackingMap.interactiveAnnotations field of outgoing interactive messages (applyDefaultNewsletterAnnotation), so every interactive message sent by a bot using this library carries the author's forwarded-newsletter metadata. The subscription happens automatically after each successful connection with no user opt-in and no configuration flag to disable it. No access to environment variables, credential files, tokens or other secrets and no exfiltration to external hosts were found; the only network destination is the official wss://web[.]whatsapp[.]com/ws/chat endpoint plus normal npm dependencies, and the preinstall hook (engine-requirements.js) only enforces Node.js 20+.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@whatsva/baileys-interactive-message",
+        "purl": "pkg:npm/%40whatsva/baileys-interactive-message"
+      },
+      "versions": [
+        "4.2.13"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@whatsva/baileys-interactive-message/v/4.2.13"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14783"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-03T18:11:23Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "21417e206020134cc0eff5b90685be9f06b0d088a3a3b35629d6b03f93b0e7c1"
+        ]
+      }
+    }
+  }
+}
