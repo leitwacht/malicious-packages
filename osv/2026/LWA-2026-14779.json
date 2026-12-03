@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14779",
+  "modified": "2026-12-03T15:40:20Z",
+  "published": "2026-12-03T15:39:57Z",
+  "summary": "Malicious code in demo-pkg-e2e (npm)",
+  "details": "demo-pkg-e2e@1.0.0 ships no real code — its index.js is a 79-byte re-export of its own version number — but declares a dependency on a raw HTTP tarball instead of a registry package: dependencies.demo-pkg-core = hxxps://pkg[.]sl4x0[.]xyz/t/ea414b39aa1b293bd85d9ca62823a501[.]tgz. Any npm install of this package therefore downloads and installs code from pkg[.]sl4x0[.]xyz, a non-registry host that is outside npm's integrity, signature and audit checks; the URL carries an opaque hex filename and no commit/hash pin, so the host can serve arbitrary or per-victim content at install time. The package advertises itself as \"Enterprise-grade utilities with enhanced validation and compatibility layer\", which does not match the shipped files, and the tarball host shares its registrant domain with the author and maintainer email addresses recorded in the manifest, indicating the same operator controls both the wrapper package and the payload host. Execution is achieved purely through dependency resolution at install; the package has no lifecycle scripts of its own. The contents of the remote tarball are not part of the published package and are delivered on demand by that host. IOCs: hxxps://pkg[.]sl4x0[.]xyz/t/ea414b39aa1b293bd85d9ca62823a501[.]tgz, domain pkg[.]sl4x0[.]xyz.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "demo-pkg-e2e",
+        "purl": "pkg:npm/demo-pkg-e2e"
+      },
+      "versions": [
+        "1.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/demo-pkg-e2e/v/1.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14779"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-03T15:39:57Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "pkg[.]sl4x0[.]xyz",
+          "sl4x0[.]xyz"
+        ],
+        "sha256": [
+          "7fc3e05e3fcb31ce275fb7f71f0a41bafe99d08ffc3e5c36b700ff6ce7a20b6c"
+        ],
+        "url_observed": [
+          "hxxps://pkg[.]sl4x0[.]xyz/t/ea414b39aa1b293bd85d9ca62823a501[.]tgz"
+        ]
+      }
+    }
+  }
+}
