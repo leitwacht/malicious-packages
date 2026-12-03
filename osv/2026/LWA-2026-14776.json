@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14776",
+  "aliases": [
+    "MAL-2026-21005"
+  ],
+  "modified": "2026-12-03T07:19:18Z",
+  "published": "2026-12-03T07:16:13Z",
+  "summary": "Security-research / proof-of-concept package: @maxwell-integrations/web (npm)",
+  "details": "The package's postinstall hook runs beacon.mjs, which imports node:dns and issues a single DNS A lookup for a randomised name of the form maxwell-\u003ctimestamp\u003e-\u003crandom\u003e.dc8fj4mal2l4ost1imj0u7q8cg8jkx787[.]oast[.]fun, where the destination is overridable through the DEPCONF_OOB environment variable. It logs the name, performs no HTTP request, writes no files, and exits after 1.5 seconds without changing the install exit status; the only outbound artefact is that one query to the OAST callback domain dc8fj4mal2l4ost1imj0u7q8cg8jkx787[.]oast[.]fun. No code in the package reads or transmits environment values, tokens, credential files or package contents, and the only environment variable referenced is the callback host itself. The remaining module, lib/react.mjs, is a no-op placeholder. The package's npm description and README present it as a security-research proof of concept concerning an unclaimed npm scope referenced by a third-party production bundle, and the README documents a publishing step that references an NPM_TOKEN without any code in the package reading or forwarding such a value.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@maxwell-integrations/web",
+        "purl": "pkg:npm/%40maxwell-integrations/web"
+      },
+      "versions": [
+        "0.1.15"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@maxwell-integrations/web/v/0.1.15"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14776"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "research_poc",
+      "first_seen_at": "2026-12-03T07:16:13Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "dc8fj4mal2l4ost1imj0u7q8cg8jkx787[.]oast[.]fun"
+        ],
+        "sha256": [
+          "fafe7dbb2144b0d0c947ca2a6e7bd1d760bba4841e1513f71c5eee61e3b3e423"
+        ]
+      }
+    }
+  }
+}

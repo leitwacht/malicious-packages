@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14777",
+  "aliases": [
+    "MAL-2026-21005"
+  ],
+  "modified": "2026-12-03T07:17:21Z",
+  "published": "2026-12-03T07:16:25Z",
+  "summary": "Security-research / proof-of-concept package: @maxwell-integrations/web (npm)",
+  "details": "Dependency-confusion package: it publishes a squatted scoped name at version 0.1.99 (four files, ~4KB, UNLICENSED) whose postinstall hook runs beacon.mjs. beacon.mjs issues a single DNS lookup for a random, timestamp-derived label (maxwell-\u003cDate.now()\u003e-\u003crandom\u003e) under the hardcoded callback domain dc8fj4mal2l4ost1imj0u7q8cg8jkx787[.]oast[.]fun — overridable with the DEPCONF_OOB environment variable — then exits 0 after 1.5s without altering the install result. The package self-describes as a dependency-confusion proof-of-concept beacon aimed at detecting whether a private scope's builds resolve the squatted name from the public registry. lib/react.mjs is an inert placeholder module (MaxwellFab / MaxwellAssistant return null). Observed traffic is limited to the DNS callback carrying only a random label; no host, user, environment, credential or file data is read or transmitted.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@maxwell-integrations/web",
+        "purl": "pkg:npm/%40maxwell-integrations/web"
+      },
+      "versions": [
+        "0.1.99"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@maxwell-integrations/web/v/0.1.99"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14777"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "research_poc",
+      "first_seen_at": "2026-12-03T07:16:25Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "dc8fj4mal2l4ost1imj0u7q8cg8jkx787[.]oast[.]fun"
+        ],
+        "sha256": [
+          "63e13f8a12434c0f6e00a17e971eeb19bf1e1f7bf68936ad61ee9d40c2bd6209"
+        ],
+        "url_observed": [
+          "maxwell-1796282188413-o7nkas[.]dc8fj4mal2l4ost1imj0u7q8cg8jkx787[.]oast[.]fun"
+        ]
+      }
+    }
+  }
+}

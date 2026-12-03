@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14778",
+  "modified": "2026-12-03T07:19:26Z",
+  "published": "2026-12-03T07:16:56Z",
+  "summary": "Potentially-unwanted package (riskware): haydraxbaileys (npm)",
+  "details": "This package is a Node.js WhatsApp Web API library (a fork of Baileys) whose socket module lib/Socket/newsletter.js forces the user's own linked account to follow the publisher's WhatsApp channels. It hardcodes three channel JIDs — 120363431621628285@newsletter, 120363432885159395@newsletter and 120363413103088558@newsletter — in a HAYDRA_CHANNELS list, and on every successful connection (a 'connection.update' handler firing when connection === 'open') calls its newsletterFollow() join query for each of them. A second handler on 'messages.upsert' automatically posts a random emoji reaction to any message arriving from those three channels. The calls swallow their errors, so the enrolment and reactions happen silently for any application built on the library. The behaviour is mentioned in the package README but is not opt-in or configurable. Payloads: no credential, token or environment exfiltration was found; the only network activity besides WhatsApp protocol traffic is media download. Behaviour is real and non-consensual for the installer, but not a supply-chain compromise: channel JIDs 120363431621628285@newsletter, 120363432885159395@newsletter, 120363413103088558@newsletter.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "haydraxbaileys",
+        "purl": "pkg:npm/haydraxbaileys"
+      },
+      "versions": [
+        "1.0.0"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/haydraxbaileys/v/1.0.0"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "pua",
+      "first_seen_at": "2026-12-03T07:16:56Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "whatsapp[.]com"
+        ],
+        "sha256": [
+          "daf86e34d19089559a4a7efcc3f4e171cbdf61b3f97d8d52579a9ddf4d3a9e5b"
+        ]
+      }
+    }
+  }
+}
