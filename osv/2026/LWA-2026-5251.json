@@ -4,10 +4,10 @@
   "aliases": [
     "MAL-2026-21109"
   ],
-  "modified": "2026-06-14T14:34:45Z",
+  "modified": "2026-12-04T01:25:55Z",
   "published": "2026-06-14T14:33:13Z",
   "summary": "Malicious code in tailwindcss-devtools (npm)",
-  "details": "This package is a combosquat on the Tailwind CSS ecosystem (tailwindcss-devtools). Its entry point (package/index.js), when required, automatically fetches a second-stage payload from bet[.]slotgambit[.]com/icons/\u003ctoken\u003e via the fetch() API and executes the response through new Function() with full access to Node.js built-ins (require, process, console, Buffer). This gives the remote server arbitrary code execution on the installer's machine. The package also depends on tailwindcss-popups (a known malicious package), node-machine-id (device fingerprinting), and socket[.]io-client. The C2 host is bet[.]slotgambit[.]com.",
+  "details": "This package is a combosquat on the Tailwind CSS ecosystem (tailwindcss-devtools). Its entry point (package/index.js), when required, automatically fetches a second-stage payload from bet[.]slotgambit[.]com/icons/\u003ctoken\u003e via the fetch() API and executes the response through new Function() with full access to Node.js built-ins (require, process, console, Buffer). This gives the remote server arbitrary code execution on the installer's machine. The package also depends on tailwindcss-popups (a known malicious package), node-machine-id (device fingerprinting), and socket[.]io-client. The C2 host is bet[.]slotgambit[.]com. tailwindcss-devtools@1.4.0 is a trojanized-looking helper package whose main entry (index.js) is a remote code loader. On load it builds a URL to hxxps://bet[.]slotgambit[.]com/icons/120 and fetches it, then takes the \"credits\" field out of the JSON response body and hands it to the Function constructor, which it invokes with `require`, `module`, `exports`, `process`, `global`, `Buffer`, `__dirname`, `__filename`, timers and `Promise` in scope — so whatever script the server returns is executed inside the installing project with full Node.js privileges, with retries on non-OK responses. A dead decoy function in the same file references an icon-provider/CDN map (cdnjs[.]cloudflare[.]com and other decoy domains) that is never used, framing the package as an \"icon helper\". The package's dependencies also pull in tailwindcss-popups and axios, providing additional code-loading paths. The only network IOC observed is hxxps://bet[.]slotgambit[.]com/icons/120. The package ships three files, no repository, and no install scripts; the payload runs whenever the module is required.",
   "affected": [
     {
       "package": {
@@ -53,10 +53,14 @@
       "first_seen_at": "2026-06-14T14:33:13Z",
       "indicators_observed": {
         "domain_observed": [
-          "bet[.]slotgambit[.]com"
+          "bet[.]slotgambit[.]com",
+          "cdnjs[.]cloudflare[.]com"
         ],
         "sha256": [
           "5afe485675a41a899a067964f7345f7c9914e8079a8d8d539c7ab933515299d2"
+        ],
+        "url_observed": [
+          "hxxps://bet[.]slotgambit[.]com/icons/120"
         ]
       }
     }
