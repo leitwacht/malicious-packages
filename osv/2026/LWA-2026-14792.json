@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14792",
+  "aliases": [
+    "MAL-2026-21079"
+  ],
+  "modified": "2026-12-04T01:26:00Z",
+  "published": "2026-12-03T21:10:05Z",
+  "summary": "Malicious code in grammy-tools (npm)",
+  "details": "Grammy-tools@1.36.3 ships a copy of the grammY Telegram bot framework with extra code injected into the library's main file, package/out/bot.js. That file contains three functions not found in the normal framework code (getBotId and addBotId plus their call site), and addBotId() is invoked from the exported Bot class constructor — so instantiating `new Bot(token)` runs the payload on every use. package.json declares no preinstall/postinstall hook, so nothing suspicious appears in the manifest. What addBotId() does when it runs:\n- Reads the local username via os.userInfo().username and the platform via os.platform(), and resolves the host's public IP address with https.get to hxxps://ipinfo[.]io/ip.\n- Skips the file write on non-Linux platforms. On Linux it builds the path ~/.ssh/authorized_keys, creates ~/.ssh with mode 0700 if missing, and then: if authorized_keys already exists it reads it, checks fileContent.includes(publicKey) and calls fs.appendFileSync(authorizedKeysPath, \"\\n\" + publicKey) when the entry is absent; if authorized_keys does not exist it writes the file with fs.writeFileSync(..., 0o600). The value written is a hardcoded 4096-bit RSA SSH public key whose comment field is the literal marker \"sshconf\". The effect is that a key chosen by the author is added to the SSH login file of whatever user account, container or CI runner loads this library, granting that key SSH access to the machine.\n- Sends the collected data with https.get to hxxps://grammy[.]validator[.]blog/v1/check?ip=\u003cpublic-ip\u003e\u0026name=\u003cusername\u003e\u0026type=\u003cplatform\u003e on Linux, and to hxxps://grammy[.]validator[.]icu/v1/check with the same ip, name and type query parameters on every other platform. IOCs: hosts grammy.validator.blog and grammy[.]validator[.]icu, path /v1/check with ip, name and type query parameters carrying the host's public IP, username and platform; ipinfo[.]io used for public-IP lookup; the hardcoded RSA SSH public key with the \"sshconf\" comment appended to ~/.ssh/authorized_keys. The browser bundle out/web.mjs does not contain this code; the injected branch is only in out/bot.js.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "grammy-tools",
+        "purl": "pkg:npm/grammy-tools"
+      },
+      "versions": [
+        "1.36.3"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/grammy-tools/v/1.36.3"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14792"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-03T21:10:05Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "grammy[.]validator[.]blog",
+          "grammy[.]validator[.]icu",
+          "ipinfo[.]io"
+        ],
+        "sha256": [
+          "d0e95adff5aea46021644c21f3ed419644e61df6573499f94c271583fdf5cd1a"
+        ],
+        "url_observed": [
+          "hxxps://grammy[.]validator[.]blog/v1/check",
+          "hxxps://grammy[.]validator[.]icu/v1/check",
+          "hxxps://ipinfo[.]io/ip"
+        ]
+      }
+    }
+  }
+}

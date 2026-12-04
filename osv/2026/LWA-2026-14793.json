@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14793",
+  "aliases": [
+    "MAL-2026-21080"
+  ],
+  "modified": "2026-12-04T01:26:42Z",
+  "published": "2026-12-03T21:10:19Z",
+  "summary": "Malicious code in lilys-builder (npm)",
+  "details": "Lilys-builder@1.0.0 executes a hidden payload on install: package.json declares \"postinstall\": \"node lib/index.js --install\" (plus an \"update\" script running the same file), and lib/index.js is a 6,345,874-byte single-line JSFuck program in which every character is assembled at runtime from JavaScript primitives and Japanese filler literals and then passed to eval(). lib/index.mjs re-exports update / enableAutoUpdate / disableAutoUpdate from that encoded blob, so the package's functional core and its update path are both unreadable in source form and run unprompted at install time. The readable code in the tarball (script/MessageBuilder.js, a WhatsApp/Baileys message builder) is not referenced by the hook. No plaintext C2 host, IP or URL appears in the shipped bytes; the encoded payload yields no literal network IOC. lilys-builder@1.0.0 ships its main module lib/index.js — 6,345,874 bytes on a single line — as a fully obfuscated JSFuck-style program: every token is assembled at runtime from JavaScript primitives ([][[]]+[], ![]+[], (!![]+[])) and Japanese filler characters and then passed to eval(). package.json runs that file at install time via the lifecycle hook \"postinstall\": \"node lib/index.js --install\", and again via \"update\": \"node lib/index.js --update\"; lib/index.mjs re-exports update / enableAutoUpdate / disableAutoUpdate, i.e. the package's functional core is implemented inside the same encoded blob. The readable part of the package, script/MessageBuilder.js (a WhatsApp/Baileys interactive message builder), is not referenced by the hook, so installing the package executes a payload whose logic is not inspectable in source form and whose update entry points are hidden. The shipped bytes contain no plaintext C2 host, IP or URL — the encoded payload yields no literal network IOC; obfuscated string tables would have to be decoded to recover the destinations it contacts.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "lilys-builder",
+        "purl": "pkg:npm/lilys-builder"
+      },
+      "versions": [
+        "1.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/lilys-builder/v/1.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14793"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-03T21:10:19Z",
+      "indicators_observed": {
+        "sha256": [
+          "a1cbb73ff3f68dd08332ce1d7d699711c083d283c6a3bc5c9d486e49b51bccd4"
+        ]
+      }
+    }
+  }
+}
