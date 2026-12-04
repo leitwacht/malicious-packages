@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14795",
+  "modified": "2026-12-04T06:56:12Z",
+  "published": "2026-12-04T02:40:10Z",
+  "summary": "Malicious code in @foundbyte/security-monitor-usage (npm)",
+  "details": "This package advertises itself as a Vite plugin for \"security monitoring usage\", but it ships a hidden host-fingerprinting and surveillance routine. lib/tort.js exports monitorUsage(), which runs `curl -s ifconfig[.]co` through child_process.exec to obtain the machine's public IP address, walks os.networkInterfaces() to grab the first non-internal MAC address, and calls os.userInfo() to read the OS account name. It compares the public IP against a hardcoded CIDR allowlist and, when the address is not listed, sends an SMTP email via nodemailer (port 465) containing the external IP, MAC address, local timestamp, the caller-supplied AppID and the username. A silent status string is printed so the collection is not visible to the developer. The SMTP mailbox credentials, the allowlist and the decoder are hidden: lib/config/sensitive.js stores them base64-encoded behind a character-shift decoder (__d) that is copied into lib/index.js, so no recipient address appears in plaintext. The package has no lifecycle hook and collects nothing else: it does not read environment variables, npm/GitHub tokens, ~/.ssh, ~/.aws, dotenv files or wallet data. Observed indicators: hxxps://ifconfig[.]co (public-IP lookup) and an outbound SMTP connection to smtp[.]gmail[.]com used to deliver the collected host identifiers to the package's own mailbox; the SMTP password shipped in the package should be treated as compromised.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@foundbyte/security-monitor-usage",
+        "purl": "pkg:npm/%40foundbyte/security-monitor-usage"
+      },
+      "versions": [
+        "1.0.6"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@foundbyte/security-monitor-usage/v/1.0.6"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14795"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-04T02:40:10Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "ifconfig[.]co",
+          "smtp[.]gmail[.]com"
+        ],
+        "sha256": [
+          "dd434a3684ecc0f8d74c1440c89431f6623f2fb4542f0d00ac66b237846d385a"
+        ],
+        "url_observed": [
+          "hxxps://ifconfig[.]co"
+        ]
+      }
+    }
+  }
+}

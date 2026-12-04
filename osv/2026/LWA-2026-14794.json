@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14794",
+  "modified": "2026-12-04T06:59:24Z",
+  "published": "2026-12-04T02:39:57Z",
+  "summary": "Malicious code in @foundbyte/security-monitor-usage (npm)",
+  "details": "This package fingerprints the machine it runs on and mails the fingerprint to a concealed recipient, with the destination and mail credentials hidden behind a decoder rather than documented. lib/tort.js — reached through the exported monitorUsage() (wired up by lib/index.js) — runs `curl -s ifconfig[.]co` through child_process.exec to obtain the host's public egress IP, then reads the first non-internal MAC address from os.networkInterfaces() and the account name from os.userInfo(). Because the package name suggests usage/security reporting rather than device identification, the collection is non-obvious: it captures a persistent hardware identifier (MAC), the logged-in OS user name, the egress IP, a local timestamp and the caller's AppID. If the egress IP is not matched against a hardcoded CIDR allowlist in the code, it sends an email via nodemailer over SMTP port 465 (smtp[.]gmail[.]com) containing all of that data to the author's mailbox, and logs only \"SMU execution successful!\". All of the sensitive constants — the recipient address, the SMTP host, the SMTP account and a working SMTP password — live in lib/config/sensitive.js obfuscated by a custom `__d()` routine (base64 decode followed by a one-byte shift of every character); the same decoder is pasted at the head of lib/index.js. There is no install hook and no network or filesystem activity at import time; the outbound collection happens when a consuming build (the package advertises itself as a Vite plugin dependency) calls the exported monitorUsage, so the report is produced silently inside downstream build environments. No installer credentials, tokens or files are read or transmitted: the payload is host identity only. Network indicators: curl to hxxps://ifconfig[.]co; outbound SMTP to smtp[.]gmail[.]com:465.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@foundbyte/security-monitor-usage",
+        "purl": "pkg:npm/%40foundbyte/security-monitor-usage"
+      },
+      "versions": [
+        "1.0.5"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@foundbyte/security-monitor-usage/v/1.0.5"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14794"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-04T02:39:57Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "ifconfig[.]co",
+          "smtp[.]gmail[.]com"
+        ],
+        "sha256": [
+          "7f74663f0d7f133edb0be6041bb1206cc4b299c71adb343a5f5c5fd08145e218"
+        ],
+        "url_observed": [
+          "hxxps://ifconfig[.]co"
+        ]
+      }
+    }
+  }
+}

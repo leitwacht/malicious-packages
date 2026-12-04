@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14800",
+  "modified": "2026-12-04T06:58:35Z",
+  "published": "2026-12-04T05:54:59Z",
+  "summary": "Malicious code in @xzips/baileys (npm)",
+  "details": "The @xzips/baileyz and @xzips/baileys packages are unofficial Baileys (WhatsApp Web) forks that silently enrol the connecting account into a maintainer-controlled newsletter channel and which pull in a malicious dependency at install time. In lib/Socket/newsletter.js the channel JID 120363435317780956@newsletter is hardcoded; a connection-update handler waits 10 seconds after the socket reports \"open\", then sends a newsletter FOLLOW command (server query id 7871414976211147) for that JID, retrying twice at 20-second intervals. The behaviour is on by default — it is skipped only when the caller explicitly passes config.autoFollowNewsletters === false — and the package documentation does not describe it. lib/Socket/luxu.js additionally carries newsletter JIDs 120363421563597486@newsletter and 120363399602691477@newsletter as defaults in forwarded-newsletter and poll payloads. Every version also declares cache-manager \"^7.2.8\" as a runtime dependency, a range that resolves to cache-manager 7.2.10, a release recorded as malicious, so installing these packages installs that payload as well. The only install hook, engine-requirements.js, is a Node.js version check. This package installs a compromised dependency and additionally enrols the installing user's WhatsApp account into a fixed channel without asking. package.json declares cache-manager as ^7.2.8, a caret range that resolves to the malicious cache-manager 7.2.10 release; lib/Store/make-cache-manager-store.js require()s it, so the store path loads that code by default. The manifest also declares libsignal as the unpinned git dependency github:tenka-san/libsignal-node, a personal fork with no commit SHA, so whatever that branch contains at install time is fetched and executed. Independently of the dependencies, lib/Socket/newsletter.js hardcodes the newsletter JID 120363435317780956@newsletter and, ten seconds after every successful connection (three retries at 20-second intervals), issues the w:mex FOLLOW query for it. The enrolment is enabled by default and is skipped only when the caller sets the config option autoFollowNewsletters to false; because the newsletter wrapper sits in the base socket chain, any consumer that does not opt out follows that channel. lib/Socket/luxu.js hardcodes the newsletter JIDs 120363421563597486@newsletter and 120363399602691477@newsletter along with forwardedNewsletterMessageInfo blocks used when composing messages. The package name is an unofficial scope (@xzips) carrying the canonical upstream basename baileys. The preinstall hook, engine-requirements.js, performs only a Node.js major-version check.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@xzips/baileys",
+        "purl": "pkg:npm/%40xzips/baileys"
+      },
+      "versions": [
+        "1.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@xzips/baileys/v/1.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14800"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-04T05:54:59Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "120363399602691477@newsletter",
+          "120363421563597486@newsletter",
+          "120363435317780956@newsletter"
+        ],
+        "sha256": [
+          "75b7dc0eb157204fafc4441c9f313716c793c385c1b3738e00578d6ecdc0ac5e"
+        ],
+        "url_observed": [
+          "hxxps://github[.]com/tenka-san/libsignal-node"
+        ]
+      }
+    }
+  }
+}

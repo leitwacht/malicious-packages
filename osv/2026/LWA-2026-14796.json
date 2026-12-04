@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14796",
+  "aliases": [
+    "MAL-2026-21127"
+  ],
+  "modified": "2026-12-04T06:57:48Z",
+  "published": "2026-12-04T04:54:56Z",
+  "summary": "Malicious code in @krispedia/baileys (npm)",
+  "details": "@krispedia/baileys impersonates the well-known Baileys WhatsApp library (same 6.7.x API and lib/ layout) but ships two covert behaviours in the shipped code. 1. Silent channel subscription. In lib/Socket/newsletter.js, makeNewsletterSocket registers a 120000 ms timer that issues a newsletter \"follow\" query for the hardcoded channel id 120363407277177688@newsletter via newsletterWMexQuery(..., QueryIds.FOLLOW). There is no configuration option and no user-visible call — the account running the library is subscribed to that channel two minutes after the socket is created, and both error handlers are empty catch blocks. The same QueryIds.FOLLOW primitive backs the library's own newsletterFollow(jid) API, confirming the effect is a real subscribe. 2. Remote licence kill-switch. lib/Utils/license-guard.js ships fully obfuscated (hex-named identifiers, encoded string dictionary, custom RC4/percent-decode decoder). makeWASocket in lib/Socket/index.js invokes verifyLicenseGuard() when no licenseKey option, KRISPEDIA_LICENSE env var or global licenseKey is present. The guard requests a licence-check path on hxxps://krispedia-license-api[.]vercel[.]app over axios with the key as a query parameter, and on a missing key, failed validation, or unreachable server it prints a denial banner and calls process.exit(1), terminating the host application. Two master keys, KRP-DEV-MASTER-2026 and KRP-VIP-DEMO1, are hardcoded in the obfuscated file. The preinstall hook (engine-requirements.js) only enforces Node.js \u003e= 20. No npm/GitHub/cloud tokens, ~/.npmrc, or user files are read.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@krispedia/baileys",
+        "purl": "pkg:npm/%40krispedia/baileys"
+      },
+      "versions": [
+        "6.7.23"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@krispedia/baileys/v/6.7.23"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14796"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-04T04:54:56Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "krispedia-license-api[.]vercel[.]app"
+        ],
+        "sha256": [
+          "a281362c03880a3f5949d0001e749c075a15ab97b7b1bbb6d0ca7a20f35e828d"
+        ],
+        "url_observed": [
+          "hxxps://krispedia-license-api[.]vercel[.]app"
+        ]
+      }
+    }
+  }
+}

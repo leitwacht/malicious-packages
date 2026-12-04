@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14797",
+  "aliases": [
+    "MAL-2026-21127"
+  ],
+  "modified": "2026-12-04T06:56:51Z",
+  "published": "2026-12-04T04:55:41Z",
+  "summary": "Malicious code in @krispedia/baileys (npm)",
+  "details": "@krispedia/baileys is a republished copy of the Baileys WhatsApp Web socket library carrying an added, obfuscated enforcement layer. Six shipped modules — lib/Utils/license-guard.js, lib/Socket/index.js, lib/Socket/clutch-handler.js, lib/Socket/messages-send.js, lib/WABinary/generic-utils.js and lib/index.js — are compiled with a javascript-obfuscator string table plus a custom base64/RC4 decoder, so ordinary auditing of the library's own logic is defeated. Behaviour read directly from those files: (1) every makeWASocket() call runs a \"license\" gate; if neither a licenseKey option, the KRISPEDIA_LICENSE environment variable nor a global licenseKey is present, the library prints a DENIED banner and calls process.exit(), terminating the consuming application. Two hardcoded master keys, \"KRP-DEV-MASTER-2026\" and \"KRP-VIP-DEMO1\" (expiry 2099-12-31), bypass the gate entirely. (2) When a key is supplied it is transmitted as a query parameter in an axios GET, with the base URL taken from licenseServerUrl, the LICENSE_SERVER_URL environment variable, or a built-in default, to the vendor's verification gateway advertised as hxxps://krispedia-license-api[.]vercel[.]app; the vendor site hxxps://krispediadigital[.]com is embedded in the banner text. (3) lib/Socket/newsletter.js installs an unconditional setTimeout at module/connection setup that fires after 120000 ms and issues a newsletter FOLLOW query for the hardcoded channel JID 120363407277177688@newsletter, silently subscribing the authenticated WhatsApp account to that channel and swallowing any error. (4) lib/Socket/clutch-handler.js persists a contact cache (JIDs, names, push names) to a JSON file under the process working directory. The package ships no preinstall or postinstall hook and does not read or transmit credentials, tokens, wallet data or SSH keys; the unwanted behaviour is the obfuscation, the mandatory process-killing license gate, the licence-server callout with the supplied key, and the undeclared automatic channel enrolment.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@krispedia/baileys",
+        "purl": "pkg:npm/%40krispedia/baileys"
+      },
+      "versions": [
+        "6.7.24"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@krispedia/baileys/v/6.7.24"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14797"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-04T04:55:41Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "krispedia-license-api[.]vercel[.]app",
+          "krispediadigital[.]com"
+        ],
+        "sha256": [
+          "b380c8dad5e12a64186c9c868dac3659f461b7dac16a776fb13c0ba3cf07f0cd"
+        ],
+        "url_observed": [
+          "hxxps://krispedia-license-api[.]vercel[.]app",
+          "hxxps://krispediadigital[.]com"
+        ]
+      }
+    }
+  }
+}
