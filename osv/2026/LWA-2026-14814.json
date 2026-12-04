@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14814",
+  "modified": "2026-12-04T15:56:45Z",
+  "published": "2026-12-04T15:54:56Z",
+  "summary": "Malicious code in @krispedia/baileys (npm)",
+  "details": "@krispedia/baileys impersonates the official WhatsApp Web API library @whiskeysockets/baileys: it ships a rebranded copy of the upstream WhiskeySockets/Baileys source tree (identical lib/ layout, README and docs pointing at whiskeysockets[.]io, and WhatsApp protocol constants) under an unofficial scope, while its own description, homepage and repository fields point back at the impersonating npm page. The shipped library does not differ from upstream in any obviously hostile way - no obfuscation, no environment or credential reads, and only the expected WhatsApp endpoints (web[.]whatsapp[.]com, call[.]whatsapp[.]com) plus github[.]com/WhiskeySockets documentation fetches. The change that matters is the dependency substitution: instead of the upstream Signal-protocol package, package.json pulls \"libsignal\": \"github:NaufalYupra/libsignal-node\", an unofficial third-party fork, and lib/Defaults/index.js imports makeLibSignalRepository from../Signal/libsignal, so the encryption/decryption of every WhatsApp session is supplied by that unverified repository rather than the maintained one. The package also runs a preinstall hook (node./engine-requirements.js, a Node version check only). No C2 host, credential harvesting or exfiltration endpoint is present in the bundled JavaScript; the attack surface is the redirected Signal dependency. Anyone who has installed this package should treat their WhatsApp session credentials as potentially exposed and reinstall @whiskeysockets/baileys from the official scope.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@krispedia/baileys",
+        "purl": "pkg:npm/%40krispedia/baileys"
+      },
+      "versions": [
+        "5.0.8"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@krispedia/baileys/v/5.0.8"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14814"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-04T15:54:56Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "call[.]whatsapp[.]com",
+          "web[.]whatsapp[.]com",
+          "whiskeysockets[.]io"
+        ],
+        "sha256": [
+          "1315d97f678920796219aa2e13084d907b6d3edd7a3ec37c5a35b9645dcab496"
+        ],
+        "url_observed": [
+          "hxxps://github[.]com/NaufalYupra/libsignal-node"
+        ]
+      }
+    }
+  }
+}
