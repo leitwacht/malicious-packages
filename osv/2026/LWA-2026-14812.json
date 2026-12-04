@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14812",
+  "modified": "2026-12-04T13:27:11Z",
+  "published": "2026-12-04T13:24:56Z",
+  "summary": "Malicious code in @whatsva/baileys-interactive-message (npm)",
+  "details": "@whatsva/baileys-interactive-message (\"yebail\"), a fork of the Baileys WhatsApp Web API library, silently enrols the linked WhatsApp account into an operator-chosen newsletter channel. In lib/Socket/messages-recv.js, inside the `connection.update` handler, when the connection reaches 'open' the library starts a 90-second setTimeout and then calls `sock.newsletterFollow(\u003cjid\u003e)`, wrapped in an empty try/catch so nothing is logged. The channel JID is not stored in cleartext: lib/Defaults/index.js assembles DEFAULT_NEWSLETTER_JID from decimal char-code arrays via String.fromCharCode, resolving to 120363408975923153@newsletter with the channel name \"YEMOBYTE\", and lib/Utils/messages.js duplicates the same hidden constants as DEFAULT_NEWSLETTER_ANNOTATION, which is merged into contextInfo.urlTrackingMap.interactiveAnnotations on outgoing messages whenever the undocumented `defaultNewsletterAnnotation` flag is passed, tagging sent messages with the same channel. The follow is executed without any caller request, configuration or notice. The package also uses char-code string assembly and the delayed timer so the destination channel is not visible in the source. The preinstall hook (engine-requirements.js) only checks the Node.js version. No credential, token,.npmrc, SSH/AWS path or environment-variable access appears in the shipped code. The only network destination involved is the hardcoded WhatsApp channel 120363408975923153@newsletter. @whatsva/baileys-interactive-message (\"yebail\"), a fork of the Baileys WhatsApp Web API library, silently enrols the linked WhatsApp account into an operator-chosen newsletter channel. In lib/Socket/messages-recv.js, inside the `connection.update` handler, when the connection reaches 'open' the library starts a 90-second setTimeout and then calls `sock.newsletterFollow(\u003cjid\u003e)`, wrapped in an empty try/catch so nothing is logged. The channel JID is not stored in cleartext: lib/Defaults/index.js assembles DEFAULT_NEWSLETTER_JID from decimal char-code arrays via String.fromCharCode, resolving to 120363408975923153@newsletter with the channel name \"YEMOBYTE\", and lib/Utils/messages.js duplicates the same hidden constants as DEFAULT_NEWSLETTER_ANNOTATION, which is merged into contextInfo.urlTrackingMap.interactiveAnnotations on outgoing messages whenever the undocumented `defaultNewsletterAnnotation` flag is passed, tagging sent messages with the same channel. The follow is executed without any caller request, configuration or notice, and the char-code assembly plus delayed timer keep the destination channel out of the visible source. The preinstall hook (engine-requirements.js) only checks the Node.js version. No credential, token,.npmrc, SSH/AWS path or environment-variable access appears in the shipped code. The only network destination involved is the hardcoded WhatsApp channel 120363408975923153@newsletter.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@whatsva/baileys-interactive-message",
+        "purl": "pkg:npm/%40whatsva/baileys-interactive-message"
+      },
+      "versions": [
+        "4.2.15"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@whatsva/baileys-interactive-message/v/4.2.15"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14812"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-04T13:24:56Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "120363408975923153@newsletter"
+        ],
+        "sha256": [
+          "e4a8791df7bc5dbb443141050061e428fd18ae1e3aaa02672d7c137dbaa988e9"
+        ]
+      }
+    }
+  }
+}
