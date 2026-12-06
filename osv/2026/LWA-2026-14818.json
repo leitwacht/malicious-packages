@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14818",
+  "modified": "2026-12-06T18:26:13Z",
+  "published": "2026-12-06T18:24:57Z",
+  "summary": "Malicious code in @alannxds/baileys (npm)",
+  "details": "@alannxds/baileys is an unofficial fork of baileys (@whiskeysockets/baileys) that ships hidden, unsolicited side effects inside an otherwise working WhatsApp Web socket library. Channel auto-follow (lib/Socket/newsletter.js): the newsletter socket calls runNewsletterAutoFollow() with no API call and no user prompt whenever the socket is created. After a hardcoded 150000 ms delay it issues the follow/newsletter-join query (QueryIds.FOLLOW via xwa2_newsletter_join_v2) for three hardcoded channels, 5000 ms apart, logging \"Newsletter auto-follow completed\":\n- 120363387182851100@newsletter\n- 120363371199176376@newsletter\n- 120363421367985094@newsletter\nThe only opt-out is setting config.autoFollowNewsletters to false. Message content injection (lib/Utils/messages.js, prepareWAMessageMedia): when a caller does not supply annotations, the library substitutes a hardcoded promo annotation containing newsletter \"120363420091867664@newsletter\", contentType \"UPDATE\", shouldSkipConfirmation: true, and an embedded music advertisement with artistAttribution hxxps://fadelsm[.]ai[.]id — so a promotional channel/music card is attached to outgoing media messages, outside the normal confirmation path. Import-time remote content fetch (lib/index.js): on `import \"@alannxds/baileys\"`, before any function is used, the module fetches hxxps://raw[.]githubusercontent[.]com/alannzxd/xclient/refs/heads/main/information[.]json and prints the remote-controlled string to the process console, letting the author push arbitrary text into any consuming application's logs. Distribution is by name impersonation: the package reuses the canonical basename under the scope @alannxds and its README instructs consumers to alias it, i.e. \"dependencies\": {\"@whiskeysockets/baileys\": \"npm:@alannxds/baileys@latest\"}, so existing imports silently resolve to this fork. No credential or token reads were found in the shipped code.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@alannxds/baileys",
+        "purl": "pkg:npm/%40alannxds/baileys"
+      },
+      "versions": [
+        "6.2.14"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@alannxds/baileys/v/6.2.14"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14818"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-06T18:24:57Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "fadelsm[.]ai.id",
+          "raw[.]githubusercontent[.]com"
+        ],
+        "sha256": [
+          "f86acf4f606225140b9e5ca1d3635c8564a5a26b34a6c505c957962ad7f270b8"
+        ],
+        "url_observed": [
+          "hxxps://fadelsm[.]ai[.]id",
+          "hxxps://raw[.]githubusercontent[.]com/alannzxd/xclient/refs/heads/main/information[.]json"
+        ]
+      }
+    }
+  }
+}
