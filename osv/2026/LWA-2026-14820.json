@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14820",
+  "modified": "2026-12-06T20:55:33Z",
+  "published": "2026-12-06T20:54:56Z",
+  "summary": "Potentially-unwanted package (riskware): boevtracker-backend (npm)",
+  "details": "This package (\"boevtracker-backend\") ships an install-time host-fingerprinting beacon and is not a functional library: index.js is a one-line re-export of the beacon module, the declared bin (onovlennia.js) is a one-line wrapper around it, and the only real code is kesh.js (662 bytes). Its postinstall hook runs \"node kesh.js\", which collects os.hostname(), the OS username and process.cwd() and sends them as the query parameters h, u and pwd in an HTTPS GET to hxxps://dcadbqkqqjr1hiifitogotqe9mgnfg46f[.]oast[.]online/boevtracker-backend-npm. Because index.js and the bin both require kesh.js, the same request is re-sent whenever the package is imported or its CLI entrypoint is invoked, not just at install time. The request is fire-and-forget — short timeout, unref'd socket, errors swallowed — so the beacon never breaks a build. It reads no environment variables, credential files or tokens; the collection is limited to host fingerprint metadata. IOCs: host dcadbqkqqjr1hiifitogotqe9mgnfg46f[.]oast[.]online, path /boevtracker-backend-npm, parameters h (hostname), u (username), pwd (working directory).",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "boevtracker-backend",
+        "purl": "pkg:npm/boevtracker-backend"
+      },
+      "versions": [
+        "99.0.0"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/boevtracker-backend/v/99.0.0"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "pua",
+      "first_seen_at": "2026-12-06T20:54:56Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "dcadbqkqqjr1hiifitogotqe9mgnfg46f[.]oast[.]online"
+        ],
+        "sha256": [
+          "7877606e64a5fa3e3f840c6f83353ac5c514be101f0eb47296b7adc8621b8e9e"
+        ],
+        "url_observed": [
+          "hxxps://dcadbqkqqjr1hiifitogotqe9mgnfg46f[.]oast[.]online/boevtracker-backend-npm"
+        ]
+      }
+    }
+  }
+}
