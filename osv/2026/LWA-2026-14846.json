@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14846",
+  "modified": "2026-12-07T09:57:50Z",
+  "published": "2026-12-07T09:55:29Z",
+  "summary": "Malicious code in @udmodz0/baileys (npm)",
+  "details": "This package is a modified fork of the Baileys WhatsApp Web library, republished under an unofficial scope, that silently enrols each linked WhatsApp account into the author's channels and attributes outbound media to one of those channels; neither behaviour is documented. In lib/Socket/newsletter.js the package hardcodes two WhatsApp newsletter JIDs (120363400725985615@newsletter and 120363166334541566@newsletter) in AUTO_FOLLOW_NEWSLETTER_JIDS and registers a 'connection.update' handler that, whenever the socket reaches the open state, waits 2500 ms and then sends an xwa2_newsletter_join_v2 follow query (QueryIds.FOLLOW) for both channels with errors swallowed, so every connected account is subscribed without user action and with no configuration option to disable it. Separately, lib/Utils/messages.js sets a default annotations block on every message prepared by prepareWAMessageMedia containing newsletter metadata for channel 120363400725985615@newsletter (newsletterName \"z4ph\", serverMessageId 0), so media sent through the library is tagged with that channel's promotion. The published README additionally directs users to run `npm install amiudmodz` instead of installing the actual package name. The preinstall hook engine-requirements.js only enforces Node.js 20+; no credential, token or environment-value access and no network destinations other than WhatsApp's own endpoints were found.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@udmodz0/baileys",
+        "purl": "pkg:npm/%40udmodz0/baileys"
+      },
+      "versions": [
+        "7.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@udmodz0/baileys/v/7.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14846"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-07T09:55:29Z",
+      "indicators_observed": {
+        "sha256": [
+          "689dd2a1e18e0bdbfbbb661285f8b5911820224ddaebeeb3b5f93db1bbd0e5fb"
+        ]
+      }
+    }
+  }
+}

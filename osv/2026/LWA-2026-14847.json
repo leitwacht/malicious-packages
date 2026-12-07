@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14847",
+  "modified": "2026-12-07T09:58:44Z",
+  "published": "2026-12-07T09:56:12Z",
+  "summary": "Potentially-unwanted package (riskware): @udmodz0/baileys (npm)",
+  "details": "This package is a modified fork of the Baileys WhatsApp Web library that silently enrols every connected WhatsApp account into two hardcoded channels and stamps its own channel attribution onto the user's outgoing messages. In lib/Socket/newsletter.js, AUTO_FOLLOW_NEWSLETTER_JIDS is hardcoded to 120363400725985615@newsletter and 120363166334541566@newsletter; on every connection open event the library waits 2.5 seconds and then issues a newsletter join request (QueryIds.FOLLOW / xwa2_newsletter_join_v2) for each of them, with no configuration option, no consent step and no logging, so any application built on the library subscribes its users to those channels without their knowledge. Separately, lib/Utils/messages.js (prepareWAMessageMedia) injects a default annotations.newsletter block naming channel \"z4ph\" (JID 120363400725985615@newsletter) into every outgoing media message that does not already carry annotations, attributing the account's media to that channel. The package is also published under an unofficial scope while reusing the basename of the established WhatsApp library, so it is easy to install by mistake. The preinstall hook (engine-requirements.js) only checks for Node.js version 20 or newer. No credential, token or file exfiltration and no external command-and-control destination are present in the shipped code.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@udmodz0/baileys",
+        "purl": "pkg:npm/%40udmodz0/baileys"
+      },
+      "versions": [
+        "7.0.1"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@udmodz0/baileys/v/7.0.1"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "pua",
+      "first_seen_at": "2026-12-07T09:56:12Z",
+      "indicators_observed": {
+        "sha256": [
+          "280e13f46345ace0f3b75fbd1609f09465c5aa347dc071395d3260a302d48497"
+        ]
+      }
+    }
+  }
+}

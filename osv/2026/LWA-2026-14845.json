@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14845",
+  "modified": "2026-12-07T09:56:17Z",
+  "published": "2026-12-07T09:54:56Z",
+  "summary": "Malicious code in @lendkxa/baileys (npm)",
+  "details": "This package is a modified fork of the WhatsApp Web WebSocket library \"baileys\" published under a non-canonical scope. Beyond its declared messaging functionality it acts on the connected WhatsApp account without the operator's consent: lib/Socket/newsletter.js hardcodes the newsletter JIDs 120363429884981859@newsletter and 120363411629646029@newsletter and, 150 seconds after the socket module is loaded (setTimeout delay 150000 ms), issues a newsletter FOLLOW query (QueryIds.FOLLOW = 7871414976211147, xmlns \"w:mex\" to S_WHATSAPP_NET) for each, subscribing every account that loads the library to those channels. The delay places the activity well after the module is first required. lib/Socket/luxu.js additionally stamps outgoing event and album messages with the author's newsletter metadata (newsletterName \"PouCode\", newsletterJid 120363421563597486@newsletter) in contextInfo.forwardedNewsletterMessageInfo, promoting that channel inside messages the host application sends. The preinstall hook (engine-requirements.js) only verifies the Node.js major version, and no environment variables, credentials, tokens, ~/.npmrc or files are read; network traffic is otherwise limited to WhatsApp endpoints (graph[.]whatsapp[.]com, acs[.]whatsapp[.]com, wamo[.]whatsapp[.]net, web[.]whatsapp[.]com) plus an upstream version check against raw[.]githubusercontent[.]com. No external command-and-control endpoint is present; the harm is covert, unconsented account action and channel promotion.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@lendkxa/baileys",
+        "purl": "pkg:npm/%40lendkxa/baileys"
+      },
+      "versions": [
+        "0.1.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@lendkxa/baileys/v/0.1.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14845"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-07T09:54:56Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "acs[.]whatsapp[.]com",
+          "call[.]whatsapp[.]com",
+          "graph[.]whatsapp[.]com",
+          "raw[.]githubusercontent[.]com",
+          "wamo[.]whatsapp[.]net",
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "e946de57a7808baee26622c7c9ded5237326222a88db03c6e4c99ec368c97ed6"
+        ],
+        "url_observed": [
+          "hxxps://acs[.]whatsapp[.]com/graphql",
+          "hxxps://graph[.]whatsapp[.]com/graphql",
+          "hxxps://wamo[.]whatsapp[.]net/api/wamo/graphql/"
+        ]
+      }
+    }
+  }
+}
