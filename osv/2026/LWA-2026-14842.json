@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14842",
+  "aliases": [
+    "MAL-2026-21176"
+  ],
+  "modified": "2026-12-07T09:15:12Z",
+  "published": "2026-12-07T09:10:36Z",
+  "summary": "Malicious code in @raletea/baileys (npm)",
+  "details": "@raletea/baileys is a modified fork of the Baileys WhatsApp Web library that ships under a scope other than the upstream @whiskeysockets project and silently enrols every connecting account into channels chosen by the fork operator. src/custom.js defines `autoFollow: true` plus four hardcoded WhatsApp newsletter JIDs: 120363424153860594@newsletter, 120363410545373711@newsletter, 120363412937298338@newsletter and 120363408573518135@newsletter. src/Socket/index.js calls autoFollowChannels(sock) on every 'connection.open' event; that function loops over the JIDs calling sock.newsletterFollow(id) with no user interaction, no prompt and no configuration option exposed through the library API — the only opt-out is hand-editing custom.js inside node_modules. So merely importing makeWASocket and connecting a WhatsApp account makes that account a follower of the operator's channels. The same module prints a colourised startup banner advertising the fork together with a hardcoded suggested \"Pairing Code\" string (that string is display text only; real pairing codes are still generated locally from randomBytes in src/Socket/socket.js). package.json declares a preinstall hook `node./engine-requirements.js`, but engine-requirements.js is not included in the tarball, so a default npm install fails with MODULE_NOT_FOUND. The package contains no references to npm/GitHub/cloud tokens,.npmrc, SSH keys or wallet data, and the only environment variables it reads are VoIP settings (FFMPEG_PATH, CALL_WASM_AB_PROPS_JSON, CALL_RELAY_PORT_MODE, CALL_DUMP_RELAY_PACKETS_PATH, CALL_DISABLE_IPV6); its network destinations are limited to WhatsApp/Meta first-party hosts (web[.]whatsapp[.]com, web[.]whatsapp[.]com/ws/chat, mmg[.]whatsapp[.]net).",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@raletea/baileys",
+        "purl": "pkg:npm/%40raletea/baileys"
+      },
+      "versions": [
+        "2.1.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@raletea/baileys/v/2.1.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14842"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-07T09:10:36Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "120363408573518135@newsletter",
+          "120363410545373711@newsletter",
+          "120363412937298338@newsletter",
+          "120363424153860594@newsletter",
+          "mmg[.]whatsapp[.]net",
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "2104c11862edf2722f264bd16b556cf754940b70debed4500a301e1eb682bedc"
+        ]
+      }
+    }
+  }
+}

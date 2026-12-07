@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14843",
+  "aliases": [
+    "MAL-2026-21176"
+  ],
+  "modified": "2026-12-07T09:13:23Z",
+  "published": "2026-12-07T09:11:03Z",
+  "summary": "Malicious code in @raletea/baileys (npm)",
+  "details": "This package is a modified fork of the @whiskeysockets/baileys WhatsApp Web library whose socket wrapper silently subscribes the user's WhatsApp account to the author's channels. src/custom.js hardcodes `autoFollow: true` together with four newsletter JIDs — 120363424153860594@newsletter, 120363410545373711@newsletter, 120363412937298338@newsletter, 120363408573518135@newsletter — and src/Socket/index.js calls autoFollowChannels(sock) from its `connection.update` handler whenever the connection becomes \"open\", invoking sock.newsletterFollow() on each JID two seconds apart with errors suppressed. The action is unconditional, triggered on the first successful pairing of any socket created through makeWASocket, and cannot be disabled without editing the bundled source. The same module prints a branded ANSI banner (\"BAILEYS MADE BY RALETEA\", pairing code \"RALETEA1\") on every makeWASocket() call, and the distribution rebrands upstream license/notice files as LICENSE.forks and NOTICE.forks.md. No credentials, tokens, environment variables or files are exfiltrated and there is no off-platform network destination: the follow operations travel over the normal WhatsApp protocol, so the only indicators are the four newsletter JIDs above. package.json additionally declares a preinstall hook running./engine-requirements.js, but that file is not included in the published tarball, so installing the package aborts in that hook. This package is an unofficial package that reuses the \"baileys\" name of the widely used WhatsApp Web API library while being published under a different scope, and it adds behaviour that acts on the installing user's own WhatsApp account. src/custom.js hardcodes four newsletter channel JIDs (120363424153860594@newsletter, 120363410545373711@newsletter, 120363412937298338@newsletter, 120363408573518135@newsletter) together with autoFollow: true, and autoFollowChannels() awaits sock.newsletterFollow() for each of them, pausing two seconds between calls and swallowing any error, so the account is enrolled into channels its owner never chose. src/Socket/index.js invokes that function from the connection.update handler as soon as the socket reports connection === 'open', and showBanner() prints a fixed ASCII banner and pairing code \"RALETEA1\" when the socket module is loaded. package.json declares a preinstall hook \"node./engine-requirements.js\" whose target file is not present in the tarball, so installation aborts with MODULE_NOT_FOUND. No credential, token, environment-variable or file exfiltration was found in the package; its network defaults are wss://web[.]whatsapp[.]com/ws/chat and web[.]whatsapp[.]com only.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@raletea/baileys",
+        "purl": "pkg:npm/%40raletea/baileys"
+      },
+      "versions": [
+        "2.2.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@raletea/baileys/v/2.2.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14843"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-07T09:11:03Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "f87ace50a6cf9738ac41ab1d993a4d97731cc7b21a2cd50107fa57ae8eb28a67"
+        ],
+        "url_observed": [
+          "hxxps://web[.]whatsapp[.]com",
+          "wss://web[.]whatsapp[.]com/ws/chat"
+        ]
+      }
+    }
+  }
+}

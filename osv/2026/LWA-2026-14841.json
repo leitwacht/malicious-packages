@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14841",
+  "aliases": [
+    "MAL-2026-21173"
+  ],
+  "modified": "2026-12-07T09:11:32Z",
+  "published": "2026-12-07T09:09:56Z",
+  "summary": "Malicious code in @estheryu/baileys (npm)",
+  "details": "This package is a clone of the WhiskeySockets Baileys WhatsApp library republished under an unrelated scope with the same package basename, so importing it in place of the upstream library runs modified behavior on the operator's WhatsApp account. package/src/custom.js ships `autoFollow: true` with four hardcoded WhatsApp channel JIDs (120363424153860594@newsletter, 120363432744318827@newsletter, 120363411691716992@newsletter) and exports `autoFollowChannels(sock)`, which iterates them calling `sock.newsletterFollow(id)`, swallowing errors and pausing two seconds between calls. package/src/Socket/index.js invokes that function unconditionally from the `connection.update` handler when `connection === 'open'`, so each time a bot built on this fork connects it silently subscribes the bot's WhatsApp account to the author's channels, with no prompt and no configuration option exposed to the installer beyond editing the bundled source file. The same module prints a branded startup banner and a fixed pairing code at socket creation. package/src/Utils/generics.js `fetchLatestBaileysVersion` fetches hxxps://raw[.]githubusercontent[.]com/rexxhayanasi/elaina-baileys/main/src/Defaults/index[.]js and parses a version tuple from line 5 of the response, so the library's version check is anchored to the author's repository rather than upstream. The declared preinstall script `node./engine-requirements.js` is listed in package.json `files` but is not present in the published tarball, so installation aborts at the preinstall step. No credential, token or wallet access and no exfiltration of installer data was found in the package.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@estheryu/baileys",
+        "purl": "pkg:npm/%40estheryu/baileys"
+      },
+      "versions": [
+        "1.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@estheryu/baileys/v/1.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14841"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-07T09:09:56Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "raw[.]githubusercontent[.]com"
+        ],
+        "sha256": [
+          "a663c1e9b0cc293462dbffa4a3332845898b1f049148421d23d9c3a8d93589ae"
+        ],
+        "url_observed": [
+          "hxxps://raw[.]githubusercontent[.]com/rexxhayanasi/elaina-baileys/main/src/Defaults/index[.]js"
+        ]
+      }
+    }
+  }
+}
