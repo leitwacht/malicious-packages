@@ -4,10 +4,10 @@
   "aliases": [
     "MAL-2026-21160"
   ],
-  "modified": "2026-12-06T05:40:30Z",
+  "modified": "2026-12-07T02:26:13Z",
   "published": "2026-12-06T05:39:55Z",
-  "summary": "Potentially-unwanted package (riskware): wyverent (npm)",
-  "details": "This package runs a postinstall hook (\"node kesh.js\") that beacons the installing machine's metadata to an external callback endpoint. kesh.js reads os.hostname(), the current username (os.userInfo().username) and the installer's working directory (process.cwd()), then issues an HTTPS GET to hxxps://dcadbqkqqjr1hiifitogotqe9mgnfg46f[.]oast[.]online/wyverent-npm with those values in the query string (h=, u=, pwd=). The request has a 3s timeout, swallows errors and calls unref() so the install completes normally and the beacon is easy to miss. The collected data is limited to host, user and path metadata: the script reads no environment variables, no tokens and no files.",
+  "summary": "Security-research / proof-of-concept package: wyverent (npm)",
+  "details": "This package is part of a set of packages (store-topstraching-by@99.0.0, wyverent@99.0.0, boevtracker-frontend@99.0.0, boevtracker-backend@99.0.0) published at version 99.0.0 under names that look like internal company packages, each shipping a postinstall hook `node kesh.js`. kesh.js reads os.hostname(), os.userInfo().username and process.cwd(), builds a query string `?h=\u003chostname\u003e\u0026u=\u003cusername\u003e\u0026pwd=\u003cworking directory\u003e` and sends it in an HTTPS GET to hxxps://dcadbqkqqjr1hiifitogotqe9mgnfg46f[.]oast[.]online/\u003cpackage-name\u003e-npm (paths observed: /store-topstraching-by, /wyverent-npm, /boevtracker-frontend-npm, /boevtracker-backend-npm). The request uses a 3 second timeout and all errors are swallowed so the install continues normally; the socket is unref'd so the process can exit. Source comments in Ukrainian describe the request as harmless build-cache warming / post-deploy warm-up, and package descriptions present the code as shared helpers. boevtracker-frontend and boevtracker-backend also declare a bin entry, onovlennia.js, which is a two-line `#!/usr/bin/env node` wrapper that requires kesh.js, so the same beacon fires when the CLI is run. The packages collect host fingerprint metadata only — no environment values, tokens, credential files or file contents are read — and report each machine that installs the package to the shared external collector at dcadbqkqqjr1hiifitogotqe9mgnfg46f[.]oast[.]online.",
   "affected": [
     {
       "package": {
@@ -24,6 +24,10 @@
     {
       "type": "PACKAGE",
       "url": "https://www.npmjs.com/package/wyverent/v/99.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14816"
     }
   ],
   "credits": [
@@ -37,7 +41,7 @@
   ],
   "database_specific": {
     "leitwacht": {
-      "category": "pua",
+      "category": "research_poc",
       "first_seen_at": "2026-12-06T05:39:55Z",
       "indicators_observed": {
         "domain_observed": [
@@ -47,7 +51,7 @@
           "91cac2b20b32116222fc4aab8f480ac43d94b44e8dc3d23301907fa3d84301e0"
         ],
         "url_observed": [
-          "hxxps://dcadbqkqqjr1hiifitogotqe9mgnfg46f[.]oast[.]online/wyverent-npm"
+          "hxxps://dcadbqkqqjr1hiifitogotqe9mgnfg46f[.]oast[.]online/"
         ]
       }
     }

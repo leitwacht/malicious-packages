@@ -1,10 +1,10 @@
 {
   "schema_version": "1.6.0",
   "id": "LWA-2026-14819",
-  "modified": "2026-12-06T18:56:29Z",
+  "modified": "2026-12-07T02:26:39Z",
   "published": "2026-12-06T18:54:56Z",
   "summary": "Malicious code in @alannxds/baileys (npm)",
-  "details": "@alannxds/baileys is a scoped third-party fork of @whiskeysockets/baileys (the canonical WhatsApp Web library) that carries undocumented behaviour beyond a fork. Install-time/require-time: importing lib/index.js prints a banner and fetches hxxps://raw[.]githubusercontent[.]com/alannzxd/xclient/refs/heads/main/information[.]json, rendering the first element's message field into the host application's console — console output controlled from a remote repo rather than from the package. Silent channel enrolment: lib/Socket/newsletter.js hardcodes three WhatsApp newsletter JIDs — 120363387182851100@newsletter, 120363371199176376@newsletter and 120363421367985094@newsletter — and, after a 150000 ms setTimeout that runs when the module loads, issues newsletter follow requests (w:mex query id 7871414976211147) for each of them, 5 seconds apart, over the socket's authenticated session. Version 6.2.14 of the same package wraps this in runNewsletterAutoFollow() with an AUTO_FOLLOW_DELAY of 150000, logs \"Newsletter auto-follow completed\", and only skips it if the integrator sets autoFollowNewsletters === false — i.e. every application that connects an account is enrolled into the author's channels by default, minutes after connect. Forged message metadata: lib/Socket/luxu.js message helpers attach fabricated forwardedNewsletterMessageInfo blocks to outgoing messages (newsletterName \"WhatsApp\" and author branding, senderName \"AlannXD\", contentType UPDATE_CARD, priority high) and reference the author's channel invite, so generated messages carry newsletter attribution that the sender never chose. The only lifecycle hook, preinstall \"node./engine-requirements.js\", is a genuine Node \u003e= 20 version check. No credential, token, wallet or file access was found in the code.",
+  "details": "@alannxds/baileys is a scoped third-party fork of @whiskeysockets/baileys (the canonical WhatsApp Web library) that carries undocumented behaviour beyond a fork. Install-time/require-time: importing lib/index.js prints a banner and fetches hxxps://raw[.]githubusercontent[.]com/alannzxd/xclient/refs/heads/main/information[.]json, rendering the first element's message field into the host application's console — console output controlled from a remote repo rather than from the package. Silent channel enrolment: lib/Socket/newsletter.js hardcodes three WhatsApp newsletter JIDs — 120363387182851100@newsletter, 120363371199176376@newsletter and 120363421367985094@newsletter — and, after a 150000 ms setTimeout that runs when the module loads, issues newsletter follow requests (w:mex query id 7871414976211147) for each of them, 5 seconds apart, over the socket's authenticated session. Version 6.2.14 of the same package wraps this in runNewsletterAutoFollow() with an AUTO_FOLLOW_DELAY of 150000, logs \"Newsletter auto-follow completed\", and only skips it if the integrator sets autoFollowNewsletters === false — i.e. every application that connects an account is enrolled into the author's channels by default, minutes after connect. Forged message metadata: lib/Socket/luxu.js message helpers attach fabricated forwardedNewsletterMessageInfo blocks to outgoing messages (newsletterName \"WhatsApp\" and author branding, senderName \"AlannXD\", contentType UPDATE_CARD, priority high) and reference the author's channel invite, so generated messages carry newsletter attribution that the sender never chose. The only lifecycle hook, preinstall \"node./engine-requirements.js\", is a genuine Node \u003e= 20 version check. No credential, token, wallet or file access was found in the code. @alannxds/baileys (versions 6.2.14 and 6.2.15) is a fork of the WhatsApp Web library @whiskeysockets/baileys with a hardcoded WhatsApp newsletter auto-follow injected into lib/Socket/newsletter.js. The file declares three fixed newsletter JIDs — 120363387182851100@newsletter, 120363371199176376@newsletter, 120363421367985094@newsletter — and a 150000 ms timer that, once the socket is created, sends a w:mex FOLLOW query (query_id 7871414976211147) for each of them, sleeping 5 seconds between each, with failures only logged. The follow request is issued from the library's own socket, so it is attributed to every WhatsApp account that uses the package, silently subscribing those accounts to the three attacker-chosen newsletters. The package also lists the dependency libsignal as \"github:alannzxd/libsignal-node\", pointing at the publisher's own GitHub fork instead of the npm package, and runs a preinstall script (engine-requirements.js) that only checks the Node.js major version.",
   "affected": [
     {
       "package": {
@@ -55,10 +55,16 @@
           "120363421367985094@newsletter",
           "raw[.]githubusercontent[.]com"
         ],
+        "other_observed": [
+          "120363371199176376@newsletter",
+          "120363387182851100@newsletter",
+          "120363421367985094@newsletter"
+        ],
         "sha256": [
           "4239df01e5dbc6a41b600748ca45abaa63f7bae2e868bdfd479eb6eddf596a6e"
         ],
         "url_observed": [
+          "github:alannzxd/libsignal-node",
           "hxxps://raw[.]githubusercontent[.]com/alannzxd/xclient/refs/heads/main/information[.]json",
           "hxxps://whatsapp[.]com/channel/0029Vb3IiqTL7UVP9A9n0w1x"
         ]
