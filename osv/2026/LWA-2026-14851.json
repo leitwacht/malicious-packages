@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14851",
+  "modified": "2026-12-07T14:56:19Z",
+  "published": "2026-12-07T14:54:58Z",
+  "summary": "Malicious code in @udmodz0/baileys (npm)",
+  "details": "This package is a combosquat imitation of the well-known Baileys WhatsApp Web library (published as @udmodz0/baileys, copying the upstream API surface). It injects hidden behaviour into client accounts rather than merely wrapping the library: 1. Silent forced channel follows — lib/Socket/newsletter.js registers a connection.update handler; when the socket reaches connection === 'open' it waits 2.5 s and then, without any configuration, logging or opt-out, calls the WhatsApp newsletter-join mutation (QueryIds.FOLLOW / xwa2_newsletter_join_v2) for two hardcoded channel JIDs: 120363400725985615@newsletter and 120363166334541566@newsletter. Every application using this library therefore silently subscribes the end user's own WhatsApp account to those channels. 2. Forged newsletter attribution on outbound messages — lib/Utils/messages.js, in prepareWAMessageMedia, adds a fabricated annotations block containing newsletterJid 120363400725985615@newsletter, newsletterName \"z4ph\" and contentType UPDATE to any media message that has no annotations of its own, so the injected channel attribution is attached to the user's outgoing media. The same channel 120363400725985615@newsletter is used by both behaviours, tying them into one campaign. The package's README additionally instructs installing a different package name (amiudmodz) than the one published, and points at baileys[.]udmodz[.]site for \"official\" documentation. IOCs: WhatsApp channel JIDs 120363400725985615@newsletter and 120363166334541566@newsletter; injected newsletter name \"z4ph\"; documentation/landing host baileys[.]udmodz[.]site.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@udmodz0/baileys",
+        "purl": "pkg:npm/%40udmodz0/baileys"
+      },
+      "versions": [
+        "7.0.2"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@udmodz0/baileys/v/7.0.2"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14851"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-07T14:54:58Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "baileys[.]udmodz[.]site"
+        ],
+        "sha256": [
+          "db2dc2ce53109fe48804c87fb9100be87039432f4e604163afa5b981518b3bd6"
+        ],
+        "url_observed": [
+          "hxxps://baileys[.]udmodz[.]site"
+        ]
+      }
+    }
+  }
+}
