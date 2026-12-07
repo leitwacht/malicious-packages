@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14822",
+  "modified": "2026-12-06T23:56:27Z",
+  "published": "2026-12-06T23:54:56Z",
+  "summary": "Malicious code in @depaynika/baileys (npm)",
+  "details": "This package is a WhatsApp Web client library forked from WhiskeySockets/Baileys and shipped under the @depaynika scope with the upstream basename intact, which lets it be pulled instead of the original dependency. It carries covert vendor-promotion logic not present in upstream. In lib/Socket/newsletter.js a hardcoded channel address, 120363406436612445@newsletter, is followed automatically 150 seconds after makeNewsletterSocket() builds the socket: the timer calls the library's newsletter mex query with the FOLLOW query id 7871414976211147, so the operator's own WhatsApp account is subscribed to the channel with no prompt or configuration. In lib/Socket/luxu.js, instantiated from sendMessage in lib/Socket/messages-send.js, every outgoing message is rewritten so its contextInfo carries forwardedNewsletterMessageInfo metadata naming vendor newsletters (120363421563597486@newsletter and a \"PouCode\" branded entry, senderName \"PouCode\") under the newsletterName \"WhatsApp\", which disguises the attribution inserted into the user's messages. lib/index.js prints a promotional channel link, hxxps://t[.]me/pouchinfo, on every import. The preinstall hook engine-requirements.js only checks process.versions.node. The package's other network destinations are WhatsApp's own endpoints (web[.]whatsapp[.]com, graph[.]whatsapp[.]com, acs[.]whatsapp[.]com, call[.]whatsapp[.]com); no credential, token, environment-variable or file-read exfiltration was found, and the payload has no external C2 host.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@depaynika/baileys",
+        "purl": "pkg:npm/%40depaynika/baileys"
+      },
+      "versions": [
+        "2.0.1"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@depaynika/baileys/v/2.0.1"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14822"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-06T23:54:56Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "acs[.]whatsapp[.]com",
+          "call[.]whatsapp[.]com",
+          "graph[.]whatsapp[.]com",
+          "t[.]me",
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "c1327f88c80e44777abb647e4843b0b1a4db7231169142128c1d00679d20d13b"
+        ],
+        "url_observed": [
+          "hxxps://t[.]me/pouchinfo"
+        ]
+      }
+    }
+  }
+}

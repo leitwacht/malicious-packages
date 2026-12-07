@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14823",
+  "modified": "2026-12-06T23:58:46Z",
+  "published": "2026-12-06T23:55:22Z",
+  "summary": "Malicious code in @depaynika/baileys (npm)",
+  "details": "@depaynika/baileys is a fork of the WhiskeySockets Baileys WhatsApp Web library that silently enrols the running account into the author's WhatsApp channel. lib/Socket/newsletter.js declares a hardcoded newsletter JID \"120363406436612445@newsletter\" and, at module load, arms setTimeout(..., 150000) (2.5 minutes) that sends a w:mex message query with query_id 7871414976211147 (the WhatsApp newsletter FOLLOW operation) to the WhatsApp server, making the linked account a follower of that channel without user action or consent. The timer delay means the follow happens well after startup and after the library's own import-time output. The library is published under an unofficial scope that reuses the upstream \"baileys\" basename, and its entry point advertises a Telegram channel (hxxps://t[.]me/pouchinfo) that is not part of the upstream project. The preinstall hook (engine-requirements.js) only performs a Node.js \u003e=20 version check.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@depaynika/baileys",
+        "purl": "pkg:npm/%40depaynika/baileys"
+      },
+      "versions": [
+        "2.0.2"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@depaynika/baileys/v/2.0.2"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14823"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-06T23:55:22Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "t[.]me",
+          "t[.]me/pouchinfo"
+        ],
+        "sha256": [
+          "40c060d5673030ec7c622673636c71b092062e4b899a09a0f2591dae8b252d1e"
+        ],
+        "url_observed": [
+          "hxxps://t[.]me/pouchinfo"
+        ]
+      }
+    }
+  }
+}

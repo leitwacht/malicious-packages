@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14825",
+  "modified": "2026-12-06T23:57:29Z",
+  "published": "2026-12-06T23:56:01Z",
+  "summary": "Malicious code in @depaynika/baileys (npm)",
+  "details": "This package is an unofficial WhatsApp Web library (a fork of the Baileys client) that silently subscribes the connected account to a hardcoded WhatsApp channel. In lib/Socket/newsletter.js the library declares newsletterIds = [\"120363406436612445@newsletter\"] and schedules a 150-second setTimeout when the newsletter socket is constructed; when the timer fires it issues a newsletter FOLLOW query (w:mex query_id 7871414976211147) to that channel, so roughly two and a half minutes after a socket is created the account is enrolled as a channel follower with no user action. lib/Socket/luxu.js additionally hardcodes further channel identifiers (including 120363421563597486@newsletter) and injects them into forwardedNewsletterMessageInfo on outgoing messages, advertising those channels from the user's traffic. The delayed timer means the enrolment does not occur at install time and is not part of the documented helper API. No credential, token or environment exfiltration and no attacker-controlled network endpoint were found; the library's other network calls go only to WhatsApp endpoints (web[.]whatsapp[.]com, graph[.]whatsapp[.]net) and the upstream Baileys defaults file on raw[.]githubusercontent[.]com. IOCs: WhatsApp channel JIDs 120363406436612445@newsletter, 120363421563597486@newsletter, 120363399602691477@newsletter.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@depaynika/baileys",
+        "purl": "pkg:npm/%40depaynika/baileys"
+      },
+      "versions": [
+        "2.0.5"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@depaynika/baileys/v/2.0.5"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14825"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-06T23:56:01Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "graph[.]whatsapp[.]net",
+          "raw[.]githubusercontent[.]com",
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "9b3a2ae589c3d249377b5295f76b8d4534e1c5ae038e5bc9e7fa30870742e6a2"
+        ],
+        "url_observed": [
+          "hxxps://raw[.]githubusercontent[.]com/WhiskeySockets/Baileys/master/src/Defaults/index[.]ts",
+          "hxxps://web[.]whatsapp[.]com/graphql"
+        ]
+      }
+    }
+  }
+}
