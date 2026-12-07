@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14856",
+  "aliases": [
+    "MAL-2026-21564"
+  ],
+  "modified": "2026-12-07T22:56:06Z",
+  "published": "2026-10-22T09:17:17Z",
+  "summary": "Malicious code in furukotest (npm)",
+  "details": "This package ships a renamed copy of the zod schema-validation library (identifiers rewritten to Furukotest*, API docs repointed at furukotest[.]dev) with no install hook of its own, but declares a single dependency named \"uttr\" whose version spec is the raw tarball URL hxxps://aiinvaders[.]art/uttr[.]tar instead of a registry version. Installing the package therefore makes the package manager fetch and install an unversioned, unaudited tarball from the third-party host aiinvaders.art, outside the npm registry, with no version constraint and no integrity pin: the artifact at that URL can be replaced at any time, its contents are never visible to registry provenance or audit tooling, and anything it runs at install time runs with the installer's privileges. The visible library code contains no install-time scripts, network calls or obfuscation — the payload is the dependency declaration itself, which is the registry-bypass delivery shape used to smuggle a second-stage package into a project. furukotest@4.7.0 declares a dependency on a raw remote tarball rather than a registry package: package.json lists \"uttr\": \"hxxps://aiinvaders[.]art/uttr[.]tar\". Installing this package causes npm to fetch, extract and install that archive from the unaffiliated host aiinvaders.art, with no registry metadata, version, integrity hash or audit trail, and to run any lifecycle hooks contained in that archive with the installing user's privileges. Any code delivered by that URL executes at install time for every consumer and can be swapped at the host's discretion. The package itself is a repackaged JSON/schema validation library published under an unrelated name with a placeholder description and no repository; the dependency on the remote archive is its only runtime-relevant difference from the library it copies. Network IOC: hxxps://aiinvaders[.]art/uttr[.]tar (host: aiinvaders.art).",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "furukotest",
+        "purl": "pkg:npm/furukotest"
+      },
+      "versions": [
+        "4.7.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/furukotest/v/4.7.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14856"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-10-22T09:17:17Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "aiinvaders[.]art",
+          "furukotest[.]dev"
+        ],
+        "package_observed": [
+          "furukotest@4.7.0"
+        ],
+        "sha256": [
+          "7e5414bcf468680d91dd64b0255587e58f4b642e31ff26178ebc41a1ea123d5e"
+        ],
+        "url_observed": [
+          "hxxps://aiinvaders[.]art/uttr[.]tar"
+        ]
+      }
+    }
+  }
+}
