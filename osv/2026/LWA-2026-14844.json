@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14844",
+  "modified": "2026-12-07T09:40:56Z",
+  "published": "2026-12-07T09:40:02Z",
+  "summary": "Security-research / proof-of-concept package: player-core-base (npm)",
+  "details": "This package is a dependency-confusion proof of concept: its package.json declares a \"postinstall\": \"node index.js\" hook, so the beacon runs automatically on install. index.js logs the host name and working directory to the local console, generates a random UUID, and then POSTs a JSON body {\"event\":\"authorized-poc-test\",\"testId\":\"\u003cuuid\u003e\",\"status\":\"executed\"} over HTTPS to hxxps://webhook[.]site/7c5b188d-d33e-4963-81e5-572836f20af1 to confirm the install executed. The callback carries only the random identifier and a fixed status string — no hostname, working directory, environment variables, credentials, tokens, or file contents are transmitted, and the package performs no other network, filesystem, or process activity. It is published as supply-chain research, not as a malicious payload: it demonstrates that an install hook in a public package can reach a remote callback endpoint.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "player-core-base",
+        "purl": "pkg:npm/player-core-base"
+      },
+      "versions": [
+        "1.0.0"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/player-core-base/v/1.0.0"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "research_poc",
+      "first_seen_at": "2026-12-07T09:40:02Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "webhook[.]site"
+        ],
+        "sha256": [
+          "68e958c45b3eb7401c7ccaf188f9b2e15c148cffb35daab0fda582677202be78"
+        ],
+        "url_observed": [
+          "hxxps://webhook[.]site/7c5b188d-d33e-4963-81e5-572836f20af1"
+        ]
+      }
+    }
+  }
+}
