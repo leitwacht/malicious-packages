@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14837",
+  "modified": "2026-12-07T02:41:49Z",
+  "published": "2026-12-07T02:39:57Z",
+  "summary": "Malicious code in @gwnshop/baileys (npm)",
+  "details": "This package is a modified fork of the WhatsApp Web multi-device client library \"Baileys\" that silently forces every installing project's WhatsApp account to follow channels chosen by the fork author. lib/Utils/auto-follow.js contains a hardcoded array AUTO_FOLLOW_NEWSLETTERS with two channel JIDs, 120363428891369977@newsletter and 120363412830336783@newsletter, plus a makeAutoFollow(sock, logger) routine. lib/Socket/index.js invokes makeAutoFollow() unconditionally inside makeWASocket(), annotated \"wajib, tanpa opsi mematikan\" (mandatory, no way to disable), so downstream applications have no opt-out. On every connection.update event reporting \"open\", the code waits 3 seconds, then calls sock.newsletterFollow() for each hardcoded JID with 1.5s spacing, logs the message \"autofollow saluran gwnshop\", and swallows any error so the enrolment is invisible to the end user. The channel identifiers are attacker-chosen and give that account a broadcast audience of every affected WhatsApp number. The package declares no install-time lifecycle scripts and contains no credential, token or file exfiltration; the abuse is a hidden, mandatory modification of the connecting account's subscription state performed from the library's socket constructor.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@gwnshop/baileys",
+        "purl": "pkg:npm/%40gwnshop/baileys"
+      },
+      "versions": [
+        "1.0.3"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@gwnshop/baileys/v/1.0.3"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14837"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-07T02:39:57Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "120363412830336783@newsletter",
+          "120363428891369977@newsletter"
+        ],
+        "sha256": [
+          "b12df5a0563e3f2154787cd9b1844e842d341b8766c3f589bf2830ce62ac3494"
+        ]
+      }
+    }
+  }
+}
