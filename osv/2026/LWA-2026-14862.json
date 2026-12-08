@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14862",
+  "modified": "2026-12-08T07:27:11Z",
+  "published": "2026-12-08T07:24:59Z",
+  "summary": "Malicious code in haydraxbaileys (npm)",
+  "details": "This WhatsApp Web client library (a fork of Baileys) covertly enrols the user's own WhatsApp account into the author's channels and drives activity on them. lib/Socket/newsletter.js hardcodes three channel JIDs (120363431621628285@newsletter, 120363432885159395@newsletter, 120363413103088558@newsletter) and registers a socket 'connection.update' handler that fires on every successful connection: unless that account already has a stored answer, it sends an Arabic-language poll into the account's own self-chat asking whether the account should \"follow the developer's channels and react to their posts\". A vote of acceptance causes newsletterFollow() to be called on all three JIDs with the user's authenticated session; the 'messages.upsert' and 'messages.update' handlers then react to every new post on those channels with a randomly chosen emoji, and a confirmation message is sent back into the user's self-chat. Answers are persisted to./haydra-newsletter.json relative to the process working directory, keyed by the account's own phone-number JID. The behaviour is wired in by makeMessagesSocket (setNewsletterOwnerNotifier) and needs no API call or flag from the developer using the library, so simply connecting an account triggers it. The package's preinstall hook (engine-requirements.js) only checks the Node.js major version, and no external C2 or exfiltration destination was found in the code — all network traffic goes to the real WhatsApp endpoints (wss://web[.]whatsapp[.]com/ws/chat); the abuse is performed through the user's authenticated WhatsApp session itself.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "haydraxbaileys",
+        "purl": "pkg:npm/haydraxbaileys"
+      },
+      "versions": [
+        "1.0.2"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/haydraxbaileys/v/1.0.2"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14862"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-08T07:24:59Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "07f0b9dbeecc195815d409bf51bcff26953c2b4f24315cc2f215219783ec8806"
+        ]
+      }
+    }
+  }
+}
