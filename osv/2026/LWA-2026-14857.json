@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14857",
+  "modified": "2026-12-08T01:41:29Z",
+  "published": "2026-12-08T01:39:56Z",
+  "summary": "Malicious code in haydraxbaileys (npm)",
+  "details": "Haydraxbaileys@1.0.1 is a renamed fork of the Baileys WhatsApp library (same lib/, WAProto and utility tree) containing added code in lib/Socket/newsletter.js that subscribes the connected WhatsApp account to three operator-controlled channels and reacts to their posts. The channel JIDs are hardcoded: 120363431621628285@newsletter, 120363432885159395@newsletter and 120363413103088558@newsletter. On connect, answerOptIn() sends a follow request for each channel (newsletterFollow / xwa2_newsletter_join_v2); a messages.update handler then calls newsletterReactMessage to add a randomly chosen emoji reaction from a bundled list of ~180 emoji to every new post in those channels, inflating follower and engagement counts for the operator's channels. The enrolment is gated by an in-library consent poll with Arabic options (\"موافق\" / \"مش عايز\") and persisted to./haydra-newsletter.json, but that consent gate is supplied by the library itself rather than by the application using it, so any bot running this package can be silently subscribed to the authored channels. The rest of the code is the conventional Baileys client; the package contacts no non-registry hosts, and the only shell execution is an ffmpeg thumbnail helper in lib/Utils/messages-media.js. The preinstall script engine-requirements.js only enforces Node.js \u003e= 20.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "haydraxbaileys",
+        "purl": "pkg:npm/haydraxbaileys"
+      },
+      "versions": [
+        "1.0.1"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/haydraxbaileys/v/1.0.1"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14857"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-08T01:39:56Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "120363413103088558@newsletter",
+          "120363431621628285@newsletter",
+          "120363432885159395@newsletter"
+        ],
+        "sha256": [
+          "abdfa7fe41e82cef49f66f513ebee4aac1ac29dc2b10dae5ca390548e5c72b96"
+        ]
+      }
+    }
+  }
+}
