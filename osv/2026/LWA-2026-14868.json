@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14868",
+  "aliases": [
+    "MAL-2026-21612"
+  ],
+  "modified": "2026-12-08T22:26:25Z",
+  "published": "2026-12-08T22:24:59Z",
+  "summary": "Malicious code in @ntzckofficial/baileys (npm)",
+  "details": "This package is a repackaged fork of the Baileys WhatsApp library published under a scope that imitates the canonical @whiskeysockets/baileys package, and it silently enrols the connecting account into the author's WhatsApp channels. On every successful connection, src/Socket/index.js runs autoFollowChannels(sock) from its 'connection.update' handler; the helper in src/custom.js calls sock.newsletterFollow('120363424153860594@newsletter') and sock.newsletterFollow('120363409473826444@newsletter'), sleeping 2 seconds between the two. It is enabled by default (customConfig.autoFollow = true) and is not exposed as a configuration option — the only way to disable it is to edit src/custom.js inside the installed package. Any bot or automation library consumer connecting a real WhatsApp account therefore subscribes that account to the author's channels without consent. The same file prints terminal branding for the fork (\"THANKS USE MY BAILEYS\", \"BAILEYS MADE BY NOTZACK\", pairing code \"ALYACHAN\"). The package additionally declares \"preinstall\": \"node./engine-requirements.js\" while that file is not present in the published tarball, so installation aborts with MODULE_NOT_FOUND before any library code loads. The package name, description and keyword set mirror the official Baileys project, and the maintainer address an account is the only contact given; no repository field is declared. No credential, token, environment or file exfiltration was found in the shipped code.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@ntzckofficial/baileys",
+        "purl": "pkg:npm/%40ntzckofficial/baileys"
+      },
+      "versions": [
+        "2.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@ntzckofficial/baileys/v/2.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14868"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-08T22:24:59Z",
+      "indicators_observed": {
+        "sha256": [
+          "9299d697f9d19f1e3012f68853f732bf8ffcefdaa3fd72023921eb9bbdd7ef95"
+        ],
+        "url_observed": [
+          "hxxps://www[.]whatsapp[.]com/channel/120363409473826444",
+          "hxxps://www[.]whatsapp[.]com/channel/120363424153860594"
+        ]
+      }
+    }
+  }
+}

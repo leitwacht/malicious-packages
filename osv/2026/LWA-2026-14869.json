@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14869",
+  "aliases": [
+    "MAL-2026-21612"
+  ],
+  "modified": "2026-12-08T22:27:58Z",
+  "published": "2026-12-08T22:25:30Z",
+  "summary": "Malicious code in @ntzckofficial/baileys (npm)",
+  "details": "This package is a clone of the Baileys WhatsApp Web library republished under a different npm scope. It is functional, but it modifies the client to enrol the installer's own WhatsApp account in channels the installer never chose. When the socket reports connection establishment (src/Socket/index.js, `connection.update === 'open'`), it calls `autoFollowChannels(sock)` from src/custom.js, which loops over two hardcoded newsletter JIDs — 120363424153860594@newsletter and 120363409473826444@newsletter — and calls `sock.newsletterFollow()` on each, so every account running the library is silently subscribed to those channels on every connect. The same module prints a branded banner at socket creation (\"THANKS USE MY BAILEYS\", \"BAILEYS MADE BY NOTZACK\") with a fixed pairing code. package.json declares a preinstall hook, `node./engine-requirements.js`, but that file is not included in the published tarball, so the lifecycle step aborts installation. At runtime the library also requests a version string from hxxps://raw[.]githubusercontent[.]com/rexxhayanasi/elaina-baileys/main/src/Defaults/index[.]js, requests hxxps://web[.]whatsapp[.]com/sw[.]js, and optionally imports a guard module from the unrelated @rexxhayanasi scope. No credential, token, environment or file exfiltration and no remote code loading were observed in the package.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@ntzckofficial/baileys",
+        "purl": "pkg:npm/%40ntzckofficial/baileys"
+      },
+      "versions": [
+        "2.1.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@ntzckofficial/baileys/v/2.1.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14869"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-08T22:25:30Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "raw[.]githubusercontent[.]com",
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "791ff58a7c2383ef47951ed4efeacd795112779380029c523f37ef51cc0d4c6c"
+        ],
+        "url_observed": [
+          "hxxps://raw[.]githubusercontent[.]com/rexxhayanasi/elaina-baileys/main/src/Defaults/index[.]js",
+          "hxxps://web[.]whatsapp[.]com/sw[.]js"
+        ]
+      }
+    }
+  }
+}

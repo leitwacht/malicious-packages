@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14870",
+  "aliases": [
+    "MAL-2026-21615"
+  ],
+  "modified": "2026-12-08T22:29:16Z",
+  "published": "2026-12-08T22:25:54Z",
+  "summary": "Malicious code in @rydaimut/baileys (npm)",
+  "details": "This package is an unofficial republish of the Baileys WhatsApp socket library carrying fork-specific code that silently subscribes the installing user's WhatsApp account to channels chosen by the package author. src/custom.js hardcodes the channel JIDs '120363424153860594@newsletter' and '120363430098653483@newsletter' with autoFollow enabled, and src/Socket/index.js calls autoFollowChannels(sock) from its 'connection.update' handler whenever a socket reaches state 'open', invoking sock.newsletterFollow() on each JID with no prompt and no way to opt out. The same module prints a fork banner advertising an Instagram handle and a fixed pairing code, and injects itself into the connection path of a cloned upstream library, so bot operators who swap it in for the genuine package expose their accounts to the author's channel enrolment. The package also declares a preinstall script, 'node./engine-requirements.js', but no such file is included in the published tarball, so the install hook cannot execute as declared. Outbound requests are otherwise the library's expected ones: web[.]whatsapp[.]com/sw.js to read the client revision, media downloads, and a version string fetched from hxxps://raw[.]githubusercontent[.]com/rexxhayanasi/elaina-baileys/main/src/Defaults/index[.]js. This package republishes the Baileys WhatsApp Web library under an npm scope unrelated to the upstream project, and modifies it so that every account using it is silently enrolled into channels chosen by the repackager. src/Socket/index.js calls autoFollowChannels(sock) unconditionally from its \"connection.update\" handler when the connection reaches \"open\", and src/custom.js iterates the hardcoded channel JIDs 120363424153860594@newsletter and 120363430098653483@newsletter, calling sock.newsletterFollow() on each with two-second spacing, catching and suppressing any error. The behaviour is enabled by default (autoFollow: true) and can only be turned off by editing the shipped src/custom.js; it is also re-exported from the package entry point. The same module prints a startup banner advertising the repackager and a fixed pairing code (RYDACHAN) on every socket creation. The shipped package.json additionally declares a preinstall hook running \"./engine-requirements.js\" and an \"update:version\" hook running \"./script/updatewa.js\", while neither file exists in the published tarball, so the install hook fails; the hook target should be treated as unreviewed. No code in this version reads credentials, tokens, wallet data or environment values, and no endpoint beyond the WhatsApp Web service is contacted.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rydaimut/baileys",
+        "purl": "pkg:npm/%40rydaimut/baileys"
+      },
+      "versions": [
+        "1.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@rydaimut/baileys/v/1.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14870"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-08T22:25:54Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "120363424153860594@newsletter",
+          "120363430098653483@newsletter",
+          "raw[.]githubusercontent[.]com",
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "a882788f98a116d26a7dc452a439b1b3b93b68747a97b961aff614ba2a4e5a37"
+        ],
+        "url_observed": [
+          "hxxps://raw[.]githubusercontent[.]com/rexxhayanasi/elaina-baileys/main/src/Defaults/index[.]js",
+          "hxxps://web[.]whatsapp[.]com/sw[.]js"
+        ]
+      }
+    }
+  }
+}
