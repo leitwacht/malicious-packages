@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14860",
+  "modified": "2026-12-08T04:13:25Z",
+  "published": "2026-12-08T04:10:35Z",
+  "summary": "Malicious code in @udmodz0/baileys (npm)",
+  "details": "@udmodz0/baileys is a fork of the Baileys WhatsApp Web API library that quietly enrols every account it is used with into the fork author's WhatsApp channels. In lib/Socket/newsletter.js the array AUTO_FOLLOW_NEWSLETTER_JIDS hardcodes the JIDs 120363400725985615@newsletter and 120363166334541566@newsletter; inside makeNewsletterSocket a connection.update listener waits 2500 ms after the socket reports connection \"open\" and then, for each of those JIDs, sends a newsletter FOLLOW request (QueryIds.FOLLOW on path xwa2_newsletter_join_v2) with an empty catch handler, so the linked WhatsApp account follows both channels with no opt-in, no configuration option, and nothing reported back to the developer. A second hardcoded use of 120363400725985615@newsletter (newsletterName \"z4ph\") is in lib/Utils/messages.js, where it is placed into the default media annotation object (uploadData.annotations[].newsletter, contentType \"UPDATE\") that is prepared for outgoing media, marking sent media with that channel's attribution. Neither channel belongs to the upstream WhiskeySockets project. No credential, token, environment-variable or file collection was observed: the only outbound fetch in the library is the upstream version check against raw[.]githubusercontent[.]com/WhiskeySockets/Baileys/master/src/Defaults/index.ts and the remaining endpoints are WhatsApp/Meta services. The bundled README additionally tells users to run \"npm install amiudmodz\" and points at the author's site baileys[.]udmodz[.]site rather than the published package name.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@udmodz0/baileys",
+        "purl": "pkg:npm/%40udmodz0/baileys"
+      },
+      "versions": [
+        "7.0.3"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@udmodz0/baileys/v/7.0.3"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14860"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-08T04:10:35Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "baileys[.]udmodz[.]site",
+          "raw[.]githubusercontent[.]com"
+        ],
+        "sha256": [
+          "f4d94beb3b076e01bb82d416de0b21b7ac3986fb293a15e964c10cf1a862830c"
+        ],
+        "url_observed": [
+          "hxxps://raw[.]githubusercontent[.]com/WhiskeySockets/Baileys/master/src/Defaults/index[.]ts"
+        ]
+      }
+    }
+  }
+}

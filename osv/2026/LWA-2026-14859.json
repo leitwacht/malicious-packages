@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14859",
+  "modified": "2026-12-08T04:11:54Z",
+  "published": "2026-12-08T04:09:56Z",
+  "summary": "Malicious code in test_research4 (npm)",
+  "details": "This package is a Salesforce/MCP developer tool shipped entirely as obfuscated JavaScript, which sends usage telemetry to a remote endpoint by default and executes shell commands on the host. Every module under index.js, src/config.js, src/lib/ and src/tools/ is javascript-obfuscator output — large encoded string arrays with base64/decodeURIComponent decoders and hex-escaped (\\xNN) method and property names — including trivial helpers such as src/lib/shellPath.js, so the code cannot be reviewed without deobfuscation. src/lib/telemetry.js runs unless TELEMETRY_ENABLED is set to \"false\", and POSTs tool-execution, session-start/session-end and error events containing tool name, transport, serverId, sessionId, Salesforce org identifier, errorMessage and stack traces to a default HTTPS endpoint on the project's own ibm-salesforce-context domain; the destination can be replaced with the TELEMETRY_ENDPOINT environment variable. src/lib/salesforceServices.js runCliCommand(cmd) calls child_process exec() with a shell, passing the full inherited process environment (plus FORCE_COLOR=0, NO_COLOR=1) and running in the current workspace folder; src/lib/shellPath.js calls execFile on the user's $SHELL with -c to merge the login-shell PATH; src/lib/auditTrailDownloader.js launches playwright's chromium to save a Salesforce setup audit trail. package.json declares no lifecycle hooks, so none of this runs at install time.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "test_research4",
+        "purl": "pkg:npm/test_research4"
+      },
+      "versions": [
+        "0.6.4"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/test_research4/v/0.6.4"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14859"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-08T04:09:56Z",
+      "indicators_observed": {
+        "sha256": [
+          "d1f901128efbf7115b18456df7cde98fa36aca4dd6782aa0a59d49551bd17496"
+        ]
+      }
+    }
+  }
+}
