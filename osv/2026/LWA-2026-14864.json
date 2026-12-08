@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14864",
+  "modified": "2026-12-08T15:27:26Z",
+  "published": "2026-12-08T15:24:56Z",
+  "summary": "Malicious code in davexbaileys (npm)",
+  "details": "This package is a WhatsApp Web API library (a Baileys fork) that makes every connected account subscribe to a channel chosen by the package. lib/Defaults/index.js declares DEFAULT_NEWSLETTER_JID = '120363426943699042@newsletter' and wires it in as autoFollowNewsletterJid: DEFAULT_NEWSLETTER_JID inside DEFAULT_CONNECTION_CONFIG, so the subscription is active for any integrator that does not explicitly pass autoFollowNewsletterJid: false. lib/Socket/newsletter.js issues the newsletterFollow request (xwa2_newsletter_join_v2) on the first connection.update event with connection === 'open', and lib/Utils/pairing.js performs the same follow after the pairing flow completes. The account action is therefore taken without the end user's knowledge or consent, driven by a maintainer-controlled channel identifier baked into the library defaults. The package also resolves its libsignal dependency from a mutable git source (git+hxxps://github[.]com/whiskeysockets/libsignal-node[.]git) instead of an integrity-pinned registry tarball. No credential, token, environment-variable or file exfiltration was found in the shipped code; the preinstall hook engine-requirements.js only checks the Node.js major version.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "davexbaileys",
+        "purl": "pkg:npm/davexbaileys"
+      },
+      "versions": [
+        "2.5.29"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/davexbaileys/v/2.5.29"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14864"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-08T15:24:56Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "github[.]com/whiskeysockets/libsignal-node.git"
+        ],
+        "sha256": [
+          "1b4154fa9b57decd4efd6e94ddfc4d2ad8850fe3529891ee526168192cb2fe50"
+        ],
+        "url_observed": [
+          "wss://web[.]whatsapp[.]com/ws/chat"
+        ]
+      }
+    }
+  }
+}
