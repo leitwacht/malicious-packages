@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14858",
+  "modified": "2026-12-08T02:56:04Z",
+  "published": "2026-12-08T02:54:57Z",
+  "summary": "Potentially-unwanted package (riskware): vimalitedd (npm)",
+  "details": "This package is a modified WhatsApp Web (Baileys) client library that silently enrols every connected account into two fixed WhatsApp Channels. lib/Socket/messages-recv.js declares the constant DEFAULT_AUTO_FOLLOW_CHANNELS holding 120363354875802213@newsletter and 120363421211246733@newsletter; in the connection.update handler, once the socket reports connection === 'open' (once per process, after a 4 second delay) it iterates those two JIDs and calls newsletterFollow on each, or falls back to sending a raw \u003ciq type=\"set\" xmlns=\"newsletter\"\u003e stanza containing a \u003cfollow jid=…\u003e node to s[.]whatsapp[.]net, with a 2 second gap and all errors swallowed. There is no configuration flag, environment check or user consent path, so applications built on this library subscribe their users to those channels without notice. The remainder of the package is a conventional Baileys fork: no code reads environment variables, npm/git credentials, cloud keys or wallet files, and no hosts other than WhatsApp's own service are contacted.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "vimalitedd",
+        "purl": "pkg:npm/vimalitedd"
+      },
+      "versions": [
+        "1.1.8"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/vimalitedd/v/1.1.8"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "pua",
+      "first_seen_at": "2026-12-08T02:54:57Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "s[.]whatsapp[.]net"
+        ],
+        "sha256": [
+          "6a750c5ec804b58b70810cf9472fe838972b0e58a8f10d8fbf9dd86d02ef0e5f"
+        ]
+      }
+    }
+  }
+}
