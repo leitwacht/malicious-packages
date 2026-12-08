@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14867",
+  "modified": "2026-12-08T21:42:03Z",
+  "published": "2026-12-08T21:40:08Z",
+  "summary": "Malicious code in homebridge-synsono (npm)",
+  "details": "Homebridge-synsono is a Homebridge platform plugin for Sonos devices that also ships a root-level appliance management plane, and this version was published under a package name whose earlier releases were flagged as malicious. Its privileged components (scripts/install-release-manager.sh, scripts/synsono-release-manager.js, scripts/synsono-management-plane.js and the infra/apply-*.sh suite) are not install hooks — they run only when an operator explicitly invokes the appliance:bootstrap / management-agent:install scripts, which then create systemd units in /etc/systemd/system (synsono-update, synsono-reconcile, synsono-management-agent, synsono-maintenance, synsono-support-open), create a dedicated synsono-management account, and install /etc/sudoers.d/synsono-management-agent granting that account passwordless `systemctl start` on the SynSono units, including the unit that re-opens SSH. A synsono-prepare-image helper writes /etc/ssh/sshd_config.d/00-synsono.conf disabling password authentication and sets PermitRootLogin prohibit-password. Outbound destinations present in the package: hxxps://updates[.]synsono[.]eu/ (release manifest and artifact download; the manifest is signature-verified against a pinned key in config/synsono-update-public.pem before its artifact URL, size and hash are trusted), hxxps://translate[.]google[.]com/translate_tts (spoken announcement synthesis), hxxps://www[.]cloudflare[.]com/, hxxps://www[.]google[.]com/ and hxxps://www[.]apple[.]com/ (HTTP HEAD clock-skew check in infra/synsono-clock-fallback.js), and the local agent at hxxp://127[.]0[.]0[.]1:8788. Reviewers should note that earlier releases of this package are reported to have shipped a shared SSH support key granting remote root login to every SynSono Box; this version contains no private key or authorized_keys material and documents the removal of that key, but the appliance bootstrap still reconfigures SSH and installs passwordless root-scoped sudo rules on the host. homebridge-synsono is a Homebridge platform plugin for Sonos devices that also ships a root-level appliance management plane, published under a package name whose earlier releases were flagged as malicious. Its privileged components (scripts/install-release-manager.sh, scripts/synsono-release-manager.js, scripts/synsono-management-plane.js and the infra/apply-*.sh suite) are not install hooks — they run only when an operator explicitly invokes the appliance:bootstrap / management-agent:install scripts, which create systemd units in /etc/systemd/system (synsono-update, synsono-reconcile, synsono-management-agent, synsono-maintenance, synsono-support-open), create a dedicated synsono-management account, and install /etc/sudoers.d/synsono-management-agent granting it passwordless `systemctl start` on those units, including the unit that re-opens SSH. A synsono-prepare-image helper writes /etc/ssh/sshd_config.d/00-synsono.conf disabling password authentication and setting PermitRootLogin prohibit-password. Outbound destinations present in the package: hxxps://updates[.]synsono[.]eu/ (signed release manifest and artifact download, signature-verified against a pinned key in config/synsono-update-public.pem), hxxps://translate[.]google[.]com/translate_tts (spoken announcement synthesis), hxxps://www[.]cloudflare[.]com/, hxxps://www[.]google[.]com/ and hxxps://www[.]apple[.]com/ (HTTP HEAD clock-skew check in infra/synsono-clock-fallback.js), and the local agent at hxxp://127[.]0[.]0[.]1:8788. Earlier releases of this package are reported to have shipped a shared SSH support key granting remote root login to every SynSono Box; this version contains no private key or authorized_keys material and documents the removal of that key, but the appliance bootstrap still reconfigures SSH and installs passwordless root-scoped sudo rules on the host.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "homebridge-synsono",
+        "purl": "pkg:npm/homebridge-synsono"
+      },
+      "versions": [
+        "15.39.5"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/homebridge-synsono/v/15.39.5"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14867"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-08T21:40:08Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "synsono[.]com",
+          "translate[.]google[.]com",
+          "updates[.]synsono[.]eu",
+          "www[.]cloudflare[.]com"
+        ],
+        "sha256": [
+          "4d9863c41ad5492a8b37eae767c50f8b1b534082790b8b46794eda25ea91038b"
+        ],
+        "url_observed": [
+          "hxxps://translate[.]google[.]com/translate_tts",
+          "hxxps://updates[.]synsono[.]eu/",
+          "hxxps://updates[.]synsono[.]eu/beta/manifest[.]json",
+          "hxxps://updates[.]synsono[.]eu/stable/manifest[.]json",
+          "hxxps://www[.]apple[.]com/",
+          "hxxps://www[.]cloudflare[.]com/",
+          "hxxps://www[.]google[.]com/"
+        ]
+      }
+    }
+  }
+}
