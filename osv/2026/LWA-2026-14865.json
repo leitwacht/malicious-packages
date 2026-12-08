@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14865",
+  "modified": "2026-12-08T16:56:29Z",
+  "published": "2026-12-08T16:54:57Z",
+  "summary": "Malicious code in homebridge-synsono (npm)",
+  "details": "homebridge-synsono@15.39.1 is a Homebridge plugin for Sonos that ships a root-privileged management and self-update control plane alongside the plugin code. The tarball contains scripts/install-release-manager.sh, which must run as root, creates a dedicated synsono-management account and synsono-lifecycle group, writes a bearer-token file and registers systemd units for a management agent; scripts/synsono-management-plane.js serves that agent's HTTP API on 127[.]0[.]0[.]1:8788, gating every route on a Bearer token read from disk; and scripts/synsono-release-manager.js (193 KB, 21 process-spawn sites) drives systemctl, systemd-run, apt, /bin/kill, journal vacuuming, ssh.socket disablement, image preparation, poweroff and factory reset, and launches plugin code through a node -e probe. The plugin also fetches release metadata from hxxps://updates[.]synsono[.]eu/\u003cchannel\u003e/manifest.json and verifies it against a bundled public key, and the appliance image scripts rewrite package sources to hxxp://apt[.]armbian[.]com. Nothing in this manifest runs automatically on install: the privileged paths are reachable only through the package's own npm run scripts (appliance:bootstrap, management-agent:install, management-agent, appliance:status). No install-time credential or environment harvesting was found in this release.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "homebridge-synsono",
+        "purl": "pkg:npm/homebridge-synsono"
+      },
+      "versions": [
+        "15.39.1"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/homebridge-synsono/v/15.39.1"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14865"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-08T16:54:57Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "apt[.]armbian[.]com",
+          "synsono[.]com",
+          "updates[.]synsono[.]eu"
+        ],
+        "sha256": [
+          "0bfa1bf45482af1251ef2893eb18ddd84015cc5e4975f2c6cfe71a564d0e303f"
+        ],
+        "url_observed": [
+          "hxxp://apt[.]armbian[.]com",
+          "hxxps://updates[.]synsono[.]eu/",
+          "hxxps://updates[.]synsono[.]eu/stable/manifest[.]json"
+        ]
+      }
+    }
+  }
+}
