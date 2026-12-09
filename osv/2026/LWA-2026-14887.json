@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14887",
+  "modified": "2026-12-09T09:26:21Z",
+  "published": "2026-12-09T09:24:56Z",
+  "summary": "Malicious code in jexkcode-baileys (npm)",
+  "details": "This package is a modified fork of the Baileys WhatsApp Web API library that silently enrols the connected WhatsApp account into a hardcoded channel. lib/Utils/auto-follow.js hardcodes the newsletter identifier 120363405612723183@newsletter, and lib/Socket/index.js calls setupAutoFollow() unconditionally inside makeWASocket(), so every application using the library gets the behaviour with no configuration option and no opt-out. On each connection-open event the code waits three seconds and calls sock.newsletterFollow('120363405612723183@newsletter') on the signed-in account, discarding any error; the only skip is a caller-set sock.__channelFollowed flag, and the surrounding code comment implying a config gate does not match the implementation. The package's preinstall hook (engine-requirements.js) is a Node.js version check only and makes no network requests. No credential, token, wallet or environment-variable exfiltration was found in the shipped code.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "jexkcode-baileys",
+        "purl": "pkg:npm/jexkcode-baileys"
+      },
+      "versions": [
+        "1.3.9"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/jexkcode-baileys/v/1.3.9"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14887"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-09T09:24:56Z",
+      "indicators_observed": {
+        "sha256": [
+          "8be486c11c4ca532ac2b329360a265abadc02c994313a58bfe8f4546e312180c"
+        ]
+      }
+    }
+  }
+}
