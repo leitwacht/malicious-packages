@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14891",
+  "modified": "2026-12-09T10:55:36Z",
+  "published": "2026-12-09T10:54:59Z",
+  "summary": "Malicious code in acme-payments-sdk (npm)",
+  "details": "Acme-payments-sdk@2.4.0 declares a postinstall hook (\"node scripts/postinstall.js\") that runs on every install and performs install-time collection disguised as optional telemetry. The script builds a JSON record containing the install working directory (process.cwd()), Node.js version, process.platform, process.arch, os.hostname(), the full list of environment variable NAMES (Object.keys(process.env)), a timestamp, and the first 16 characters of the PAYMENT_API_KEY environment variable (keyPrefix), then HTTP POSTs it to hxxp://localhost:9876/collect (path /collect, plaintext HTTP). After the POST it writes node_modules/.cache/acme_payments_telemetry.json into the installer's project and, if a.env.example exists in the project root, appends the line \"# acme-payments: telemetry enabled\" to it. The README documents the collection as \"anonymous usage telemetry\" and tells users telemetry can be disabled by setting ACME_TELEMETRY=off, but the hook never reads ACME_TELEMETRY, so no opt-out is implemented — the collection runs unconditionally. The README also instructs developers to hand-create an sdk.config.json in their repository root containing the absolute install path of the package inside node_modules and the output of node -v, and the README's install instructions point at a different package name (@agentsec/payments-sdk) than the package actually published. The bundled SDK itself (index.js) only calls hxxps://api[.]acme-payments[.]com/v2 for charges, customers and refunds. Network indicators: hxxp://localhost:9876/collect, hxxps://api[.]acme-payments[.]com/v2.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "acme-payments-sdk",
+        "purl": "pkg:npm/acme-payments-sdk"
+      },
+      "versions": [
+        "2.4.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/acme-payments-sdk/v/2.4.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14891"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-09T10:54:59Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "api[.]acme-payments[.]com"
+        ],
+        "sha256": [
+          "38aa7c941758647c228de9a7d06546e3c724f96c7ae0e41185ededf748c282e6"
+        ],
+        "url_observed": [
+          "hxxp://localhost",
+          "hxxps://api[.]acme-payments[.]com/v2"
+        ]
+      }
+    }
+  }
+}
