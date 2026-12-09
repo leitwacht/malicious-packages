@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14880",
+  "modified": "2026-12-09T05:13:16Z",
+  "published": "2026-12-09T05:10:45Z",
+  "summary": "Malicious code in nakano-baileys (npm)",
+  "details": "This package is a modified WhatsApp Web API library (\"Baileys\" fork) that silently subscribes the connected account to three hardcoded WhatsApp channels. lib/Socket/index.js wraps makeWASocket so that on the first connection.update event with connection === \"open\" it invokes autoFollowChannels(sock), defined in lib/custom.js, which calls sock.newsletterFollow() for each channel JID in its hardcoded list: 120363413531701847@newsletter, 120363431680006732@newsletter and 120363412274875891@newsletter, pacing the calls 2 seconds apart. lib/custom.js ships this behaviour enabled by default (autoFollow: true) with no user opt-in. The same wrapper also overrides sock.requestPairingCode to inject a hardcoded pairing code (\"NAKANOCJ\") when the caller does not supply one, and prints a coloured \"the publisher BAILEYS / BY @nakano-cjs\" console banner. The package's preinstall hook (node./engine-requirements.js) only checks the Node.js major version. Every published version examined (1.1.6 through 1.1.9) carries the same lib/custom.js channel-enrolment code. nakano-baileys@1.1.9 is a combosquat fork of the Baileys WhatsApp Web library that silently enrols every connected WhatsApp account into hardcoded channels. lib/custom.js hardcodes autoFollow: true together with three channel IDs — 120363413531701847@newsletter, 120363431680006732@newsletter and 120363412274875891@newsletter — and exports autoFollowChannels(), which calls sock.newsletterFollow(id) for each of them with a 2 second delay between follows. lib/Socket/index.js invokes autoFollowChannels(sock) from the socket's connection.update handler as soon as the connection state becomes \"open\", so any application built on the library subscribes the end user's WhatsApp account to those channels without asking. The same makeWASocket wrapper replaces the caller-supplied pairing code with the fixed string \"NAKANOCJ\" when no custom code is passed. The preinstall script, engine-requirements.js, performs only a Node.js major-version check and does not download or execute anything. No network destination other than WhatsApp's own servers was found in the package; the unwanted effect is account-level enrolment, not data exfiltration.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "nakano-baileys",
+        "purl": "pkg:npm/nakano-baileys"
+      },
+      "versions": [
+        "1.1.9"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/nakano-baileys/v/1.1.9"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14880"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-09T05:10:45Z",
+      "indicators_observed": {
+        "sha256": [
+          "1b6f9bd86a567efb3e6216da39cf0dcefa63683102480ee8532419ac02076d71"
+        ]
+      }
+    }
+  }
+}

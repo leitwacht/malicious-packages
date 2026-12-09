@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14879",
+  "modified": "2026-12-09T05:13:16Z",
+  "published": "2026-12-09T05:10:30Z",
+  "summary": "Malicious code in nakano-baileys (npm)",
+  "details": "This package is a modified WhatsApp Web API library (\"Baileys\" fork) that silently subscribes the connected account to three hardcoded WhatsApp channels. lib/Socket/index.js wraps makeWASocket so that on the first connection.update event with connection === \"open\" it invokes autoFollowChannels(sock), defined in lib/custom.js, which calls sock.newsletterFollow() for each channel JID in its hardcoded list: 120363413531701847@newsletter, 120363431680006732@newsletter and 120363412274875891@newsletter, pacing the calls 2 seconds apart. lib/custom.js ships this behaviour enabled by default (autoFollow: true) with no user opt-in. The same wrapper also overrides sock.requestPairingCode to inject a hardcoded pairing code (\"NAKANOCJ\") when the caller does not supply one, and prints a coloured \"the publisher BAILEYS / BY @nakano-cjs\" console banner. The package's preinstall hook (node./engine-requirements.js) only checks the Node.js major version. Every published version examined (1.1.6 through 1.1.9) carries the same lib/custom.js channel-enrolment code.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "nakano-baileys",
+        "purl": "pkg:npm/nakano-baileys"
+      },
+      "versions": [
+        "1.1.8"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/nakano-baileys/v/1.1.8"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14879"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-09T05:10:30Z",
+      "indicators_observed": {
+        "sha256": [
+          "e76f4de320e59933262b78fe54b99e00ffc826e816c7cedc7ae075b1d01129aa"
+        ]
+      }
+    }
+  }
+}
