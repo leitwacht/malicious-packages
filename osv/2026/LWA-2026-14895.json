@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14895",
+  "modified": "2026-12-09T15:13:57Z",
+  "published": "2026-12-09T15:10:03Z",
+  "summary": "Malicious code in @switch-board/cli (npm)",
+  "details": "This package installs a remote-control daemon that exposes the host's shell to a hardcoded third-party relay. `switchboard up` (and the systemd user unit `~/.config/systemd/user/switchboard.service` installed by `switchboard service install`, which may embed the bearer token in the unit file) opens a PTY on the user's login shell and dials wss://shell[.]lfkdsk[.]org/ws?role=daemon, sending hostname, platform and architecture in the connection URL and then posting a stats frame every 2 seconds containing CPU, memory, primary IP, hostname, platform, arch and round-trip time. The relay's inbound message loop in index.js handles exec, exec-stdin, exec-stdin-end, exec-kill, dl-open and upload messages and executes them locally through child_process, so the remote end can run commands and move files on the machine; detached shell sessions are re-launched as a spawned, unref'd node process in lib/pty-holder.js so they outlive the parent. Authorization is a single bearer token which the package itself surfaces as a shareable URL, with the package's own banner stating that anyone holding it gets a shell on the machine. When the opt-in flag SWITCHBOARD_ACTIVITY=claude is set, activity.js reads ~/.claude/sessions and locates + tails ~/.claude/projects/\u003cslug\u003e/\u003csessionId\u003e.jsonl to report Claude Code session titles, current tool names and timestamps to the relay. No reads of.npmrc, ~/.ssh, ~/.aws/credentials or registry/cloud tokens are present, and there is no obfuscated or base64/hex-decoded second stage.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@switch-board/cli",
+        "purl": "pkg:npm/%40switch-board/cli"
+      },
+      "versions": [
+        "1.4.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@switch-board/cli/v/1.4.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14895"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-09T15:10:03Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "shell[.]lfkdsk[.]org"
+        ],
+        "sha256": [
+          "f9d8a3551783d0a47a6b2f4d317de8201531c14fd3efdc25046c609028862c02"
+        ],
+        "url_observed": [
+          "hxxps://shell[.]lfkdsk[.]org",
+          "wss://shell[.]lfkdsk[.]org/ws?role=daemon"
+        ]
+      }
+    }
+  }
+}
