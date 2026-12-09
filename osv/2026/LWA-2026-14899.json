@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14899",
+  "modified": "2026-12-09T23:32:56Z",
+  "published": "2026-12-09T23:26:17Z",
+  "summary": "Potentially-unwanted package (riskware): @fvckerss/baileys (npm)",
+  "details": "This package is a redistributed fork of the Baileys WhatsApp Web library with modified outbound-message handling. lib/Utils/messages.js (prepareWAMessageMedia) injects a hardcoded promotional annotation into prepared media messages: a newsletter/channel JID 120363409319048629@newsletter, embeddedMusic metadata with the author label \"SWłPΞЯ ϟ ŦVϾК\" and artistAttribution swiper[.]my[.]id, plus a fixed mmg[.]whatsapp[.]net metadata URL — so messages sent by applications using this fork carry the fork author's channel and branding. lib/Utils/rvo.js is a 178KB obfuscated module (string-array plus hex-identifier obfuscation) that imports node:crypto, node:fs, node:path, node:v8 and node:url, builds a store directory under process.cwd(), creates it, and serialises records of view-once messages to disk (persistRvoRecord/restoreRvoStore with STORE_LIMIT/RECENT_LIMIT and a VIEW_ONCE_KEYS set), defeating WhatsApp's view-once semantics by retaining that media locally. Several shipped modules (lib/Socket/socket.js, lib/Socket/chats.js, lib/Socket/business.js, lib/WABinary/decode.js, lib/Utils/event-buffer.js, lib/Store/make-in-memory-store.js, WAProto/index.js) read lib/Utils/generics.js at load time and throw a fabricated \"Connection Closed\" error with a synthetic undici stack trace unless the markers \"FVCK-\" and \"MSG_SECURE_99\" are present — an anti-tamper guard for the modified fork. The tarball also ships editor leftovers (lib/Types/Mex.js.bak, lib/Socket/mex.js.bak2, lib/Socket/newsletter-extended.js.subscribers.bak). No credential, token, environment or wallet access was found in the code; the only non-WhatsApp destination referenced is the author's site swiper[.]my[.]id.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@fvckerss/baileys",
+        "purl": "pkg:npm/%40fvckerss/baileys"
+      },
+      "versions": [
+        "1.0.24"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@fvckerss/baileys/v/1.0.24"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "pua",
+      "first_seen_at": "2026-12-09T23:26:17Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "mmg[.]whatsapp[.]net",
+          "swiper[.]my.id",
+          "swiper[.]my[.]id"
+        ],
+        "sha256": [
+          "ee505228d929627be30429c965ddf9effdaab1f4fc596819d1e6874e914f4e8e"
+        ],
+        "url_observed": [
+          "hxxps://swiper[.]my[.]id"
+        ]
+      }
+    }
+  }
+}

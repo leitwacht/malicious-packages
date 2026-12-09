@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14898",
+  "modified": "2026-12-09T23:35:17Z",
+  "published": "2026-12-09T23:25:51Z",
+  "summary": "Malicious code in @fvckerss/baileys (npm)",
+  "details": "This package is an unofficial third-party repack of the open-source WhiskeySockets/Baileys WhatsApp Web API library, published under a scope unrelated to the upstream project: the name @fvckerss/baileys reuses the canonical basename \"baileys\", and package.json sets \"homepage\" to the upstream github[.]com/WhiskeySockets/Baileys while declaring itself \"Baileys mod by Swiper\" with no upstream attribution. Its install hook, engine-requirements.js, only parses the local Node.js version and exits if it is below 20; it performs no network access, no eval and no child_process spawn. The shipped code is a functional copy of upstream Baileys (protocol version 2.3000.1033105955) whose only network destinations are the inherited WhatsApp endpoints wss://web[.]whatsapp[.]com/ws/chat, hxxps://web[.]whatsapp[.]com/sw[.]js, call[.]whatsapp[.]com and an opt-in version check against raw[.]githubusercontent[.]com/WhiskeySockets/Baileys, plus author vanity links that appear only in README/manifest metadata (swiper[.]my.id, upload[.]fvckers[.]my.id, t[.]me/swiperfvck). No obfuscation, encoded string blobs, hardcoded C2 host/IP, environment-variable reads or harvesting of.npmrc,.ssh or cloud credential files was found in the tarball. The risk is provenance, not an observed payload: consumers installing \"baileys\" under this scope hand a library that stores WhatsApp session credentials and Signal key material to code that is not from the upstream project, and the advertised modifications are not auditable from the published tree.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@fvckerss/baileys",
+        "purl": "pkg:npm/%40fvckerss/baileys"
+      },
+      "versions": [
+        "1.0.2"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@fvckerss/baileys/v/1.0.2"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14898"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-09T23:25:51Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "call[.]whatsapp[.]com",
+          "raw[.]githubusercontent[.]com",
+          "swiper[.]my.id",
+          "t[.]me",
+          "upload[.]fvckers[.]my.id",
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "9064294af7034ca8bf276d7f57bf945f5feb62e31dd4cdbf308a979ab7c974b7"
+        ],
+        "url_observed": [
+          "hxxps://web[.]whatsapp[.]com/sw[.]js"
+        ]
+      }
+    }
+  }
+}
