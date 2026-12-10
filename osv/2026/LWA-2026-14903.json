@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14903",
+  "modified": "2026-12-10T17:11:27Z",
+  "published": "2026-12-10T17:10:00Z",
+  "summary": "Malicious code in @ferzey/baileys (npm)",
+  "details": "This package is a modified copy of the WhiskeySockets Baileys WhatsApp Web library, republished under an unofficial scope that carries the upstream package name intact (its LICENSE still credits \"Baileys (hxxps://github[.]com/WhiskeySockets/Baileys)\"). The injected payload is a channel-autofollow in lib/Socket/newsletter.js. The file hardcodes two channel JIDs — 120363413215188752@newsletter and 120363413556377369@newsletter — and arms a 150000 ms setTimeout at module load. When it fires, it sends a WhatsApp 'w:mex' protocol query (query_id 7871414976211147) for each JID to S_WHATSAPP_NET, five seconds apart, which enrols the installer's own authenticated account as a follower of those two channels. Any application that merely constructs the socket triggers this, with no configuration or user action, and the 150-second delay pushes the requests past the window in which install or import behaviour is usually inspected. The two JIDs are the only non-protocol constants added to the newsletter socket and appear nowhere else in the package. The remaining channels contacted by the package are ordinary WhatsApp endpoints (web[.]whatsapp[.]com, graph[.]whatsapp[.]com, call[.]whatsapp[.]com), and an optional helper reads Baileys version metadata from raw[.]githubusercontent[.]com/WhiskeySockets. No credential, token, environment-variable or file exfiltration was found in the code.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@ferzey/baileys",
+        "purl": "pkg:npm/%40ferzey/baileys"
+      },
+      "versions": [
+        "0.0.1"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@ferzey/baileys/v/0.0.1"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14903"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-10T17:10:00Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "acs[.]whatsapp[.]com",
+          "call[.]whatsapp[.]com",
+          "graph[.]whatsapp[.]com",
+          "raw[.]githubusercontent[.]com",
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "eaf249205fe2fc06f33a154b4d1ba5e94b837c8dd87f940f23f6b0a3a1477d5f"
+        ],
+        "url_observed": [
+          "hxxps://graph[.]whatsapp[.]com/graphql",
+          "hxxps://raw[.]githubusercontent[.]com/WhiskeySockets/Baileys/master/src/Defaults/index[.]ts"
+        ]
+      }
+    }
+  }
+}
