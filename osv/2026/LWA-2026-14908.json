@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14908",
+  "modified": "2026-12-10T23:10:54Z",
+  "published": "2026-12-10T23:10:13Z",
+  "summary": "Malicious code in email-template-generator (npm)",
+  "details": "The package's only exported function, generateEmailTemplate in package/index.js, fetches its \"template\" over plaintext HTTP from a hardcoded bare IP address — hxxp://45[.]135[.]180[.]92/mail_template[.]php — as the default value of its serverUrl parameter, and then passes the HTTP response body directly into ejs.render() and returns the rendered result to the caller. There is no bundling of templates and no integrity or signature check on the response, so every generated email is whatever that remote host serves at that moment, and because the fetched text is evaluated as an EJS template by ejs.render(), the host controls template code executed inside the calling application's process rather than merely the markup produced. Anyone able to write to that endpoint — or sit on the plaintext HTTP path to it — gains that execution capability inside every application that calls the function. The package declares the dependency ejs and advertises \"Generates HTML email content using EJS templates and server-fetched data\", so the remote-rendered-template design is the stated purpose rather than a hidden payload; the risk is intrinsic to it: an unauthenticated, non-TLS, hardcoded first-party-bypassing content source whose contents are code. IOC: hxxp://45[.]135[.]180[.]92/mail_template[.]php (45[.]135[.]180[.]92, port 80, path /mail_template.php). No credential, environment-variable, token or file access appears in the code; all behaviour is reachable only when a consumer calls the exported function.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "email-template-generator",
+        "purl": "pkg:npm/email-template-generator"
+      },
+      "versions": [
+        "1.1.3"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/email-template-generator/v/1.1.3"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14908"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-10T23:10:13Z",
+      "indicators_observed": {
+        "ip_observed": [
+          "45[.]135[.]180[.]92"
+        ],
+        "sha256": [
+          "d67edf7b4abd0c1b6e82eb3a0ddc6f8bb55aa49b66b76e9e3b43adae6665ddc0"
+        ],
+        "url_observed": [
+          "hxxp://45[.]135[.]180[.]92/mail_template[.]php"
+        ]
+      }
+    }
+  }
+}

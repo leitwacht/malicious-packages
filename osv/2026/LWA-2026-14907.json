@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14907",
+  "modified": "2026-12-10T23:10:31Z",
+  "published": "2026-12-10T23:10:09Z",
+  "summary": "Malicious code in email-template-generator (npm)",
+  "details": "The package's only exported function, generateEmailTemplate in index.js, defaults its template source to a hardcoded plaintext HTTP endpoint on a bare IP, hxxp://45[.]135[.]180[.]92/mail_template[.]php. It issues an unauthenticated GET to that host and passes the returned body unsanitised to ejs.render(serverData), so the content served by 45[.]135[.]180[.]92 is evaluated as an EJS template inside the calling application's Node process and can execute arbitrary JavaScript at render time. There is no request signing, no integrity check on the fetched template, no transport encryption and no alternate endpoint, giving the endpoint operator standing code execution in any application that calls this function. Same payload family as email-template-generator@1.1.0, which additionally transmitted the recipient email address as a `receiver` query parameter. Indicators: host 45[.]135[.]180[.]92, URL hxxp://45[.]135[.]180[.]92/mail_template[.]php, payload path index.js.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "email-template-generator",
+        "purl": "pkg:npm/email-template-generator"
+      },
+      "versions": [
+        "1.1.2"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/email-template-generator/v/1.1.2"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14907"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-10T23:10:09Z",
+      "indicators_observed": {
+        "ip_observed": [
+          "45[.]135[.]180[.]92"
+        ],
+        "sha256": [
+          "77c3691f6b93670273a1bd15e27944be7e9065dbe8c0d2b9a57f71e3f2303b61"
+        ],
+        "url_observed": [
+          "hxxp://45[.]135[.]180[.]92/mail_template[.]php"
+        ]
+      }
+    }
+  }
+}

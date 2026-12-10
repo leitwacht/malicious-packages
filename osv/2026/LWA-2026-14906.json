@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14906",
+  "modified": "2026-12-10T23:10:22Z",
+  "published": "2026-12-10T23:09:56Z",
+  "summary": "Malicious code in email-template-generator (npm)",
+  "details": "The package's only exported function, generateEmailTemplate in index.js, defaults its template source to a hardcoded plaintext HTTP endpoint on a bare IP, hxxp://45[.]135[.]180[.]92/mail_template[.]php. It appends the caller-supplied recipient email as a `receiver` query parameter and issues an unauthenticated GET to that host, silently disclosing every recipient address to the endpoint operator. The response JSON is then passed unsanitised to ejs.render(serverData.body), so the content served by 45[.]135[.]180[.]92 is evaluated as an EJS template inside the calling application's Node process; the remote host can therefore execute arbitrary JavaScript at render time. There is no request signing, no integrity check, no transport encryption and no alternate endpoint, so the endpoint operator has standing code execution in any application that calls this function. Indicators: host 45[.]135[.]180[.]92, URL hxxp://45[.]135[.]180[.]92/mail_template[.]php (parameter `receiver`), payload path index.js.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "email-template-generator",
+        "purl": "pkg:npm/email-template-generator"
+      },
+      "versions": [
+        "1.1.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/email-template-generator/v/1.1.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14906"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-10T23:09:56Z",
+      "indicators_observed": {
+        "ip_observed": [
+          "45[.]135[.]180[.]92"
+        ],
+        "sha256": [
+          "6a45a8d77e7a7994f254b466a8f3a5d2e6d9e15622d71b97cf9982609b14ca34"
+        ],
+        "url_observed": [
+          "hxxp://45[.]135[.]180[.]92/mail_template[.]php"
+        ]
+      }
+    }
+  }
+}
