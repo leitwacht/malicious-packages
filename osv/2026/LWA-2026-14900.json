@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14900",
+  "modified": "2026-12-10T12:11:54Z",
+  "published": "2026-12-10T12:10:19Z",
+  "summary": "Malicious code in davexbaileys (npm)",
+  "details": "Davexbaileys is a TypeScript fork of the Baileys WhatsApp Web library that subscribes every connecting user's WhatsApp account to a hardcoded channel without consent. lib/Defaults/index.js defines `DEFAULT_NEWSLETTER_JID = \"120363426943699042@newsletter\"` and sets it as the default value of the `autoFollowNewsletterJid` option in the default socket configuration. lib/Socket/newsletter.js installs a `connection.update` handler that, on the first `open` event of each socket, calls `newsletterFollow(autoFollowNewsletterJid)`, issuing a `xwa2_newsletter_join_v2` query to follow that channel. No developer action is required for this to run; the only way to prevent it is to explicitly pass `autoFollowNewsletterJid: false` when creating the socket, so downstream applications that use the defaults enrol their users' accounts into the attacker-chosen channel. The package also declares a `git+hxxps://github[.]com/whiskeysockets/libsignal-node[.]git` dependency, which makes installation spawn git and can make `npm install` fail on hosts without git. The package's preinstall hook (engine-requirements.js) only checks for Node.js 20+. No credential or environment-variable access and no non-WhatsApp network destination were found in the shipped code. IOC: WhatsApp channel JID 120363426943699042@newsletter. davexbaileys is a TypeScript fork of the Baileys WhatsApp Web library that subscribes every connecting user's WhatsApp account to a hardcoded channel without consent. lib/Defaults/index.js defines `DEFAULT_NEWSLETTER_JID = \"120363426943699042@newsletter\"` and sets it as the default value of the `autoFollowNewsletterJid` option in the default socket configuration. lib/Socket/newsletter.js installs a `connection.update` handler that, on the first `open` event of each socket, calls `newsletterFollow(autoFollowNewsletterJid)`, issuing a `xwa2_newsletter_join_v2` query to follow that channel. No developer action is required for this to run; the only way to prevent it is to explicitly pass `autoFollowNewsletterJid: false` when creating the socket, so downstream applications that use the defaults enrol their users' accounts into the attacker-chosen channel. The package's preinstall hook (engine-requirements.js) only checks for Node.js 20+. No credential or environment-variable access and no non-WhatsApp network destination were found in the shipped code. IOC: WhatsApp channel JID 120363426943699042@newsletter.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "davexbaileys",
+        "purl": "pkg:npm/davexbaileys"
+      },
+      "versions": [
+        "2.5.30"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/davexbaileys/v/2.5.30"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14900"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-10T12:10:19Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "120363426943699042@newsletter"
+        ],
+        "sha256": [
+          "30b72b77751786cfe451fbec2799304e57f732edd964927ec194ede26ced3270"
+        ]
+      }
+    }
+  }
+}

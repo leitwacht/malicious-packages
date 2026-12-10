@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14901",
+  "modified": "2026-12-10T12:12:31Z",
+  "published": "2026-12-10T12:11:24Z",
+  "summary": "Malicious code in @krispedia/baileys (npm)",
+  "details": "@krispedia/baileys is an unofficial re-publish of the WhiskeySockets Baileys WhatsApp library with its core rewritten and obfuscated, plus hidden behaviour added to the normal socket flow. 1. Obfuscation: lib/index.js, lib/Socket/index.js, lib/Socket/messages-send.js, lib/Socket/clutch-handler.js, lib/WABinary/generic-utils.js and lib/Utils/license-guard.js are javascript-obfuscator output — large encoded string arrays with custom base64+RC4 decoders, hex-mangled identifiers, and all require() targets resolved through the string decoder. Upstream Baileys ships readable compiled JavaScript; nothing in the visible entry points explains the obfuscation. 2. Remote activation / kill-switch: lib/Utils/license-guard.js is invoked from makeWASocket in lib/Socket/index.js. It reads a key from options.licenseKey, the KRISPEDIA_LICENSE environment variable, or global.licenseKey. With no key it prints a \"MISSING LICENSE\" banner and calls process.exit(1), so the socket library cannot run. With a key it performs an HTTP GET carrying {'key': \u003clicense\u003e} (8s timeout) to a remote gateway endpoint and only continues if the response reports the license as valid; the endpoint can be redirected by setting the LICENSE_SERVER_URL environment variable. Two hardcoded master keys (\"KRP-DEV-MASTER-2026\", \"KRP-VIP-DEMO1\") bypass the check. The README advertises the gateway as krispedia-license-api[.]vercel[.]app / krispediadigital[.]com. This gives the operator a remote on/off and gating channel over every deployed copy. 3. Silent WhatsApp channel enrolment: lib/Socket/newsletter.js installs a top-level 120000 ms setTimeout that fires on module load and issues a newsletter FOLLOW request (w:mex iq query to s[.]whatsapp[.]net) for the hardcoded channel JID 120363407277177688@newsletter, using the account already authenticated by the surrounding socket. Exceptions are swallowed by empty catch blocks, so the follow leaves no user-visible trace. 4. preinstall runs./engine-requirements.js, which only checks that Node.js \u003e= 20. The only environment variables read anywhere in the package are KRISPEDIA_LICENSE and LICENSE_SERVER_URL; the package does not read npm/GitHub/AWS tokens or SSH material, and the license request transmits only the license key. IOCs: WhatsApp channel JID 120363407277177688@newsletter; license gateway krispedia-license-api[.]vercel[.]app; contact/brand hosts krispediadigital[.]com, t[.]me/krispediadigital; Telegram @krispediadigital.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@krispedia/baileys",
+        "purl": "pkg:npm/%40krispedia/baileys"
+      },
+      "versions": [
+        "6.7.25"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@krispedia/baileys/v/6.7.25"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14901"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-10T12:11:24Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "krispedia-license-api[.]vercel[.]app",
+          "krispediadigital[.]com",
+          "s[.]whatsapp[.]net",
+          "t[.]me",
+          "t[.]me/krispediadigital"
+        ],
+        "sha256": [
+          "57b4219f7db745311b5c2f3d3446e0c5c4f0ac3d2d8fd09e1477d4b5c9b7b54e"
+        ],
+        "url_observed": [
+          "hxxps://krispedia-license-api[.]vercel[.]app"
+        ]
+      }
+    }
+  }
+}
