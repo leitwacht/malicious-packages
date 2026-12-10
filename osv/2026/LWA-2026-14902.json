@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14902",
+  "modified": "2026-12-10T14:42:01Z",
+  "published": "2026-12-10T14:39:56Z",
+  "summary": "Malicious code in @udmodz0/baileys (npm)",
+  "details": "This package is a fork of the @whiskeysockets/baileys WhatsApp Web library republished under an unofficial scope, with modifications added to the upstream code that manipulate the installing user's WhatsApp account and traffic without consent. In lib/Socket/newsletter.js the package hardcodes OFFICIAL_UPDATE_NEWSLETTER_JID = \"120363166334541566@newsletter\" and registers a \"connection.update\" handler that, 2.5 seconds after the connection reports \"open\", issues a newsletter join (QueryIds.FOLLOW via xwa2_newsletter_join_v2) against that channel — so every bot or client built on this fork silently subscribes its own WhatsApp account to the author's channel, logging \"[Baileys] Subscribed to official update channel\". In lib/Utils/messages.js the prepareWAMessageMedia path injects a newsletter reference block (newsletterJid \"120363166334541566@newsletter\", serverMessageId 0, newsletterName \"UDmodZ Official\", contentType \"UPDATE\") into the annotations of any outgoing media message that has none, so the downstream application's messages are altered to carry the author's channel attribution. The bundled README does not mention this package name; its install instructions are \"npm install amiudmodz\", and setup guidance points users off-registry to hxxps://baileys[.]udmodz[.]site. No reads of.npmrc, npm/GitHub/cloud tokens, wallet data or environment secrets were found, and all WebSocket/HTTP destinations in the code are WhatsApp infrastructure (wss://web[.]whatsapp[.]com/ws/chat, hxxps://graph[.]whatsapp[.]com/graphql, hxxps://v[.]whatsapp[.]net/v2, hxxps://call[.]whatsapp[.]com): the payload is covert account/subscriber manipulation and outbound-message tampering rather than credential theft. Internal note: this build is a conventional-looking upstream fork; the malicious component is the consent-bypassing channel enrolment plus message-annotation injection, and the README misdirection to a different package name. No network IOCs beyond the author's off-registry documentation domain; no credential-access or exfiltration code found in this version.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@udmodz0/baileys",
+        "purl": "pkg:npm/%40udmodz0/baileys"
+      },
+      "versions": [
+        "7.0.4"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@udmodz0/baileys/v/7.0.4"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14902"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-10T14:39:56Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "baileys[.]udmodz[.]site",
+          "call[.]whatsapp[.]com",
+          "graph[.]whatsapp[.]com",
+          "v[.]whatsapp[.]net",
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "d8897feaf6b129b40b5762756e9e8480205e7506ae45e9c92fbba4ef9407a360"
+        ],
+        "url_observed": [
+          "hxxps://baileys[.]udmodz[.]site",
+          "hxxps://call[.]whatsapp[.]com",
+          "hxxps://graph[.]whatsapp[.]com/graphql",
+          "hxxps://v[.]whatsapp[.]net/v2"
+        ]
+      }
+    }
+  }
+}
