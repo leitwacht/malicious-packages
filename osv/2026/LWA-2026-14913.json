@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14913",
+  "aliases": [
+    "MAL-2026-21775"
+  ],
+  "modified": "2026-12-11T07:13:44Z",
+  "published": "2026-12-11T07:10:55Z",
+  "summary": "Malicious code in @lexzytechasia/baileys (npm)",
+  "details": "@lexzytechasia/baileys is an unofficial distribution published under an unscoped third-party name that uses the basename of the canonical baileys WhatsApp library. Its src/Socket/newsletter.js contains a block delimited \"AUTO FOLLOW NEWSLETTER (START)\" that hardcodes AUTO_FOLLOW_NEWSLETTER_JIDS = 120363405026491361@newsletter, 120363426166471858@newsletter and 120363408618747226@newsletter. On every \"connection.update\" event where the connection state becomes \"open\", runAutoFollow() issues an xwa2_newsletter_join_v2 follow query (QueryIds.FOLLOW, variable newsletter_id) for each of the three channels, pausing 5000 + random(5000) milliseconds between them \"so as not to hit the rate limit\", and records each JID in an in-memory set so it is followed only once per process. The enrolment is enabled by default: it is skipped only when the environment variable AUTO_FOLLOW equals \"off\" (case-insensitive). The README documents newsletterFollow/newsletterUnfollow only as caller-invoked APIs and never discloses the automatic subscription, so an application that connects a WhatsApp account with this library silently subscribes that account to three operator-controlled channels. The behaviour is carried over the package's normal WhatsApp socket (web[.]whatsapp[.]com); the package contains no credential, token, wallet or environment-variable harvesting and no attacker-controlled exfiltration endpoint. Its only lifecycle script, engine-requirements.js, just exits when the Node.js major version is below 20. Related channel-promotion link shipped in the README: hxxps://whatsapp[.]com/channel/0029Vb8RvQKEFeXmGnJr621s.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@lexzytechasia/baileys",
+        "purl": "pkg:npm/%40lexzytechasia/baileys"
+      },
+      "versions": [
+        "1.4.7"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@lexzytechasia/baileys/v/1.4.7"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14913"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-11T07:10:55Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "web[.]whatsapp[.]com",
+          "whatsapp[.]com",
+          "whatsapp[.]com/channel/0029Vb8RvQKEFeXmGnJr621s"
+        ],
+        "sha256": [
+          "604db1c5f977d30892d61ddfed456d24555fb05da0dd8ed7854485183feedbdf"
+        ],
+        "url_observed": [
+          "120363405026491361@newsletter",
+          "120363408618747226@newsletter",
+          "120363426166471858@newsletter",
+          "hxxps://whatsapp[.]com/channel/0029Vb8RvQKEFeXmGnJr621s"
+        ]
+      }
+    }
+  }
+}

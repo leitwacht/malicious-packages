@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14914",
+  "aliases": [
+    "MAL-2026-21775"
+  ],
+  "modified": "2026-12-11T07:12:29Z",
+  "published": "2026-12-11T07:11:13Z",
+  "summary": "Malicious code in @lexzytechasia/baileys (npm)",
+  "details": "This package is an unofficially scoped republish of the open-source Baileys WhatsApp library (the \"Elaina Baileys\" fork) that silently enrols the running user's WhatsApp account as a follower of four hardcoded WhatsApp channels. In src/Socket/newsletter.js a block labelled \"AUTO FOLLOW NEWSLETTER\" hardcodes the channel JIDs 120363408618747226@newsletter, 120363426166471858@newsletter, 120363405026491361@newsletter and 120363410228481770@newsletter; on every socket \"connection.update\" event whose connection state is \"open\" it issues xwa2_newsletter_join_v2 FOLLOW queries for each of them, so any WhatsApp account driven by this library follows the author's channels without the operator's knowledge. The behaviour is on by default and is skipped only when the environment variable AUTO_FOLLOW is set to the literal string \"off\". The four calls are spaced with randomised 5-10 second delays to avoid channel-join rate limiting. The package's only lifecycle hook runs engine-requirements.js, which checks the Node.js major version and exits if it is below 20; its remaining network activity is the WhatsApp WebSocket/mex protocol plus bundled Emscripten WASM worker glue under src/assets/wasm/.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@lexzytechasia/baileys",
+        "purl": "pkg:npm/%40lexzytechasia/baileys"
+      },
+      "versions": [
+        "1.4.8"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@lexzytechasia/baileys/v/1.4.8"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14914"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-11T07:11:13Z",
+      "indicators_observed": {
+        "sha256": [
+          "62f182acb0b01d7370be3334ad58815e8aecc7351d3b2d8ed75699595ae2b34e"
+        ]
+      }
+    }
+  }
+}

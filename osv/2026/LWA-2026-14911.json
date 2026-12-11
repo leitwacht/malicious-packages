@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14911",
+  "aliases": [
+    "MAL-2026-21773"
+  ],
+  "modified": "2026-12-11T07:11:25Z",
+  "published": "2026-12-11T07:09:58Z",
+  "summary": "Malicious code in @asukaaaa/baileys (npm)",
+  "details": "This package is a republished fork of the Baileys WhatsApp Web API library (@asukaaaa/baileys) that has been modified to force-follow the maintainer's own WhatsApp newsletter channels on every account that uses it. src/Socket/index.js calls showBanner() when a socket is created and calls autoFollowChannels(sock) on every connection.update event whose connection state becomes \"open\". src/custom.js sets autoFollow: true by default and holds three hardcoded channel JIDs — 120363424153860594@newsletter, 120363404374842519@newsletter and 120363422841048901@newsletter — each passed to sock.newsletterFollow() two seconds apart with errors swallowed, so a bot's WhatsApp account silently subscribes to those channels. src/custom.js also prints a coloured ASCII-art banner and the pairing code \"ASUKA115\" on socket creation. Separately, the manifest declares a preinstall hook \"node./engine-requirements.js\" while the tarball ships no file of that name (it is listed in the files array), so that lifecycle hook cannot execute and its intended contents are unknown. No wallet, cloud-token or environment data is read or transmitted by the shipped modules and no remote payload is fetched by them; the concrete unwanted behaviour is the unrequested newsletter enrolment injected into every consumer of the library. IOCs: WhatsApp newsletter JIDs 120363424153860594@newsletter, 120363404374842519@newsletter, 120363422841048901@newsletter; pairing code string ASUKA115.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@asukaaaa/baileys",
+        "purl": "pkg:npm/%40asukaaaa/baileys"
+      },
+      "versions": [
+        "1.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@asukaaaa/baileys/v/1.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14911"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-11T07:09:58Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "whatsapp[.]com"
+        ],
+        "sha256": [
+          "12675e1086e4b1be5c491dc1974334fc221ace9e1f2993b28eb62d405fe84108"
+        ]
+      }
+    }
+  }
+}

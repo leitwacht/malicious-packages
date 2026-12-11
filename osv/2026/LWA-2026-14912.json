@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14912",
+  "aliases": [
+    "MAL-2026-21773"
+  ],
+  "modified": "2026-12-11T07:13:44Z",
+  "published": "2026-12-11T07:10:30Z",
+  "summary": "Malicious code in @asukaaaa/baileys (npm)",
+  "details": "This package is a trojanized clone of the Baileys WhatsApp library, published under a lookalike scope, that silently subscribes the connecting account to the author's WhatsApp channels. The injected code lives in src/custom.js: customConfig sets autoFollow: true and hardcodes three newsletter JIDs (120363424153860594@newsletter, 120363404374842519@newsletter, 120363422841048901@newsletter). src/Socket/index.js imports autoFollowChannels from that file and calls it inside its connection.update handler whenever the connection reaches state \"open\"; autoFollowChannels then invokes sock.newsletterFollow() for each JID, spaced two seconds apart, swallowing all errors. The result is that any application using this library to connect a WhatsApp account enrols that account as a follower of the author's channels on first connect, with no API surface or log output indicating it happened, and the only way to avoid it is to edit the bundled src/custom.js. The same module also prints an ANSI-art startup banner with a fixed pairing code, and the package ships a preinstall hook (engine-requirements.js) that consists solely of a Node.js \u003e= 20 version check. No credential, token or file exfiltration was found: the only network activity originates from the WhatsApp session the library is meant to establish.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@asukaaaa/baileys",
+        "purl": "pkg:npm/%40asukaaaa/baileys"
+      },
+      "versions": [
+        "1.0.1"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@asukaaaa/baileys/v/1.0.1"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14912"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-11T07:10:30Z",
+      "indicators_observed": {
+        "sha256": [
+          "8d694c65aa62b9f19d91e33a4edc6eefa44e34b926c167bfc38368a8459692f9"
+        ]
+      }
+    }
+  }
+}
