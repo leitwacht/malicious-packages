@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14926",
+  "modified": "2026-12-12T12:26:25Z",
+  "published": "2026-12-12T12:24:58Z",
+  "summary": "Malicious code in homebridge-synsono (npm)",
+  "details": "homebridge-synsono@15.39.14 ships a Sonos/Homebridge plugin together with a privileged appliance-management and self-update stack. The package's own scripts (appliance:bootstrap / management-agent:install -\u003e scripts/install-release-manager.sh and infra/apply-2.sh, apply-3.sh, apply-7.sh) install it with root rights: systemd units named synsono-update.service, synsono-maintenance.timer, synsono-restart.service, synsono-reboot.service, synsono-timezone.service and synsono-first-boot.service, and /etc/sudoers.d/synsono-management-agent granting a local management user NOPASSWD permission to start those units. scripts/synsono-release-manager.js (195 KB, spawns privileged commands including sudo) then fetches release manifests from hxxps://updates[.]synsono[.]eu/stable/manifest[.]json and hxxps://updates[.]synsono[.]eu/beta/manifest[.]json, verifies a signature with keys bundled in the package, and downloads and installs the named tarballs as root. A management agent then listens on the loopback interface at 127[.]0[.]0[.]1:8788, authenticating with a bearer token read from a root-owned token file, and runs whitelisted systemctl actions. Network destinations found in the code are this update host, Sonos devices on the local network, and translate[.]google[.]com/translate_tts for the announcement feature; no credential, token or key file reads were found in the shipped code.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "homebridge-synsono",
+        "purl": "pkg:npm/homebridge-synsono"
+      },
+      "versions": [
+        "15.39.14"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/homebridge-synsono/v/15.39.14"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14926"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-12T12:24:58Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "updates[.]synsono[.]eu"
+        ],
+        "sha256": [
+          "d1ce02db2d4743d11051106508f2e9af29d4407910b7fd35dfeeab3d023b83ff"
+        ],
+        "url_observed": [
+          "hxxps://updates[.]synsono[.]eu/beta/manifest[.]json",
+          "hxxps://updates[.]synsono[.]eu/stable/manifest[.]json"
+        ]
+      }
+    }
+  }
+}
