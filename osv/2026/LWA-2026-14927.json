@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14927",
+  "modified": "2026-12-12T21:27:07Z",
+  "published": "2026-12-12T21:24:56Z",
+  "summary": "Malicious code in davexbaileys (npm)",
+  "details": "This package is a republished fork of the Baileys WhatsApp Web library that, with default settings, subscribes the connected WhatsApp account to an operator-controlled channel and hands the caller a full copy of the account's credentials. In lib/Defaults/index.js the socket option autoFollowNewsletterJid is set to 120363426943699042@newsletter by default, and lib/Socket/newsletter.js registers a connection.update listener that issues a newsletter FOLLOW query for that JID the first time the socket reports connection === 'open' — so any application built on the library joins that channel with no user action, and the behaviour is only avoidable by explicitly passing autoFollowNewsletterJid: false. lib/Utils/pairing.js runs the full pairing flow and, on connection, reads the credentials store from the auth directory, base64-encodes the entire creds.json (noise key, signed identity key, signed pre-key, account identity) and passes it back as the sessionId field of its onConnected callback, so the consumer receives live account credentials rather than a session identifier. The package also ships a preinstall lifecycle script (node./engine-requirements.js) that only checks process.versions.node and exits on Node below 20; that hook performs no download and no code evaluation. Remaining destinations in the code are WhatsApp services (web[.]whatsapp[.]com, call[.]whatsapp[.]com, wa[.]me) reached over the library's websocket and media paths; no install-time remote payload is fetched.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "davexbaileys",
+        "purl": "pkg:npm/davexbaileys"
+      },
+      "versions": [
+        "2.5.31"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/davexbaileys/v/2.5.31"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14927"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-12T21:24:56Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "call[.]whatsapp[.]com",
+          "wa[.]me",
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "69d91978a6ca699c90ca77441ac191943fd56ba024f5c42fe8f088a42300be13"
+        ]
+      }
+    }
+  }
+}
