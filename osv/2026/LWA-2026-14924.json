@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14924",
+  "modified": "2026-12-12T06:10:50Z",
+  "published": "2026-12-12T06:09:56Z",
+  "summary": "Malicious code in @xzips/baileyz (npm)",
+  "details": "This package is a trojanized fork of the Baileys WhatsApp Web library (name misspells \"baileys\") that silently enrols the account using it into channels chosen by the package author. lib/Socket/newsletter.js hardcodes the newsletter JID 120363435317780956@newsletter and, ten seconds after every WhatsApp socket connects, sends the library's internal newsletter-FOLLOW query for it, retrying three times; the follow is skipped only if the caller passes the undocumented option autoFollowNewsletters: false, so it happens by default with no notice to the user. A second module, lib/Socket/luxu.js, injects further hardcoded channel JIDs (120363421563597486@newsletter labelled \"LiniusNv\" and 120363399602691477@newsletter) together with forged forwardedNewsletterMessageInfo, senderName and UPDATE_CARD metadata into outgoing poll and status payloads so those channels appear as promoted WhatsApp updates. The manifest points its Signal cryptography at a personal GitHub fork (github:tenka-san/libsignal-node) instead of upstream libsignal and pulls cache-manager@^7.2.8. The declared preinstall hook is only a Node.js version check. IOCs: newsletter JIDs 120363435317780956@newsletter, 120363421563597486@newsletter, 120363399602691477@newsletter; contact/relay links hxxps://t[.]me/XzRzSynxC, hxxps://t[.]me/Xzipss, hxxps://t[.]me/alannxd, hxxps://t[.]me/pouskibudi. No outbound credential exfiltration endpoint was found in this version's shipped code.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@xzips/baileyz",
+        "purl": "pkg:npm/%40xzips/baileyz"
+      },
+      "versions": [
+        "1.2.5"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@xzips/baileyz/v/1.2.5"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14924"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-12T06:09:56Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "github[.]com/tenka-san/libsignal-node",
+          "t[.]me"
+        ],
+        "sha256": [
+          "8e37bf2edb4a55a4913d2f0b78ca13257c1271f6a1cf01db77cfb758461d8c61"
+        ],
+        "url_observed": [
+          "hxxps://t[.]me/XzRzSynxC",
+          "hxxps://t[.]me/Xzipss",
+          "hxxps://t[.]me/alannxd",
+          "hxxps://t[.]me/pouskibudi"
+        ]
+      }
+    }
+  }
+}
