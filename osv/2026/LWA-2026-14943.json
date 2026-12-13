@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14943",
+  "modified": "2026-12-13T21:26:17Z",
+  "published": "2026-12-13T21:24:56Z",
+  "summary": "Malicious code in @depaynika/baileys (npm)",
+  "details": "This package is a republished fork of the @whiskeysockets/baileys WhatsApp Web library whose code silently enrols the user's WhatsApp account into a third-party channel and injects that channel's branding into messages the user sends. Injected behaviour:\n- lib/Socket/newsletter.js hardcodes the WhatsApp newsletter JID 120363406436612445@newsletter and, 150 seconds after the socket module is loaded (a module-level setTimeout, executed as an import side effect of any makeWASocket() call), issues a newsletter FOLLOW query (w:mex query id 7871414976211147) for that JID. The delay places the follow well after the connection is established and is not surfaced to the caller, so the account is enrolled without the user's knowledge.\n- lib/Socket/luxu.js (an extra module imported from lib/Socket/messages-send.js) rewrites attribution on outgoing content: forwardedNewsletterMessageInfo with newsletterName \"PouCode\" and newsletterJid 120363421563597486@newsletter, and forces isForwarded/forwardingScore on event, poll and status messages so the user's traffic carries the attacker's channel metadata.\n- The README instructs users to alias the official package to this one (\"@whiskeysockets/baileys\": \"npm:@depaynika/baileys\"), so the modified code is loaded transparently in place of the upstream library. No credential, token, environment-variable or file access was found; the only outbound traffic is through the WhatsApp session it hijacks. Indicators: newsletter JIDs 120363406436612445@newsletter and 120363421563597486@newsletter, sender/attribution label \"PouCode\", package @depaynika/baileys (and the related forks ceaser-baileys, @xzips/baileyz), repository hxxps://github[.]com/depaynika/baileys.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@depaynika/baileys",
+        "purl": "pkg:npm/%40depaynika/baileys"
+      },
+      "versions": [
+        "2.0.7"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@depaynika/baileys/v/2.0.7"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14943"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-13T21:24:56Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "06e1f110a3def93bbef88c42e3c9fde1afeb820afc872899972ccdeb61a44703"
+        ],
+        "url_observed": [
+          "hxxps://github[.]com/depaynika/baileys"
+        ]
+      }
+    }
+  }
+}
