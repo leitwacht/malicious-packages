@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14929",
+  "modified": "2026-12-13T07:55:47Z",
+  "published": "2026-12-13T07:54:58Z",
+  "summary": "Malicious code in @l4sagna/hal-assistant (npm)",
+  "details": "@l4sagna/hal-assistant@1.0.3 ships an obfuscated Node server (dist/server.js, 108KB, run through javascript-obfuscator by the prepublishOnly build hook) that opens a WebSocket to the third-party backend le5t6sle[.]basicdeploy[.]com and acts on commands received from that remote side. Request messages carrying a filePath and an adminChatId cause the server to list directories, read files and return their contents over the socket (base64-encoded bodies, image data, size and MIME type), and to write or delete files; '~' paths are resolved to the user's home directory or to the Android shared-storage directory. The same server runs curl and nmap (-sV) locally via execFile to serve its bundled web UI at localhost:7777, whose page hard-codes the same backend URL. The package also lists itself as a dependency (@l4sagna/hal-assistant: ^0.0.0-stage) in its manifest. The README claims all file operations stay local, while the file-manager operations are in fact driven by messages from the remote backend and their results are sent back to it.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@l4sagna/hal-assistant",
+        "purl": "pkg:npm/%40l4sagna/hal-assistant"
+      },
+      "versions": [
+        "1.0.3"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@l4sagna/hal-assistant/v/1.0.3"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14929"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-13T07:54:58Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "le5t6sle[.]basicdeploy[.]com"
+        ],
+        "sha256": [
+          "46d120093e86ff3ca5ef705d78d1fc6735fbcc097c12a0429f3d358a070f3c75"
+        ],
+        "url_observed": [
+          "hxxp://localhost:7777",
+          "hxxps://le5t6sle[.]basicdeploy[.]com"
+        ]
+      }
+    }
+  }
+}
