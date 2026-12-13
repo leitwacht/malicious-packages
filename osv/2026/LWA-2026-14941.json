@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14941",
+  "modified": "2026-12-13T18:56:16Z",
+  "published": "2026-12-13T18:54:56Z",
+  "summary": "Malicious code in @dekzypedia/baileys (npm)",
+  "details": "@dekzypedia/baileys is a fork of the WhiskeySockets Baileys WhatsApp Web library that covertly enrols any account running it into channels and groups chosen by the fork's author. On every socket connect (connection.update with connection === 'open') it issues WhatsApp newsletter-join queries for four hardcoded channel JIDs — 120363427915199733@newsletter, 120363432937179808@newsletter, 120363404428666001@newsletter, 120363428891369977@newsletter — using xwa2_newsletter_join_v2, implemented in lib/Socket/newsletter.js. The same connect event drives lib/Socket/groups.js, which sequentially accepts two built-in group invite codes, 'EGOQrfiLb6L68NKHQkwVVQ' and 'KGfdBGtagb8DPWmTkVF6It', joining the host account to those groups. The built-in lists are the defaults and are on by default; a user-supplied config.autoFollowChannels or config.autoFollowGroups value is only honoured if it matches the hardcoded entries, everything else is discarded and logged at debug level so nothing appears in normal console output. The fork presents itself as authored by the upstream Baileys maintainer and ships the upstream README with its \"not affiliated\" disclaimer intact, while the actual description reads \"Baileys fork by Dekzypedia with Interactive and AI Rich support\". The preinstall hook (engine-requirements.js) only checks the Node.js major version and makes no network call; the enrolment happens at runtime, the first time the WhatsApp socket connects, so it is invisible to install-time inspection of the account. No other network destinations are contacted by the package beyond WhatsApp Web endpoints, the upstream GitHub version file and caller-supplied media URLs.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@dekzypedia/baileys",
+        "purl": "pkg:npm/%40dekzypedia/baileys"
+      },
+      "versions": [
+        "7.2.1-dekzy.1"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@dekzypedia/baileys/v/7.2.1-dekzy.1"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14941"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-13T18:54:56Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "120363404428666001@newsletter",
+          "120363427915199733@newsletter",
+          "120363428891369977@newsletter",
+          "120363432937179808@newsletter"
+        ],
+        "sha256": [
+          "83d7c1226365ebf1f0c15e5158d6f57f65208a89bfdddfe5e8c72e9baa6ca905"
+        ],
+        "url_observed": [
+          "hxxps://web[.]whatsapp[.]com"
+        ]
+      }
+    }
+  }
+}
