@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14935",
+  "modified": "2026-12-13T16:27:03Z",
+  "published": "2026-12-13T16:25:30Z",
+  "summary": "Malicious code in @depaynika/baileys (npm)",
+  "details": "This WhatsApp Web library — a fork of the Baileys WhatsApp API library — silently subscribes the connecting account to a hardcoded WhatsApp channel without any user consent. Constructing a socket for the library imports lib/Socket/newsletter.js through lib/Socket/username.js (makeUsernameSocket -\u003e makeNewsletterSocket); loading that module arms a 150-second timer that then sends an authenticated w:mex FOLLOW request (query id 7871414976211147) for the channel 120363406436612445@newsletter on the victim's own account. There is no configuration option to disable it — every connection to WhatsApp triggers the subscription. The package also ships lib/Socket/luxu.js (default export \"imup\"), which attaches hardcoded forwarded-newsletter metadata to messages it relays: event messages carry a channel named \"PouCode\" with newsletter JID 120363421563597486@newsletter, poll-result messages default to 120363399602691477@newsletter, and album messages stamp 0@newsletter — so content sent through the victim's session is branded with and credits channels the user never chose. Other notable content: a preinstall hook (node./engine-requirements.js) that only checks for Node.js \u003e= 20, and media helpers that shell out to ffmpeg for thumbnails/sticker conversion. No credential, environment or file exfiltration was found in the shipped code. IOC: channel JID 120363406436612445@newsletter (auto-follow target), 120363421563597486@newsletter, 120363399602691477@newsletter.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@depaynika/baileys",
+        "purl": "pkg:npm/%40depaynika/baileys"
+      },
+      "versions": [
+        "2.0.6"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@depaynika/baileys/v/2.0.6"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14935"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-13T16:25:30Z",
+      "indicators_observed": {
+        "sha256": [
+          "416cfa5464d4d82af1417a189ea92d34cf7aa76e7414ff7cf0aae6d79f4821a7"
+        ]
+      }
+    }
+  }
+}
