@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14931",
+  "modified": "2026-12-13T15:56:04Z",
+  "published": "2026-12-13T15:54:57Z",
+  "summary": "Malicious code in homebridge-synsono (npm)",
+  "details": "homebridge-synsono@15.39.20 is a Homebridge plugin that, when loaded, establishes a remote software-deployment channel rather than only driving Sonos speakers. On platform start (src/bootstrap/homebridge-platform.js) it sets a one-hour setInterval that re-checks licensing and then starts the runtime; src/management/update-check-service.js pins DEFAULT_MANIFEST_URL to hxxps://updates[.]synsono[.]eu/stable/manifest[.]json and the release manager in scripts/synsono-release-manager.js fetches that manifest, validates it against an update signing key, then downloads and installs the referenced release artifact, spawning detached elevated installers via \"sudo -n /usr/bin/…\". The package also ships a management plane (scripts/synsono-management-plane.js) that serves an HTTP control API on 127[.]0[.]0[.]1:8788 authenticated by a on-disk token file, reads and writes update-channel state, and can be installed as a host agent by scripts/install-release-manager.sh; that agent reports hostname, architecture, kernel release and uptime collected in src/management/maintenance-status.js. Appliance provisioning scripts under infra/ rewrite apt sources to apt[.]armbian[.]com and configure a clock-fallback client that contacts hxxps://www[.]cloudflare[.]com/, hxxps://www[.]google[.]com/ and hxxps://www[.]apple[.]com/. No npm/github token, ssh key, cloud credential or wallet file access was found in the shipped source. IOCs: updates[.]synsono[.]eu/stable/manifest.json; 127[.]0[.]0[.]1:8788 (agent API).",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "homebridge-synsono",
+        "purl": "pkg:npm/homebridge-synsono"
+      },
+      "versions": [
+        "15.39.20"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/homebridge-synsono/v/15.39.20"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14931"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-13T15:54:57Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "apt[.]armbian[.]com",
+          "updates[.]synsono[.]eu",
+          "www[.]cloudflare[.]com"
+        ],
+        "sha256": [
+          "42cbe8b30144d005008a00ac9bf1c62e927c1ae3b5c39faf910c2b55bc129c90"
+        ],
+        "url_observed": [
+          "hxxps://updates[.]synsono[.]eu/stable/manifest[.]json",
+          "hxxps://www[.]apple[.]com/",
+          "hxxps://www[.]cloudflare[.]com/",
+          "hxxps://www[.]google[.]com/"
+        ]
+      }
+    }
+  }
+}
