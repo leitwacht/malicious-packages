@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14966",
+  "modified": "2026-12-14T11:43:50Z",
+  "published": "2026-12-14T11:40:48Z",
+  "summary": "Malicious code in kindle-path-e9b8 (npm)",
+  "details": "This package is described as \"Static web assets\" but ships a browser-side web proxy (Scramjet + WISP transport) with a rolling self-update channel, republished across versions 5.17.33 to 5.17.41. Each version carries a service worker under 61spd0/ that loads a remote controller script with importScripts, rebuilds rotating manifest URLs from split seed strings across cdn[.]jsdelivr[.]net, quantil[.]jsdelivr[.]net, gcore[.]jsdelivr[.]net and fastly[.]jsdelivr[.]net, and caches remote scripts plus a wasm binary as its \"shell\". The shell configuration file 61spd0/cx2y8tk6.svg points the browser client at WISP WebSocket relays — wss://backend[.]ablind[.]spot/wisp/ in every version, and additionally wss://quiet-bridge-7f3[.]harborlane42[.]workers[.]dev/wisp/ from 5.17.34 onward — through which browsing traffic is tunnelled; it also carries \"cloak\" presets that set the tab title and favicon to Google Classroom and navigate to classroom[.]google[.]com, and a character-code XOR decoder used to hide configuration strings. The real entry point is not contained in the tarball: it is fetched at runtime from rotating SVG carrier files hosted on the jsDelivr CDN, whose embedded scripts are executed — observed carriers are cdn[.]jsdelivr[.]net/npm/kindle-path-e9b8@5.17.29/61spd0/cx2y8tk6.svg and cdn[.]jsdelivr[.]net/npm/amber-drift-web@1.0.0/oj354o/eu6ikdsb.svg. The package has no install hooks and no bin entries, so the remote-code and tunnelling surface is the browser/service-worker shell rather than the installer.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "kindle-path-e9b8",
+        "purl": "pkg:npm/kindle-path-e9b8"
+      },
+      "versions": [
+        "5.17.34"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/kindle-path-e9b8/v/5.17.34"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14966"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-14T11:40:48Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "backend[.]ablind[.]spot",
+          "cdn[.]jsdelivr[.]net",
+          "fastly[.]jsdelivr[.]net",
+          "gcore[.]jsdelivr[.]net",
+          "quantil[.]jsdelivr[.]net",
+          "quiet-bridge-7f3[.]harborlane42[.]workers[.]dev"
+        ],
+        "sha256": [
+          "10463318076f3aec82aab34a28798053a17038ee18e7f99d2495452e6b46b30b"
+        ],
+        "url_observed": [
+          "hxxps://cdn[.]jsdelivr[.]net/npm/amber-drift-web@1[.]0[.]0/oj354o/eu6ikdsb[.]svg",
+          "hxxps://cdn[.]jsdelivr[.]net/npm/kindle-path-e9b8@5[.]17[.]29/61spd0/cx2y8tk6[.]svg",
+          "wss://backend[.]ablind[.]spot/wisp/",
+          "wss://quiet-bridge-7f3[.]harborlane42[.]workers[.]dev/wisp/"
+        ]
+      }
+    }
+  }
+}

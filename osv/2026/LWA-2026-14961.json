@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14961",
+  "modified": "2026-12-14T11:41:36Z",
+  "published": "2026-12-14T11:39:57Z",
+  "summary": "Malicious code in kindle-path-e9b8 (npm)",
+  "details": "The package's manifest describes it as \"Static web assets\", but the tarball contains a full web-proxy browser (\"Phantom\") built on the Scramjet engine, packaged so that loading it in a page turns the browser into a relay for an operator-controlled proxy. 61spd0/sw.js and 61spd0/assets/controller.sw.js register a service worker that rewrites and forwards every page request through WISP/WebSocket endpoints, so all browsing in that origin passes through the proxy rather than the site being visited. The proxy is deliberately disguised: the configuration file 61spd0/cx2y8tk6.svg carries cloak presets such as \"My Drive - Google Drive\" with autoCloakDefault enabled, and 61spd0/assets/client.js keeps a \"cloaked\" session flag so a blocked disguise is retried on the next load. The same configuration hard-codes update seed parts (\"075baa7\", \"eeceaad\", \"ed32fb0\", \"5a36a46\",...); client.js (checkForUpdates) and sw.js use 61spd0/assets/locations.js to assemble rotating carrier URLs and fetch a build manifest from the mirrors hxxps://cdn[.]jsdelivr[.]net, hxxps://quantil[.]jsdelivr[.]net and hxxps://gcore[.]jsdelivr[.]net, then send the user to the manifest's entryUrl — new payload builds are pulled at runtime instead of being shipped in the package. 61spd0/assets/epoxy.js is the wasm binding layer for 61spd0/assets/scramjet.wasm and builds functions with new Function() over strings read from wasm memory as part of the proxy transport.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "kindle-path-e9b8",
+        "purl": "pkg:npm/kindle-path-e9b8"
+      },
+      "versions": [
+        "5.17.29"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/kindle-path-e9b8/v/5.17.29"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14961"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-14T11:39:57Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "cdn[.]jsdelivr[.]net",
+          "gcore[.]jsdelivr[.]net",
+          "quantil[.]jsdelivr[.]net"
+        ],
+        "sha256": [
+          "5834ff5098d464a4a289163252d56e181daa074e52ba98d68353981f1eb80819"
+        ],
+        "url_observed": [
+          "hxxps://cdn[.]jsdelivr[.]net",
+          "hxxps://gcore[.]jsdelivr[.]net",
+          "hxxps://quantil[.]jsdelivr[.]net"
+        ]
+      }
+    }
+  }
+}
