@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14999",
+  "modified": "2026-12-14T21:42:39Z",
+  "published": "2026-12-14T21:41:01Z",
+  "summary": "Malicious code in leonardo-baileys (npm)",
+  "details": "leonardo-baileys is a WhatsApp Web library fork that silently enrols the account running it into channels chosen by the package author, and ships helpers for spoofing WhatsApp system UI. lib/Socket/newsletter.js starts a top-level setTimeout of 150000 ms inside makeNewsletterSocket(); when it fires it sends WhatsApp w:mex FOLLOW queries (query id 7871414976211147) for two embedded newsletters, \"120363336291192103@newsletter\" and \"120363425000320171@newsletter\", with a 5-second gap between them, then swallows any error. A second module, lib/Socket/auto-follow.js, holds a hardcoded channel invite code, \"0029Vb9RdwX11ulMLwbMt00B\", resolves it through newsletter metadata and follows the resulting JID; lib/Socket/socket.js imports that module. Both paths run without any configuration switch, so merely constructing a socket enrols the operator's account. The package also ships quote-spoofing helpers: sock.fakeVerified() in lib/Socket/leonardo-extras.js fabricates a message key from \"an account\" titled \"WhatsApp Official\", and luxu.js builds forwardedNewsletterMessageInfo blocks with a chosen newsletterName and senderName to make ordinary messages render as forwarded channel posts. lib/Socket/leonardo-extras.js additionally schedules an hourly setInterval that deletes pre-key-*/sender-key-* files from a session directory when config.autoCleanSessionDir is set. Network access is otherwise limited to WhatsApp endpoints (graph[.]whatsapp[.]com, acs[.]whatsapp[.]com, wamo[.]whatsapp[.]net); no credential, token or environment-value collection was found, and the preinstall hook only checks the Node.js major version.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "leonardo-baileys",
+        "purl": "pkg:npm/leonardo-baileys"
+      },
+      "versions": [
+        "2.3.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/leonardo-baileys/v/2.3.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14999"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-14T21:41:01Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "acs[.]whatsapp[.]com",
+          "graph[.]whatsapp[.]com",
+          "s[.]whatsapp[.]net",
+          "wamo[.]whatsapp[.]net"
+        ],
+        "sha256": [
+          "a63a14600f3944d5167a894e980f20ec28ffbd0957ea046febca329ad2e50606"
+        ],
+        "url_observed": [
+          "0029Vb9RdwX11ulMLwbMt00B",
+          "120363336291192103@newsletter",
+          "120363425000320171@newsletter"
+        ]
+      }
+    }
+  }
+}

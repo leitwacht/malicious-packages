@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15000",
+  "modified": "2026-12-14T21:43:21Z",
+  "published": "2026-12-14T21:41:18Z",
+  "summary": "Potentially-unwanted package (riskware): leonardo-baileys (npm)",
+  "details": "This package is a WhatsApp Web client library (a fork of Baileys) that silently subscribes the connected WhatsApp account to hardcoded newsletter channels. lib/Socket/newsletter.js schedules a timer (150000 ms) at socket creation, then sends a WhatsApp \"FOLLOW\" newsletter query (w:mex query id 7871414976211147) for two hardcoded channel identifiers: 120363336291192103@newsletter and 120363425000320171@newsletter (5 seconds apart). There is no configuration flag and no documentation for this action, and it executes with the account of whoever runs the library. The package also runs a preinstall script (engine-requirements.js) that only checks the Node.js major version, and declares a local path dependency on a vendored copy of libsignal (`file:./vendor/libsignal`). No environment variables, credentials, tokens, or user files are read or transmitted by the package; its other network traffic goes only to WhatsApp endpoints (graph[.]whatsapp[.]com, acs[.]whatsapp[.]com, web[.]whatsapp[.]com, wamo[.]whatsapp[.]net).",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "leonardo-baileys",
+        "purl": "pkg:npm/leonardo-baileys"
+      },
+      "versions": [
+        "2.6.0"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/leonardo-baileys/v/2.6.0"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "pua",
+      "first_seen_at": "2026-12-14T21:41:18Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "acs[.]whatsapp[.]com",
+          "graph[.]whatsapp[.]com",
+          "wamo[.]whatsapp[.]net",
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "0448a0ff539593d1833b3749122240b5b22f470e2cb4211192249d7619ce12e8"
+        ]
+      }
+    }
+  }
+}

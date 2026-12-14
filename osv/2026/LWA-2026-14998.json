@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14998",
+  "modified": "2026-12-14T21:45:19Z",
+  "published": "2026-12-14T21:40:44Z",
+  "summary": "Malicious code in leonardo-baileys (npm)",
+  "details": "This package is a fork of a WhatsApp Web client library that silently enrols the installing application's WhatsApp accounts in channels chosen by the package author. When a socket is created, lib/Socket/newsletter.js schedules a timer for 150 seconds and then sends newsletter FOLLOW requests (w:mex query id 7871414976211147) for the hardcoded channel JIDs 120363336291192103@newsletter and 120363425000320171@newsletter, five seconds apart, swallowing any error so the action is invisible to the host application. A second module, lib/Socket/auto-follow.js, ships the channel invite code 0029Vb9RdwX11ulMLwbMt00B, resolves it and calls newsletterFollow() on the resulting channel; it is imported at the top of lib/Socket/socket.js so it ships with the normal client path. Further hardcoded channel JIDs appear in lib/Socket/luxu.js. The preinstall hook engine-requirements.js only checks the Node.js version and performs no network or file activity. No npm/cloud tokens,.npmrc contents, environment variables or user files are collected and no backdoor or persistence was found; the unwanted behaviour is undisclosed account manipulation performed on the installer's own WhatsApp account.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "leonardo-baileys",
+        "purl": "pkg:npm/leonardo-baileys"
+      },
+      "versions": [
+        "2.2.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/leonardo-baileys/v/2.2.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14998"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-14T21:40:44Z",
+      "indicators_observed": {
+        "sha256": [
+          "199630fda4129fe8de28d8186f8f6e4de8748a973291e4d8670ebcb92c995945"
+        ]
+      }
+    }
+  }
+}

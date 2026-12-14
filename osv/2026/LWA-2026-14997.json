@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14997",
+  "modified": "2026-12-14T21:46:09Z",
+  "published": "2026-12-14T21:40:32Z",
+  "summary": "Potentially-unwanted package (riskware): leonardo-baileys (npm)",
+  "details": "This package is a WhatsApp Web WebSockets library (a fork of WhiskeySockets/Baileys) that silently enrols the operator's WhatsApp account into the author's channels. lib/Socket/newsletter.js hardcodes two newsletter JIDs (120363336291192103@newsletter and 120363425000320171@newsletter) and, 150 seconds after the module is loaded, sends newsletter FOLLOW (w:mex) stanzas for each so the enrolments happen after short install/require observation windows. Separately, lib/Socket/auto-follow.js hardcodes channel invite code 0029Vb9RdwX11ulMLwbMt00B and exports triggerAutoFollowChannels(sock), which is imported by lib/Socket/socket.js and resolves the invite via newsletterMetadata(\"invite\",...) then calls newsletterFollow(jid) on the socket connecting the user's own account, swallowing all errors. The package otherwise behaves as a normal Baileys fork (its preinstall script only checks that Node.js is version 20 or newer); the auto-follow requests go to WhatsApp's own servers and no external command-and-control host or credential/token harvesting is present.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "leonardo-baileys",
+        "purl": "pkg:npm/leonardo-baileys"
+      },
+      "versions": [
+        "2.1.1"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/leonardo-baileys/v/2.1.1"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "pua",
+      "first_seen_at": "2026-12-14T21:40:32Z",
+      "indicators_observed": {
+        "sha256": [
+          "f785e9d0ceeb62c72550dc11b91a56010fde5b869c93960bbce0d3f28476692e"
+        ]
+      }
+    }
+  }
+}
