@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15004",
+  "modified": "2026-12-14T21:59:12Z",
+  "published": "2026-12-14T21:55:39Z",
+  "summary": "Malicious code in cedar-lumen-web (npm)",
+  "details": "This npm package (described as \"Static web assets\") ships a browser payload carrier built from randomly named files in a randomly named directory. Two of its shipped assets — xk6cdm/dehuecff.html and xk6cdm/6wj5v1a1.svg — hide their real code as an integer array (~1500 entries) that is XOR-decoded at runtime with per-file keys ((v\u003e\u003e8)^163/(v\u0026255)^55 in the SVG, (v\u003e\u003e8)^84/(v\u0026255)^26 in the HTML) and executed with Function(new TextDecoder().decode(...))(); no readable source of that logic exists in the package. The HTML file is a decoy landing page titled \"Notes\"/\"Personal notes\" (noindex) with \"Loading…\", \"Open\" and \"Get a fresh copy\" buttons. The readable portion is a takedown-resistant payload-delivery framework:\n- xk6cdm/6s0ivi/lqqkn5ui.js derives payload locations deterministically from a seed with an SHA-256-based PRNG, generating npm package names from word lists (velvet/quiet/.../kindle + kit/box/.../path + 4 random chars, plus scoped variants such as @northlab, @quietworks), a version, a 6-character directory, an 8-character.svg entry and an 8-character.json manifest, one pair per week for 52 weeks back and 1 week forward (106 candidates), and builds URLs of the form hxxps://\u003cmirror\u003e/npm/\u003cpkg\u003e@\u003cversion\u003e/\u003cdir\u003e/\u003cfile\u003e.\n- xk6cdm/1nkddf5z.js is a service worker (seeded by update.parts 075baa7eeceaaded32fb05a36a4696518e878fe769d1749b4721270dabb29117, channel \"npm\") that polls all candidate manifests across hxxps://cdn[.]jsdelivr[.]net, hxxps://quantil[.]jsdelivr[.]net, hxxps://gcore[.]jsdelivr[.]net and hxxps://fastly[.]jsdelivr[.]net and pushes manifest.entryUrl to page clients when a newer build appears.\n- xk6cdm/6s0ivi/levfrbfe.js is the page shell: it registers the service worker, loads a Scramjet proxy controller with Epoxy/Libcurl transports, and schedules the update check 60 seconds after startup and every 6 hours; when a newer manifest is found it redirects the victim's browser to manifest.entryUrl (location.href). A sample manifest shipped in the tarball (xk6cdm/y6oxf0n8.json) points entryUrl at hxxps://cdn[.]jsdelivr[.]net/npm/cedar-lumen-web@1[.]0[.]1/xk6cdm/6wj5v1a1[.]svg. Net effect: the operator can rotate the served payload weekly by publishing content under unrelated package names elsewhere, so the destination is resolved at runtime rather than hardcoded and removing this one package does not remove the channel. IOCs: carrier seed 075baa7eeceaaded32fb05a36a4696518e878fe769d1749b4721270dabb29117; carrier path pattern hxxps://cdn[.]jsdelivr[.]net/npm/\u003cpkg\u003e@\u003cversion\u003e/\u003c6-char-dir\u003e/\u003c8-char\u003e.json; mirrors cdn[.]jsdelivr[.]net, quantil[.]jsdelivr[.]net, gcore[.]jsdelivr[.]net, fastly[.]jsdelivr[.]net; current entry URL hxxps://cdn[.]jsdelivr[.]net/npm/cedar-lumen-web@1[.]0[.]1/xk6cdm/6wj5v1a1[.]svg.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "cedar-lumen-web",
+        "purl": "pkg:npm/cedar-lumen-web"
+      },
+      "versions": [
+        "1.0.1"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/cedar-lumen-web/v/1.0.1"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15004"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-14T21:55:39Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "cdn[.]jsdelivr[.]net",
+          "fastly[.]jsdelivr[.]net",
+          "gcore[.]jsdelivr[.]net",
+          "quantil[.]jsdelivr[.]net"
+        ],
+        "sha256": [
+          "8be43fa9c188928b2d99bc22de3b1a1dc9ec2713ef280d5bd80fbdd242d14f01"
+        ],
+        "sha256_observed": [
+          "075baa7eeceaaded32fb05a36a4696518e878fe769d1749b4721270dabb29117"
+        ],
+        "url_observed": [
+          "hxxps://cdn[.]jsdelivr[.]net",
+          "hxxps://cdn[.]jsdelivr[.]net/npm/",
+          "hxxps://cdn[.]jsdelivr[.]net/npm/cedar-lumen-web",
+          "hxxps://cdn[.]jsdelivr[.]net/npm/cedar-lumen-web@1[.]0[.]1/xk6cdm/6wj5v1a1[.]svg",
+          "hxxps://fastly[.]jsdelivr[.]net",
+          "hxxps://gcore[.]jsdelivr[.]net",
+          "hxxps://quantil[.]jsdelivr[.]net"
+        ]
+      }
+    }
+  }
+}

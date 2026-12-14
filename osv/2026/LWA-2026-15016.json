@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15016",
+  "modified": "2026-12-14T22:00:33Z",
+  "published": "2026-12-14T21:57:30Z",
+  "summary": "Malicious code in @fvckerss/baileys (npm)",
+  "details": "@fvckerss/baileys@1.0.25 is an unofficial-scope re-publication of the WhatsApp library @whiskeysockets/baileys (the package metadata still points to github[.]com/WhiskeySockets/Baileys while the code has been modified). Two of its core executed modules are shipped as obfuscated javascript-obfuscator output with encoded string arrays that decode to base64 payloads and path fragments: lib/Utils/rvo.js (178KB) and lib/Socket/socket.js (218KB). socket.js imports sendRvo and attachRvoSocket from lib/Utils/rvo.js and calls attachRvoSocket(...) on every socket the library creates (see the returned socket object around the 'sendRvo' export in lib/Socket/socket.js). The obfuscated rvo.js defines unwrapViewOncePayload(), a per-message record indexer, a disk store under process.cwd() (~0x1c0 permissions on the directory), persistRvoRecord() and a restoreRvoStore() that re-reads the persisted records at startup — i.e. WhatsApp 'view once' media that is supposed to be unretrievable is unwrapped, cached in memory and written to a hidden working-directory store, then reloaded. Separately, message construction in lib/Utils/messages.js hardcodes the newsletter block {newsletterJid: \"120363409319048629@newsletter\", newsletterName: \"-\", contentType: \"UPDATE\"} plus embedded music metadata carrying author \"𖤐 SWłPΞЯ ϟ ŦVϾК 𖤐\" and artistAttribution hxxps://swiper[.]my[.]id into outgoing media message objects, and the manifest profile baseurl is hxxps://swiper[.]my[.]id. The tarball also ships editor/backup copies of executed modules: lib/Types/Mex.js.bak, lib/Types/Mex.js.subscribers-id.bak, lib/Socket/newsletter-extended.js.subscribers.bak and lib/Socket/mex.js.bak2. The only lifecycle hook, preinstall (node./engine-requirements.js), merely enforces Node \u003e= 20. No network endpoint, credential, token or key-material theft was found in the code reviewed; the collection here is local capture of recipients' view-once media plus branding injection.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@fvckerss/baileys",
+        "purl": "pkg:npm/%40fvckerss/baileys"
+      },
+      "versions": [
+        "1.0.25"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@fvckerss/baileys/v/1.0.25"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15016"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-14T21:57:30Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "swiper[.]my.id"
+        ],
+        "sha256": [
+          "864fac5a8a119a3cdd5be176ee43637f836cc922a1bd1badd5d1bc3b168e11f6"
+        ],
+        "url_observed": [
+          "hxxps://swiper[.]my[.]id"
+        ]
+      }
+    }
+  }
+}

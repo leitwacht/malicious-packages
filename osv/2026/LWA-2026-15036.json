@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15036",
+  "modified": "2026-12-14T22:02:33Z",
+  "published": "2026-12-14T22:00:06Z",
+  "summary": "Malicious code in willow-fern-web (npm)",
+  "details": "Willow-fern-web@1.0.1 is a trojanized web-asset carrier that hides a full browser-hijacking proxy inside a \"static web assets\" package. It ships no package.json and 20 files under randomly generated directories (e.g. cnr11j/6nwut8mw.html, cnr11j/0x0vlriu.svg, cnr11j/j053fm/) so no file name hints at its purpose. Behaviour:\n- package/cnr11j/6nwut8mw.html holds a ~1000-element integer array that is decoded at runtime (XOR with 85/208 per byte, then executed via Function(new TextDecoder()...)) to install a configuration object, window.__appCfg. The proxy backend address exists only inside that obfuscated blob; no endpoint appears in plaintext anywhere in the package.\n- package/cnr11j/0x0vlriu.svg is an HTML-in-SVG shell that stages the payload in five timed steps: it injects the UI, loads cnr11j/j053fm/vihrmocu.js and cnr11j/j053fm/v3sgyofq.js, registers cnr11j/e5kx5058.js as a service worker, then calls window.open(\"about:blank\") and frames location.href inside the new window.\n- cnr11j/j053fm/vihrmocu.js builds a Scramjet proxy controller and connects an Epoxy/Wisp (and libcurl.js) WebSocket transport to its configured endpoint, then routes all of the page's HTTP requests through that remote proxy; cnr11j/j053fm/wxlb4ynx.js (the service worker controller) additionally forwards cookie-setting operations into client tabs. Anyone who opens the page has their browsing session relayed through an operator-controlled proxy while the URL bar keeps showing the local page.\n- The service worker also implements a covert update channel: it derives candidate locations from a SHA-256 keystream seeded with \"phantom-loc-v1|\u003cseed\u003e|\u003cweek\u003e|\u003cslot\u003e\" over 53 weeks × 2 slots and polls hxxps://cdn[.]jsdelivr[.]net, hxxps://quantil[.]jsdelivr[.]net, hxxps://gcore[.]jsdelivr[.]net and hxxps://fastly[.]jsdelivr[.]net at paths /npm/\u003cpkg\u003e@\u003cver\u003e/\u003cdir\u003e/\u003cmanifest\u003e.json every 6 hours, following the manifest's entryUrl whenever a newer buildId is found.\n- Bundled config cnr11j/ajwwrge9.json (label \"main-host\") points at a second carrier package, harbor-mist-web@1.0.1, with entryUrl hxxps://cdn[.]jsdelivr[.]net/npm/harbor-mist-web@1[.]0[.]1/cnr11j/0x0vlriu[.]svg, so the live payload can be rotated on the public CDN without republishing this package. IOCs: cdn[.]jsdelivr[.]net, quantil[.]jsdelivr[.]net, gcore[.]jsdelivr[.]net, fastly[.]jsdelivr[.]net; hxxps://cdn[.]jsdelivr[.]net/npm/harbor-mist-web@1[.]0[.]1/cnr11j/0x0vlriu[.]svg; carrier package harbor-mist-web@1.0.1; manifest path pattern /npm/\u003cpkg\u003e@\u003cver\u003e/\u003c6-char-dir\u003e/\u003c8-char\u003e.json.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "willow-fern-web",
+        "purl": "pkg:npm/willow-fern-web"
+      },
+      "versions": [
+        "1.0.1"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/willow-fern-web/v/1.0.1"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15036"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-14T22:00:06Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "cdn[.]jsdelivr[.]net",
+          "fastly[.]jsdelivr[.]net",
+          "gcore[.]jsdelivr[.]net",
+          "quantil[.]jsdelivr[.]net"
+        ],
+        "sha256": [
+          "08383e59947081d4a8a6eb049f854f960759d39a03ad4fe985615c0765a44c65"
+        ],
+        "url_observed": [
+          "hxxps://cdn[.]jsdelivr[.]net",
+          "hxxps://cdn[.]jsdelivr[.]net/npm/harbor-mist-web",
+          "hxxps://cdn[.]jsdelivr[.]net/npm/harbor-mist-web@1[.]0[.]1/cnr11j/0x0vlriu[.]svg",
+          "hxxps://fastly[.]jsdelivr[.]net",
+          "hxxps://gcore[.]jsdelivr[.]net",
+          "hxxps://quantil[.]jsdelivr[.]net"
+        ]
+      }
+    }
+  }
+}

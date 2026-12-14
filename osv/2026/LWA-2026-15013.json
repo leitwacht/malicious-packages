@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15013",
+  "modified": "2026-12-14T22:00:24Z",
+  "published": "2026-12-14T21:57:09Z",
+  "summary": "Malicious code in cobalt-loop-ueuse2 (npm)",
+  "details": "This package is disguised as a \"Static web assets\" bundle but delivers a self-updating proxy-browser client (\"Phantom\") whose real code is fetched from a rotating, obfuscated dead-drop location. Entry point: rom3ly/2c35fhsj.svg contains an inline bootstrap script. It synthesizes document.body/head/documentElement from an SVG foreignObject so in-browser code runs as an HTML document, then defines window.__appCfg with an asset map (rom3ly/rbafb7/), a Wisp relay at wss://backend[.]ablind[.]spot/wisp/, a base64 codec (btoa/atob over encodeURIComponent) used to obscure every tunnelled URL, a path prefix./~/1cyhx/, and a page-cloaking config (presets titled \"Google Classroom\", \"Google Docs\", \"My Drive\", using ssl[.]gstatic[.]com favicons) with autoCloakDefault: true, which opens a blank pop-up titled like Google Classroom while the tunneled session runs. Tunneled client: rom3ly/rbafb7/ ships a Scramjet service worker (vwhcpsb3.js), an epoxy WebSocket transport (b11trip0.js), a libcurl compiled to WebAssembly (vlix5253.js), a scramjet runtime that proxies navigator.sendBeacon and Document.prototype.cookie into its own cookie jar (9s90jgno.js, 45en6bh0.js), and a bundled Eruda devtools console (i4vvz80u.js). Dead-drop update chain: rom3ly/rbafb7/njdp1e4k.js derives, from a hardcoded 10-part seed, a deterministic package name / version / two-letter directory /.svg entry per week (function deterministicLocation + candidateLocations, 52 weeks back), then builds fetch URLs against four jsDelivr mirrors (cdn[.]jsdelivr[.]net, quantil[.]jsdelivr[.]net, gcore[.]jsdelivr[.]net, fastly[.]jsdelivr[.]net) in the form \u003cmirror\u003e/npm/\u003cgenerated-package\u003e@\u003cversion\u003e/\u003cdir\u003e/\u003centry\u003e.svg and a matching manifest.json. rom3ly/rbafb7/vwhcpsb3.js calls checkForUpdates on startup and every 6 hours; the fetched remote.svg is loaded as live client code, so the effective payload is served from outside this tarball and can be swapped weekly. This version's own rom3ly/fwuil50e.json and entryUrl resolve to hxxps://cdn[.]jsdelivr[.]net/npm/cobalt-loop-ueuse2@1[.]12[.]8/rom3ly/2c35fhsj[.]svg. No install-time script: package.json declares no scripts or bin entries; the content is browser-side only.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "cobalt-loop-ueuse2",
+        "purl": "pkg:npm/cobalt-loop-ueuse2"
+      },
+      "versions": [
+        "1.12.8"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/cobalt-loop-ueuse2/v/1.12.8"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15013"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-14T21:57:09Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "backend[.]ablind[.]spot",
+          "cdn[.]jsdelivr[.]net",
+          "fastly[.]jsdelivr[.]net",
+          "gcore[.]jsdelivr[.]net",
+          "quantil[.]jsdelivr[.]net",
+          "ssl[.]gstatic[.]com"
+        ],
+        "sha256": [
+          "a2cf990ee1c7f24826729632536b7b5a298b03e68d493c1089b0e2d137a4ad99"
+        ],
+        "url_observed": [
+          "hxxps://cdn[.]jsdelivr[.]net/npm/cobalt-loop-ueuse2",
+          "hxxps://cdn[.]jsdelivr[.]net/npm/cobalt-loop-ueuse2@1[.]12[.]8/rom3ly/2c35fhsj[.]svg",
+          "hxxps://cdn[.]jsdelivr[.]net/npm/cobalt-loop-ueuse2@1[.]12[.]8/rom3ly/fwuil50e[.]json",
+          "wss://backend[.]ablind[.]spot/wisp/"
+        ]
+      }
+    }
+  }
+}

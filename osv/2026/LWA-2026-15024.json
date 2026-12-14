@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15024",
+  "modified": "2026-12-14T22:04:13Z",
+  "published": "2026-12-14T21:59:47Z",
+  "summary": "Malicious code in harbor-mist-web (npm)",
+  "details": "harbor-mist-web@1.0.3 ships no install scripts and describes itself only as \"Static web assets.\", but its files are a browser-in-browser reverse-proxy kit with randomly-named assets (cnr11j/j053fm/*). The landing document cnr11j/6nwut8mw.html is disguised as a \"Personal notes\" page (noindex/nofollow, \"Loading…\" placeholder, \"Get a fresh copy\" link) and ends with an obfuscated loader: an array of 16-bit integers decoded with (v\u003e\u003e8)^85 / (v\u0026255)^208 into a byte buffer, decoded via TextDecoder and executed with Function(...)(). The decoded payload reads configuration from window.__appCfg, registers a service worker (CFG.swUrl), instantiates a proxy controller ($scramjetController) over a remote WebSocket relay using either the Wisp transport (libcurl.js plus bundled x5e6kzpx.wasm) or the Epoxy transport, opens a cloaked tab (iframe of the current page) and then redirects the visitor to an appearance preset URL, one of which is a \"Classroom\" profile. Page traffic is therefore relayed through an operator-controlled WebSocket endpoint, which can read and alter the proxied pages. cnr11j/j053fm/tbmynb98.js derives seeded phantom npm package names, versions and random directory names (SHA-256) and builds download URLs on the jsdelivr mirrors cdn[.]jsdelivr[.]net, quantil[.]jsdelivr[.]net, gcore[.]jsdelivr[.]net and fastly[.]jsdelivr[.]net in the forms /npm/\u003cpackage\u003e@\u003cversion\u003e/\u003cdir\u003e/\u003cfile\u003e and /gh/\u003cowner\u003e/\u003crepo\u003e@\u003cversion\u003e/\u003cdir\u003e/\u003cfile\u003e; cnr11j/j053fm/vihrmocu.js walks 104 candidate locations derived from a seed across the next week and the previous 52 weeks, fetches the JSON manifest at each, and when buildId is newer offers navigation to that manifest's entryUrl. Update checks run on load, after a 60-second setTimeout and on a 6-hour setInterval. Known hosts: cdn[.]jsdelivr[.]net, quantil[.]jsdelivr[.]net, gcore[.]jsdelivr[.]net, fastly[.]jsdelivr[.]net (asset carrier, not the C2 — the proxy relay endpoint is supplied by the injected configuration).",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "harbor-mist-web",
+        "purl": "pkg:npm/harbor-mist-web"
+      },
+      "versions": [
+        "1.0.3"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/harbor-mist-web/v/1.0.3"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15024"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-14T21:59:47Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "cdn[.]jsdelivr[.]net",
+          "fastly[.]jsdelivr[.]net",
+          "gcore[.]jsdelivr[.]net",
+          "quantil[.]jsdelivr[.]net"
+        ],
+        "sha256": [
+          "8f322ded9fa9447920767e07f0043846b2ab1e3e96667129073cd881dee7af36"
+        ]
+      }
+    }
+  }
+}

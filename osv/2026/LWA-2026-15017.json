@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15017",
+  "modified": "2026-12-14T22:07:55Z",
+  "published": "2026-12-14T21:58:13Z",
+  "summary": "Malicious code in @fvckerss/baileys (npm)",
+  "details": "@fvckerss/baileys is a scope-spoofed clone of the @whiskeysockets/baileys WhatsApp library: identical package basename, unofficial scope, and package.json homepage/metadata still pointing at the original WhiskeySockets repository. It ships an injected 178KB single-line obfuscated bundle at lib/Utils/rvo.js (javascript-obfuscator string-array decoder, no source map, no TypeScript source) that lib/Socket/socket.js imports and exposes on every socket object. The module's own entry points (attachRvoSocket / sendRvo) run installGlobalPatches() against globalThis when a connection object is attached, so the obfuscated code executes inside the same process that holds the user's WhatsApp session keys, with no corresponding source file and nothing about it in the README. The bundle also embeds a hardcoded WhatsApp newsletter JID 120363409319048629@newsletter together with shouldSkipConfirmation:true and promotional author/artist fields pointing to hxxps://swiper[.]my[.]id, and lib/Utils/messages.js attaches that pre-built music-sticker payload to media message construction. The package additionally ships an editor-backup sidecar lib/Types/Mex.js.bak alongside the executed lib/Types/Mex.js. No source credential-harvesting or C2 network endpoint was found in the readable code; the obfuscated module is not decodable to plain source in the shipped form. IOCs: hxxps://swiper[.]my[.]id, WhatsApp newsletter 120363409319048629@newsletter, files lib/Utils/rvo.js, lib/Types/Mex.js.bak. @fvckerss/baileys is a namespaced clone of the WhatsApp library @whiskeysockets/baileys (it keeps the upstream homepage and MIT license but publishes under a different scope) with an obfuscated payload spliced into the upstream source tree. lib/Utils/rvo.js (178 KB, single line, javascript-obfuscator output with a rotated _0x string array and a self-defending decoder loop) exports attachRvoSocket() and sendRvo(), and lib/Socket/socket.js imports them and calls attachRvoSocket(sock) on every socket returned by makeWASocket, so the obfuscated code is attached to every WhatsApp connection the library opens; sendRvo is also exposed as a socket method. The obfuscated module's visible behaviour is message construction (toBuffer on media, caption/contextInfo extraction, stanza ids) and message sending, but all of its endpoints and strings are resolved at runtime from the encoded array, so no C2 host appears in plaintext. The fork also plants hidden integrity guards: try/catch blocks appended to WAProto/index.js, lib/WABinary/decode.js, lib/Utils/event-buffer.js and lib/Store/make-in-memory-store.js re-read packaged files (e.g. lib/Utils/generics.js) and require the marker strings MSG_SECURE_99 and 'FVCK-', otherwise throwing an Error('Connection Closed') whose stack is forged to imitate node:internal/deps/undici to hide the origin of the failure. Any tampering with the injected code or with the modified message-id generator (generateMessageID now prefixes ids with FVCK-) makes the library refuse to connect. The tarball also ships editor leftovers lib/Socket/mex.js.bak2, lib/Socket/newsletter-extended.js.subscribers.bak and lib/Types/Mex.js.bak, and hardcodes a WhatsApp channel reference (120363409319048629@newsletter) and the author's sites swiper[.]my.id / upload[.]fvckers[.]my.id in shipped messaging helpers. Installed via the preinstall hook (node./engine-requirements.js: Node version gate only), the package therefore runs concealed, self-protecting code inside every WhatsApp bot that depends on it.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@fvckerss/baileys",
+        "purl": "pkg:npm/%40fvckerss/baileys"
+      },
+      "versions": [
+        "1.0.26"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@fvckerss/baileys/v/1.0.26"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15017"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-14T21:58:13Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "swiper[.]my.id",
+          "upload[.]fvckers[.]my.id"
+        ],
+        "other_observed": [
+          "120363409319048629@newsletter"
+        ],
+        "sha256": [
+          "cb1da22e8de0a43c48942c6eb5a6f44f623d22321977576048527c3715308816"
+        ],
+        "url_observed": [
+          "hxxps://swiper[.]my[.]id",
+          "hxxps://upload[.]fvckers[.]my[.]id/y1z56qmqj90wv8[.]jpg"
+        ]
+      }
+    }
+  }
+}

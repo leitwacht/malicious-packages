@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15035",
+  "modified": "2026-12-14T22:07:12Z",
+  "published": "2026-12-14T22:01:06Z",
+  "summary": "Malicious code in willow-fern-web (npm)",
+  "details": "Willow-fern-web@1.0.0 ships no lifecycle hooks and a package.json with empty scripts, but its payload is a browser shell plus a remote-carrier update channel. cnr11j/e5kx5058.js is a service worker (it calls importScripts and registers install/fetch/message handlers) pinned to build \"2026-12-13-w153-b863ea09\". cnr11j/j053fm/tbmynb98.js generates candidate carrier locations: it seeds a SHA-256-based byte stream with \"phantom-loc-v1|\u003cseed\u003e|\u003cweek\u003e|\u003cslot\u003e\", synthesises an npm package name from 32 wordlist heads, 30 tails and 20 scope names (\"\u003chead\u003e-\u003ctail\u003e-\u003c4 chars\u003e\"), a version, a random 6-character directory and an 8-character.svg entry, and walks 52 weeks x 2 slots for that seed; these parts (\"075baa7\",\"eeceaad\",\"ed32fb0\",\"5a36a46\",\"96518e8\",\"78fe769\",\"d1749b4\",\"721270d\",\"abb2911\",\"7\") are concatenated into that seed. For each candidate the worker fetches a manifest (carrierUrl builds hxxps://cdn[.]jsdelivr[.]net/npm/\u003cpkg\u003e@\u003cversion\u003e/\u003cdir\u003e/\u003cmanifest\u003e) across four mirrors (cdn[.]jsdelivr[.]net, quantil[.]jsdelivr[.]net, gcore[.]jsdelivr[.]net, fastly[.]jsdelivr[.]net) and, if the manifest carries a newer buildId, takes its entryUrl. cnr11j/j053fm/vihrmocu.js then executes whatever that field names: $(\"updGo\").onclick = () =\u003e { location.href = manifest.entryUrl } - an unpinned, version-floating entry point supplied at runtime and not present in the shipped tarball. The shipped bundle ajwwrge9.json shows the live channel pointing at hxxps://cdn[.]jsdelivr[.]net/npm/harbor-mist-web@1[.]0[.]1/cnr11j/0x0vlriu[.]svg, a CDATA-wrapped script embedded in an SVG that creates its own DOM root and loads further files relative to an opaque \"./j053fm/\" prefix. The same bundle ships cnr11j/j053fm/0s5aomge.js, a libcurl compiled for the browser (hxxps://github[.]com/ading2210/libcurl[.]js) driving request_set_proxy/session_create with wisp and wsproxy WebSocket transports, and cnr11j/j053fm/v3sgyofq.js, a Scramjet (\"$scramjetController\", URL rewrite via globalThis.Function(\"url\",\"return import(url)\")) proxied-browsing controller that routes the shell's traffic through remote relays via sendBeacon. Net effect: a package advertised only as \"Static web assets.\" installs a browser that resolves an attacker-controlled package name from a CDN, follows it to arbitrary remotely-hosted script, and proxies the user's browsing through remote endpoints.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "willow-fern-web",
+        "purl": "pkg:npm/willow-fern-web"
+      },
+      "versions": [
+        "1.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/willow-fern-web/v/1.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15035"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-14T22:01:06Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "cdn[.]jsdelivr[.]net",
+          "fastly[.]jsdelivr[.]net",
+          "gcore[.]jsdelivr[.]net",
+          "quantil[.]jsdelivr[.]net"
+        ],
+        "sha256": [
+          "9283b39eb3a5d0768b2a64292f98235c6f5410ee2d30d5c7f30d0d8b146387a8"
+        ],
+        "url_observed": [
+          "hxxps://cdn[.]jsdelivr[.]net",
+          "hxxps://cdn[.]jsdelivr[.]net/npm/",
+          "hxxps://cdn[.]jsdelivr[.]net/npm/harbor-mist-web",
+          "hxxps://cdn[.]jsdelivr[.]net/npm/harbor-mist-web@1[.]0[.]1/cnr11j/0x0vlriu[.]svg",
+          "hxxps://fastly[.]jsdelivr[.]net",
+          "hxxps://gcore[.]jsdelivr[.]net",
+          "hxxps://quantil[.]jsdelivr[.]net"
+        ]
+      }
+    }
+  }
+}

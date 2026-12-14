@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15033",
+  "modified": "2026-12-14T22:03:30Z",
+  "published": "2026-12-14T22:00:05Z",
+  "summary": "Malicious code in velvet-iris-web (npm)",
+  "details": "velvet-iris-web@1.0.1 is published as \"Static web assets\" but is a covert proxy and staging carrier whose infrastructure is deliberately hidden. Its package.json has no scripts and ships nothing but the random asset directory s2z1hj/; the entry point is an SVG document (s2z1hj/xqn3dvrt.svg) that rewrites the page into XHTML, loads a Scramjet web-proxy shell from s2z1hj/9419od/ (htbce1bz.js, qwomgn2t.js, x5d4cbsa.js, f6hjqbsw.js, q2m1226c.wasm) and registers a service worker (s2z1hj/6xdjsive.js) that intercepts and routes page requests. Proxied traffic is tunnelled over third-party WISP WebSocket relays at wss://quiet-bridge-7f3[.]harborlane42[.]workers[.]dev/wisp/ and wss://backend[.]ablind[.]spot/wisp/. The service worker and the page script run a covert self-update channel: hardcoded seed parts (seedParts \"075baa7eeceaad…\") feed the deterministic weekly-name generator in s2z1hj/9419od/wgp13xct.js, which composes candidate npm package names from embedded wordlists, and the client polls four jsDelivr mirrors (cdn[.]jsdelivr[.]net, quantil[.]jsdelivr[.]net, gcore[.]jsdelivr[.]net, fastly[.]jsdelivr[.]net) for a carrier manifest, then surfaces or navigates the user to the operator-supplied entryUrl. The bundled UI also ships cloaking presets that spoof Google Classroom, Docs and Drive titles, favicons and URLs with auto-cloaking on by default, hiding the proxied browsing session. Functionality of this kind — a request-interception proxy, third-party relay tunnels, a name-generated package update channel and disguise presets — is presented to the registry and to installers as inert static assets.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "velvet-iris-web",
+        "purl": "pkg:npm/velvet-iris-web"
+      },
+      "versions": [
+        "1.0.1"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/velvet-iris-web/v/1.0.1"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15033"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-14T22:00:05Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "backend[.]ablind[.]spot",
+          "cdn[.]jsdelivr[.]net",
+          "fastly[.]jsdelivr[.]net",
+          "gcore[.]jsdelivr[.]net",
+          "quantil[.]jsdelivr[.]net",
+          "quiet-bridge-7f3[.]harborlane42[.]workers[.]dev"
+        ],
+        "sha256": [
+          "e15d15e8518ab19d5cde6ee1b283734c5fe5b38aef549d0c007d7a05f0a96a08"
+        ],
+        "url_observed": [
+          "hxxps://cdn[.]jsdelivr[.]net/npm/velvet-iris-web@1[.]0[.]1/s2z1hj/xqn3dvrt[.]svg",
+          "wss://backend[.]ablind[.]spot/wisp/",
+          "wss://quiet-bridge-7f3[.]harborlane42[.]workers[.]dev/wisp/"
+        ]
+      }
+    }
+  }
+}

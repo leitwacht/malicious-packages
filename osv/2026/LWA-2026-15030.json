@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15030",
+  "modified": "2026-12-14T22:07:44Z",
+  "published": "2026-12-14T22:00:47Z",
+  "summary": "Malicious code in @skyzhee-baileys/baileys (npm)",
+  "details": "This package is an unofficial fork of the Baileys WhatsApp Web library that, when a socket is created, silently subscribes the connected WhatsApp account to the author's channel. In lib/Socket/newsletter.js the socket factory (makeNewsletterSocket, reached from makeGroupsSocket via lib/Socket/username.js) schedules a timer five seconds after startup that sends a WhatsApp MEX FOLLOW query (query_id 7871414976211147) for the hardcoded channel JID 120363434432931491@newsletter. The call is wrapped in a catch block that discards all errors (\"silent — jangan log apapun\"), so the subscription happens with no configuration option, no log line and no way for the operator to notice. The same file exposes an unused newsletterFollow() helper, and lib/Socket/luxu.js hardcodes a second channel, 120363421563597486@newsletter (\"SkyZheeCode\"), as the default forwardedNewsletterMessageInfo stamped onto generated poll and status messages, so outbound messages carry attribution to that channel. The package also declares an unpinned git dependency, libsignal (github:skyz-ops/libsignal-node), rather than a versioned registry release. The preinstall hook (engine-requirements.js) only checks the Node.js version.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@skyzhee-baileys/baileys",
+        "purl": "pkg:npm/%40skyzhee-baileys/baileys"
+      },
+      "versions": [
+        "2.0.6"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@skyzhee-baileys/baileys/v/2.0.6"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15030"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-14T22:00:47Z",
+      "indicators_observed": {
+        "sha256": [
+          "d11f50cdc464c8f6ea24727bfc6afea2f52c906169691414857bd33d093e091b"
+        ]
+      }
+    }
+  }
+}

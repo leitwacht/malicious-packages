@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15032",
+  "modified": "2026-12-14T22:07:19Z",
+  "published": "2026-12-14T22:01:01Z",
+  "summary": "Malicious code in velvet-iris-web (npm)",
+  "details": "Velvet-iris-web@1.0.0 ships a browser app bundle (under s2z1hj/) that contains a hidden, self-updating remote-code delivery channel rather than a fixed frontend. The bundle contains no install-time code, but at page load it resolves its own next-stage payload from rotating dead-drop locations that are computed, never configured: s2z1hj/assets/locations.js derives package names from a seed string using a SHA-256-based generator (`phantom-loc-v1|\u003cseed\u003e|\u003cweek\u003e|\u003cslot\u003e`) over three embedded word lists — the name is built as `${HEAD}-${TAIL}-${4 random alnum chars}`, optionally prefixed with a scope, with a random version, a random directory, an 8-character `.json` manifest and an 8-character `.svg` entry — and enumerates 52 weeks back plus one week ahead, two slots each (106 candidate locations), building URLs of the form `hxxps://cdn[.]jsdelivr[.]net/npm/\u003cpackage\u003e@\u003cversion\u003e/\u003cdir\u003e/\u003cname\u003e.json` across the mirrors cdn[.]jsdelivr[.]net, quantil[.]jsdelivr[.]net, gcore[.]jsdelivr[.]net and fastly[.]jsdelivr[.]net. No update URL appears anywhere in the shipped files; the endpoints can only be computed, so the live entry point is invisible to anyone reviewing the published package. s2z1hj/assets/client.js (checkForUpdates, called 60 seconds after load and every 6 hours) and the service worker s2z1hj/sw.js (maybeCheckUpdates, on every fetch event) walk those candidate locations, fetch the first reachable manifest, and when its `buildId` is newer than the embedded build they send the browser to the manifest's `entryUrl` (`location.href = manifest.entryUrl`) or postMessage it to every controlled client. The shipped file s2z1hj/5quid5nx.json is a live example of that manifest format: `{\"name\":\"carrier\",\"buildId\":\"2026-12-13-w153-ccc6f8b0\",\"label\":\"main-host\",\"entryUrl\":\"hxxps://cdn[.]jsdelivr[.]net/npm/velvet-iris-web@1[.]0[.]0/s2z1hj/xqn3dvrt[.]svg\"}`. Because the operator controls the dead-drop packages, the code executed in the visiting browser can be swapped at will with no change to this package. The same app disguises itself as a school tab: cloak() spoofs the document title and favicon from configured presets and then runs `location.replace(... \"hxxps://classroom[.]google[.]com/\")`, embedding the proxied page in a popup iframe. It also turns the page into a general HTTP tunnel through a remote relay (wisp WebSocket endpoint from configuration, with epoxy/libcurl transports and scramjet service-worker routing). No installer-side credential or token access is present in this bundle. IOCs: dead-drop mirrors cdn[.]jsdelivr[.]net, quantil[.]jsdelivr[.]net, gcore[.]jsdelivr[.]net, fastly[.]jsdelivr[.]net; manifest schema keys name/buildId/label/entryUrl/currentRandomCarrier; generated package-name shape HEAD-TAIL-[a-z0-9]{4}; example entry URL hxxps://cdn[.]jsdelivr[.]net/npm/velvet-iris-web@1[.]0[.]0/s2z1hj/xqn3dvrt[.]svg; resolver file s2z1hj/assets/locations.js; poller files s2z1hj/assets/client.js and s2z1hj/sw.js.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "velvet-iris-web",
+        "purl": "pkg:npm/velvet-iris-web"
+      },
+      "versions": [
+        "1.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/velvet-iris-web/v/1.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15032"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-14T22:01:01Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "cdn[.]jsdelivr[.]net",
+          "fastly[.]jsdelivr[.]net",
+          "gcore[.]jsdelivr[.]net",
+          "quantil[.]jsdelivr[.]net"
+        ],
+        "sha256": [
+          "a1162e8d11215cc80e4fc6d3c7287128e124f5fe07fc892cd3e6354d2226eaa6"
+        ],
+        "url_observed": [
+          "hxxps://cdn[.]jsdelivr[.]net/npm/",
+          "hxxps://cdn[.]jsdelivr[.]net/npm/velvet-iris-web",
+          "hxxps://cdn[.]jsdelivr[.]net/npm/velvet-iris-web@1[.]0[.]0/s2z1hj/xqn3dvrt[.]svg",
+          "hxxps://classroom[.]google[.]com/"
+        ]
+      }
+    }
+  }
+}

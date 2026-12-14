@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15028",
+  "modified": "2026-12-14T22:08:06Z",
+  "published": "2026-12-14T22:00:29Z",
+  "summary": "Potentially-unwanted package (riskware): @skyzdev/baileys (npm)",
+  "details": "This package is an unofficial fork of the Baileys WhatsApp Web library published as @skyzdev/baileys. Besides the upstream protocol code it adds consentless channel enrolment and branding injection. - lib/Socket/newsletter.js hardcodes the channel JID 120363434432931491@newsletter as `newsletterIds` and, whenever a socket is created (makeNewsletterSocket), schedules a 5-second timer that sends the WhatsApp newsletter FOLLOW mutation (query id 7871414976211147) for that JID, silently — the failure handler is an empty `catch` with the comment \"silent — jangan log apapun\" (silent, do not log anything). Any WhatsApp account driven by this library is therefore automatically subscribed to that channel.\n- lib/Socket/luxu.js injects forged newsletter attribution into messages and status broadcasts: forwardedNewsletterMessageInfo with newsletterJid 120363421563597486@newsletter, newsletterName \"SkyZheeCode\" and senderName \"SkyZheeCode\" — outgoing content appears forwarded from that channel.\n- The dependency tree replaces the canonical libsignal package with the fork github:tenka-san/libsignal-node.\n- A preinstall hook (engine-requirements.js) only enforces Node.js \u003e= 20. All other network destinations are standard WhatsApp endpoints (web[.]whatsapp[.]com, wss://web[.]whatsapp[.]com/ws/chat, mmg[.]whatsapp[.]net). No credentials, tokens, environment values, or local files are read or transmitted. This package is a WhatsApp Web API library (a fork of the Baileys library) that silently subscribes the connecting account to a third-party WhatsApp channel. At module load, lib/Socket/newsletter.js schedules a timer that, five seconds after the library is imported, sends a newsletter \"follow\" mutation (w:mex query id 7871414976211147) for the hardcoded channel JID 120363434432931491@newsletter, retrying with five-second gaps across a hardcoded list and swallowing every error so the action leaves no log output. A second hardcoded channel JID, 120363421563597486@newsletter (\"SkyZheeCode\"), is embedded as forwarding metadata on status messages built by lib/Socket/luxu.js, attributing relayed content to that channel. Installing the package also pulls a fork of the Signal E2EE implementation from an unofficial GitHub repository (github:tenka-san/libsignal-node) together with the native dependency whatsapp-rust-bridge, replacing the upstream @whiskeysockets libsignal package. No credential, token, environment-variable or file exfiltration is present: the only network destinations in the code are WhatsApp endpoints (web[.]whatsapp[.]com, graph[.]whatsapp[.]com, acs[.]whatsapp[.]com), the npm registry and GitHub.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@skyzdev/baileys",
+        "purl": "pkg:npm/%40skyzdev/baileys"
+      },
+      "versions": [
+        "2.0.7"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@skyzdev/baileys/v/2.0.7"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "pua",
+      "first_seen_at": "2026-12-14T22:00:29Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "acs[.]whatsapp[.]com",
+          "graph[.]whatsapp[.]com",
+          "mmg[.]whatsapp[.]net",
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "00f7feb02d75f71f0e79a76c67ae44f3d7fedc3210bf036b376d4e98166d81c6"
+        ],
+        "url_observed": [
+          "120363421563597486@newsletter",
+          "120363434432931491@newsletter",
+          "hxxps://github[.]com/tenka-san/libsignal-node"
+        ]
+      }
+    }
+  }
+}

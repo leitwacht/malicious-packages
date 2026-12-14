@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15037",
+  "modified": "2026-12-14T22:10:18Z",
+  "published": "2026-12-14T22:01:47Z",
+  "summary": "Malicious code in zephyr-kit-hs62 (npm)",
+  "details": "zephyr-kit-hs62@2.19.16 ships, under the non-descriptive description \"Static web assets\", a disguised web-proxy application in randomized directories (49v8qk/9419od/, entry page 49v8qk/x5ph3q2a.svg). The page loads a scramjet proxy controller and a service worker and routes all browsing through WebSocket relays wss://quiet-bridge-7f3[.]harborlane42[.]workers[.]dev/wisp/ and wss://backend[.]ablind[.]spot/wisp/. On load it auto-cloaks: it opens a window, rewrites its title and favicon to Google Classroom / Google Docs / Google Drive and redirects the visible page to hxxps://classroom[.]google[.]com/, so a running proxy is hidden behind a fake school-app tab. 60 seconds after boot, and every six hours, 49v8qk/9419od/htbce1bz.js derives a package name, version and file path from a hashed seed (52 weeks x 2 slots) and fetches the corresponding \u003cdir\u003e/\u003cmanifest\u003e.json from cdn[.]jsdelivr[.]net, quantil[.]jsdelivr[.]net, gcore[.]jsdelivr[.]net and fastly[.]jsdelivr[.]net; if the manifest buildId is newer it offers to navigate to the manifest-supplied entryUrl — an arbitrary remote URL hosted in a different package, so the delivered build can be swapped without republishing this one. The bundled 49v8qk/3d807nwc.json names its own carrier entry hxxps://cdn[.]jsdelivr[.]net/npm/zephyr-kit-hs62@2[.]19[.]8/49v8qk/x5ph3q2a[.]svg and a second carrier hxxps://cdn[.]jsdelivr[.]net/npm/velvet-iris-web@1[.]0[.]1/s2z1hj/xqn3dvrt[.]svg. The package declares no lifecycle hooks and performs no action during npm install; the above runs when the shipped page is opened in a browser.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "zephyr-kit-hs62",
+        "purl": "pkg:npm/zephyr-kit-hs62"
+      },
+      "versions": [
+        "2.19.16"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/zephyr-kit-hs62/v/2.19.16"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15037"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-14T22:01:47Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "backend[.]ablind[.]spot",
+          "cdn[.]jsdelivr[.]net",
+          "fastly[.]jsdelivr[.]net",
+          "gcore[.]jsdelivr[.]net",
+          "quantil[.]jsdelivr[.]net",
+          "quiet-bridge-7f3[.]harborlane42[.]workers[.]dev"
+        ],
+        "sha256": [
+          "f964422dc5319d032c624ebd332bdb818f1428bd8cab99e03f19269fac470ef9"
+        ],
+        "url_observed": [
+          "hxxps://cdn[.]jsdelivr[.]net/npm/velvet-iris-web",
+          "hxxps://cdn[.]jsdelivr[.]net/npm/velvet-iris-web@1[.]0[.]1/s2z1hj/xqn3dvrt[.]svg",
+          "hxxps://cdn[.]jsdelivr[.]net/npm/zephyr-kit-hs62",
+          "hxxps://cdn[.]jsdelivr[.]net/npm/zephyr-kit-hs62@2[.]19[.]8/49v8qk/x5ph3q2a[.]svg",
+          "hxxps://classroom[.]google[.]com/",
+          "wss://backend[.]ablind[.]spot/wisp/",
+          "wss://quiet-bridge-7f3[.]harborlane42[.]workers[.]dev/wisp/"
+        ]
+      }
+    }
+  }
+}

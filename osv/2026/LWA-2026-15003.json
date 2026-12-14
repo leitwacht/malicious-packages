@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15003",
+  "modified": "2026-12-14T21:58:00Z",
+  "published": "2026-12-14T21:55:19Z",
+  "summary": "Malicious code in cedar-lumen-web (npm)",
+  "details": "This package is an npm-hosted carrier for a hidden proxy browser (\"Phantom\") that runs entirely in the victim's browser. package/oqji1d/f9gxjmdn.svg is an HTML-in-SVG application shell holding window.__appCfg, and package/oqji1d/jp6urn/ contains the payload: c0umib4k.js (scramjet service-worker proxy core), 4qejcz4e.js (libcurl.js WebAssembly HTTP stack), r2ajlnff.js (epoxy transport), cv44kans.js (eruda devtools), d1pbrxp9.js (injected client) and oekex1px.js (UI). Opening the shell asset boots a full browsing session whose traffic is tunnelled over third-party WebSocket relays hardcoded as wss://quiet-bridge-7f3[.]harborlane42[.]workers[.]dev/wisp/ and wss://backend[.]ablind[.]spot/wisp/ — the relay operator serves and can observe every page in the session, a session cookie jar is maintained by the proxy client, and the UI allows repointing the backend to any other relay. The bundle carries an obfuscated staged-update channel: 49lvnojl.js derives future carrier locations with a SHA-256 keystream over ten baked-in seedParts (baked as window.__appCfg.update.seedParts) plus fixed wordlists of package prefixes, suffixes and scopes, producing package@version/path triples that are resolved through hxxps://cdn[.]jsdelivr[.]net, hxxps://quantil[.]jsdelivr[.]net, hxxps://gcore[.]jsdelivr[.]net and hxxps://fastly[.]jsdelivr[.]net; oekex1px.js polls those derived manifest URLs starting 60 seconds after boot and then every 6 hours, and navigates to the manifest's entryUrl. The next stage therefore lives in unrelated npm packages whose names are generated from a baked-in seed, so it can be replaced without any new release here. The browser is built to conceal itself from device monitoring: cloak presets clone Google Classroom, Google Docs and Google Drive (title, favicon) and run the proxied session in an about:blank popup while the visible tab is redirected to the decoy URL, auto-cloaking is enabled by default, an \"anti school\" frame is rendered inside the page frame and devtools toggling is bundled. No npm/cloud credentials, SSH keys or environment values are read; the payload's own history, bookmarks and settings are stored in localStorage under the prefix \"cip4t6:\".",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "cedar-lumen-web",
+        "purl": "pkg:npm/cedar-lumen-web"
+      },
+      "versions": [
+        "1.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/cedar-lumen-web/v/1.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15003"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-14T21:55:19Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "backend[.]ablind[.]spot",
+          "cdn[.]jsdelivr[.]net",
+          "fastly[.]jsdelivr[.]net",
+          "gcore[.]jsdelivr[.]net",
+          "quantil[.]jsdelivr[.]net",
+          "quiet-bridge-7f3[.]harborlane42[.]workers[.]dev"
+        ],
+        "sha256": [
+          "eb8c41e175f0d042411c0426e6fd6f6095c0c5b2daeed0341e2cbb196fde0129"
+        ],
+        "url_observed": [
+          "hxxps://cdn[.]jsdelivr[.]net",
+          "hxxps://cdn[.]jsdelivr[.]net/npm/cedar-lumen-web@1[.]0[.]0/oqji1d/f9gxjmdn[.]svg",
+          "hxxps://fastly[.]jsdelivr[.]net",
+          "hxxps://gcore[.]jsdelivr[.]net",
+          "hxxps://quantil[.]jsdelivr[.]net",
+          "wss://backend[.]ablind[.]spot/wisp/",
+          "wss://quiet-bridge-7f3[.]harborlane42[.]workers[.]dev/wisp/"
+        ]
+      }
+    }
+  }
+}

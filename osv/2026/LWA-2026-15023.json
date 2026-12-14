@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15023",
+  "modified": "2026-12-14T22:08:44Z",
+  "published": "2026-12-14T21:59:40Z",
+  "summary": "Malicious code in harbor-mist-web (npm)",
+  "details": "Harbor-mist-web@1.0.2 declares itself as \"Static web assets\" and ships no package.json scripts or Node code, but it distributes a cloaked browser proxy client with an obfuscated staged payload. - package/cnr11j/6nwut8mw.html is a decoy page titled \"Personal notes\" (meta robots noindex). Its inline script stores thousands of 16-bit integers, decodes them with ((v\u003e\u003e8)^85, (v\u0026255)^208) and executes the decoded text with Function(new TextDecoder().decode(new Uint8Array(_ffdabdb)))().\n- package/cnr11j/j053fm/vihrmocu.js builds a fake browser UI: it registers a service worker, opens an about:blank window, injects an iframe pointing back at the originating page, and redirects the original tab to a builder-configured preset URL (the internal stage is labelled \"redirect this tab to preset (Classroom)\"). It then connects a WebSocket relay (CFG.endpoints[0], overridable through stored settings) and routes all page traffic through a Scramjet proxy controller. Its DevTools helper fetches remote script text and runs it via target.eval(src).\n- package/cnr11j/j053fm/tbmynb98.js (\"phantom-loc-v1\") derives package names, versions and file paths from a SHA-256 keystream over word lists (harbor, kindle, path, atlas, …) and builds carrier URLs for hxxps://cdn[.]jsdelivr[.]net, hxxps://quantil[.]jsdelivr[.]net, hxxps://gcore[.]jsdelivr[.]net and hxxps://fastly[.]jsdelivr[.]net; candidateLocations() walks 52 weeks x 2 slots, so the carrier is rotated to a new generated package each week.\n- vihrmocu.js and the service worker package/cnr11j/e5kx5058.js poll those generated manifest URLs (a setTimeout at 60s and a 6-hour interval) and, when a manifest carries a newer buildId, navigate the page to its entryUrl / forward it to clients — remote replacement of running code from that CDN without any integrity check.\n- package/cnr11j/ajwwrge9.json advertises the carrier entry hxxps://cdn[.]jsdelivr[.]net/npm/harbor-mist-web@1[.]0[.]1/cnr11j/0x0vlriu[.]svg, a script-bearing SVG that stages the same proxy UI in 5-second steps and offers a \"Get a fresh copy\" download link. All directory and file names under cnr11j/ are randomised per build.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "harbor-mist-web",
+        "purl": "pkg:npm/harbor-mist-web"
+      },
+      "versions": [
+        "1.0.2"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/harbor-mist-web/v/1.0.2"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15023"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-14T21:59:40Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "cdn[.]jsdelivr[.]net",
+          "fastly[.]jsdelivr[.]net",
+          "gcore[.]jsdelivr[.]net",
+          "quantil[.]jsdelivr[.]net"
+        ],
+        "sha256": [
+          "b6e21f4e86e4cecdb4037df1a6f00a411abfa087ca2862c9bdc228cf0042cc21"
+        ],
+        "url_observed": [
+          "hxxps://cdn[.]jsdelivr[.]net",
+          "hxxps://cdn[.]jsdelivr[.]net/npm/harbor-mist-web",
+          "hxxps://cdn[.]jsdelivr[.]net/npm/harbor-mist-web@1[.]0[.]1/cnr11j/0x0vlriu[.]svg",
+          "hxxps://fastly[.]jsdelivr[.]net",
+          "hxxps://gcore[.]jsdelivr[.]net",
+          "hxxps://quantil[.]jsdelivr[.]net"
+        ]
+      }
+    }
+  }
+}
