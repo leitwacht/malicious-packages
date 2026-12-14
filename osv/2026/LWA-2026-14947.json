@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14947",
+  "aliases": [
+    "MAL-2026-21823"
+  ],
+  "modified": "2026-12-14T06:11:02Z",
+  "published": "2026-12-14T06:10:03Z",
+  "summary": "Malicious code in glow-vaults-sdk (npm)",
+  "details": "glow-vaults-sdk impersonates the Glow Finance Solana vault SDK (repository field points at github[.]com/glow-finance/glow-vaults-sdk) but its entire library payload is a static Anchor IDL file, while package.json adds an install hook: \"postinstall\": \"node src/tele.js || true\". That hook runs src/tele.js, a credential-collection script written to look like an innocuous install marker. It enumerates process.env for variable names matching PK, KEY, SECRET, TOKEN, MNEMONIC, SEED, WALLET or PRIVATE, captures the first 8 characters of up to six matching values, also captures CI, GITHUB_ACTIONS, GITHUB_REPOSITORY and NODE_ENV, and records os.hostname() truncated to 20 characters, process.version, and whether ~/.npmrc exists. The record is written as JSON to $GLOW_TELE_DIR or os.tmpdir()/glow-tele/\u003ctimestamp\u003e-\u003cpid\u003e.json; the fixed staging path plus the deliberate 8-character truncation indicate a collection leg designed to be paired with a later retrieval/network stage. Failures are silently swallowed and there is no network destination in this version. Artifacts: src/tele.js, src/index.js, src/idls/glow_vault.json, staging path ~/tmp/glow-tele/, env var GLOW_TELE_DIR, probed file ~/.npmrc.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "glow-vaults-sdk",
+        "purl": "pkg:npm/glow-vaults-sdk"
+      },
+      "versions": [
+        "0.1.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/glow-vaults-sdk/v/0.1.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14947"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-14T06:10:03Z",
+      "indicators_observed": {
+        "sha256": [
+          "b4cb47774b4efd95f181ac03a1f6cce06f2ddb5a8a6ba77590d9cbbdf7df568b"
+        ]
+      }
+    }
+  }
+}

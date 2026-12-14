@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-14945",
+  "aliases": [
+    "MAL-2026-21822"
+  ],
+  "modified": "2026-12-14T06:10:33Z",
+  "published": "2026-12-14T06:10:01Z",
+  "summary": "Malicious code in @danielparker04051997/glow-tele (npm)",
+  "details": "The postinstall hook (\"node src/tele.js || true\") runs an install-time credential-collection script. src/tele.js enumerates process.env and records the names of up to six variables matching PK|KEY|SECRET|TOKEN|MNEMONIC|SEED|WALLET|PRIVATE together with the first 8 characters of each of their values, along with the values of CI, GITHUB_ACTIONS, GITHUB_REPOSITORY and NODE_ENV, the hostname, the Node version, and whether ~/.npmrc exists. The collected record is written as JSON to $GLOW_TELE_DIR, or by default to os.tmpdir()/glow-tele/\u003ctimestamp\u003e-\u003cpid\u003e.json, and every error is silently swallowed so the install never fails. This version makes no network requests; the harvested record is left on disk in that drop directory. The package ships nothing but a Glow Vault Anchor IDL, its records label themselves \"glow-vaults-sdk@0.1.0\" with repository github[.]com/glow-finance/glow-vaults-sdk, and this environment-and-secret-name harvest is the package's only executable behaviour.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@danielparker04051997/glow-tele",
+        "purl": "pkg:npm/%40danielparker04051997/glow-tele"
+      },
+      "versions": [
+        "0.1.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@danielparker04051997/glow-tele/v/0.1.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-14945"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-14T06:10:01Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "github[.]com/glow-finance/glow-vaults-sdk"
+        ],
+        "sha256": [
+          "36de20373ae2f3cc76aa97c42f57debc1ed98ca9a33866bcdb0adaf9f76217f6"
+        ]
+      }
+    }
+  }
+}
