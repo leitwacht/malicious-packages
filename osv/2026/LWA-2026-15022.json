@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15022",
+  "modified": "2026-12-14T22:12:46Z",
+  "published": "2026-12-14T21:59:35Z",
+  "summary": "Malicious code in harbor-mist-web (npm)",
+  "details": "Package harbor-mist-web (published as \"Static web assets\") does not ship static assets: it ships an obfuscated, self-updating browser loader and proxy client. The published entry point cnr11j/0x0vlriu.svg is an SVG whose inline script rebuilds a large integer-array payload with TextDecoder and executes it through Function(...) at page load; the decoded script overrides document.createElement and the document.body/head/documentElement getters, then injects markup from window.__shell, styles from window.__css and loads an external script from window.__js. A service worker (cnr11j/e5kx5058.js) imports the control script cnr11j/j053fm/wxlb4ynx.js and periodically fetches build manifests from hxxps://cdn[.]jsdelivr[.]net, hxxps://quantil[.]jsdelivr[.]net, hxxps://gcore[.]jsdelivr[.]net and hxxps://fastly[.]jsdelivr[.]net at deterministically generated npm paths (for example hxxps://cdn[.]jsdelivr[.]net/npm/harbor-mist-web@1[.]0[.]1/cnr11j/ajwwrge9[.]json); when a manifest reports a newer buildId it pushes the returned entryUrl to every open client, so the executed code can be replaced without publishing a new package version. cnr11j/j053fm/tbmynb98.js derives those carrier paths from weekly wordlists (harbor/mist, kindle/path, cobalt/loop,...), and cnr11j/j053fm/vihrmocu.js loads the bundled Scramjet proxy client with Epoxy/Wisp and libcurl-WASM transports and opens a WebSocket tunnel to a backend supplied at runtime through window.__appCfg.endpoints. Internal references are deliberately split (\"$scr\"+\"amjetController\", \"Ep\"+\"oxyTransport\", \"wi\"+\"sp\") and files are named with random 6-8 character identifiers. The package has no lifecycle hooks and contains no credential, token, wallet or file-exfiltration code.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "harbor-mist-web",
+        "purl": "pkg:npm/harbor-mist-web"
+      },
+      "versions": [
+        "1.0.1"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/harbor-mist-web/v/1.0.1"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15022"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-14T21:59:35Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "cdn[.]jsdelivr[.]net",
+          "fastly[.]jsdelivr[.]net",
+          "gcore[.]jsdelivr[.]net",
+          "quantil[.]jsdelivr[.]net"
+        ],
+        "sha256": [
+          "df8bb92b7cc1916b35e9a3fa34ad6b66ffd5af5e561e7ad22f632d10233603b9"
+        ],
+        "url_observed": [
+          "hxxps://cdn[.]jsdelivr[.]net",
+          "hxxps://cdn[.]jsdelivr[.]net/npm/harbor-mist-web",
+          "hxxps://cdn[.]jsdelivr[.]net/npm/harbor-mist-web@1[.]0[.]1/cnr11j/0x0vlriu[.]svg",
+          "hxxps://cdn[.]jsdelivr[.]net/npm/harbor-mist-web@1[.]0[.]1/cnr11j/ajwwrge9[.]json",
+          "hxxps://fastly[.]jsdelivr[.]net",
+          "hxxps://gcore[.]jsdelivr[.]net",
+          "hxxps://quantil[.]jsdelivr[.]net"
+        ]
+      }
+    }
+  }
+}

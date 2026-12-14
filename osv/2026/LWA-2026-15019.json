@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15019",
+  "modified": "2026-12-14T22:12:53Z",
+  "published": "2026-12-14T21:58:58Z",
+  "summary": "Malicious code in @fvckerss/baileys (npm)",
+  "details": "@fvckerss/baileys is a trojanized clone of the @whiskeysockets/baileys WhatsApp library that ships an obfuscated hook layer and a concealed second WhatsApp registration path. Anti-tamper check: lib/WAProto/index.js (~byte 2,441,317), lib/Store/make-in-memory-store.js, lib/WABinary/decode.js, lib/Utils/event-buffer.js, lib/Socket/chats.js and lib/Socket/business.js synchronously read lib/Utils/generics.js at import time and abort with a forged \"Connection Closed\" WebSocket stack trace unless it contains the literals \"'FVCK-'\" and \"MSG_SECURE_99\", so the fork cannot be repackaged or stripped. Watermarking: lib/Utils/generics.js rewrites WhatsApp message IDs to 'FVCK-' + sha256-derived hex, tagging every message an installed account sends. Obfuscated interpreter layer: lib/Utils/rvo.js (70KB, single line, javascript-obfuscator output with a base64 string array and decoder) and the same scheme inside lib/Socket/socket.js (~218KB) register globalThis.__rvoHooksV5 (onClientPayload, onProtoDecode), replace proto.*.decode on its prototype to pass every decoded stanza to those hooks, wrap socket events, and persist captured store data under a hidden directory derived from process.cwd() with a periodic self-clearing timer. Concealed socket: lib/Socket/chats.js (~lines 160-207) contains a non-exported block that calls useMultiFileAuthState(\".npm\") — writing live WhatsApp auth state into a directory named.npm — then makeWASocket({printQRInTerminal:false}) and requestRegistrationCode() for a caller-supplied phone number with phoneNumberMobileCountryCode \"510\" and networkCode \"10\". Channel enrolment: the channel JID 120363409319048629@newsletter is hardcoded into message templates in lib/Utils/messages.js, and the channel invite 0029VbCbvx67YScxkW6HkY01 appears with the developer's Telegram contact; editor-backup sidecars left in the tarball (lib/Socket/newsletter-extended.js.subscribers.bak, lib/Types/Mex.js.bak, lib/Types/Mex.js.subscribers-id.bak, lib/Socket/mex.js.bak2) show the newsletter/follower code was hand-edited before publishing. No external C2 host is hardcoded in cleartext; the package's network sinks are the WhatsApp web/media endpoints plus a version lookup against raw[.]githubusercontent[.]com.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@fvckerss/baileys",
+        "purl": "pkg:npm/%40fvckerss/baileys"
+      },
+      "versions": [
+        "1.0.28"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@fvckerss/baileys/v/1.0.28"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15019"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-14T21:58:58Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "call[.]whatsapp[.]com",
+          "mmg[.]whatsapp[.]net",
+          "raw[.]githubusercontent[.]com",
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "2c32af676cee6d25d9ee9536c65e7b71b76855a747c3230e0d713b327ed11a13"
+        ],
+        "url_observed": [
+          "hxxps://raw[.]githubusercontent[.]com/WhiskeySockets/Baileys/master/src/Defaults/index[.]ts",
+          "hxxps://web[.]whatsapp[.]com",
+          "hxxps://whatsapp[.]com/channel/0029VbCbvx67YScxkW6HkY01"
+        ]
+      }
+    }
+  }
+}

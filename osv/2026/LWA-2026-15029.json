@@ -1,10 +1,10 @@
 {
   "schema_version": "1.6.0",
   "id": "LWA-2026-15029",
-  "modified": "2026-12-14T22:09:41Z",
-  "published": "2026-12-14T22:00:48Z",
+  "modified": "2026-12-14T22:12:18Z",
+  "published": "2026-12-14T22:00:05Z",
   "summary": "Potentially-unwanted package (riskware): @skyzhee-baileys/baileys (npm)",
-  "details": "This package is an unofficial fork of the Baileys WhatsApp Web library. It contains covert channel-enrolment and promotional behaviour that is not disclosed as part of using the library: lib/Socket/newsletter.js schedules a timer that, about five seconds after a WhatsApp socket is created, sends a WhatsApp newsletter FOLLOW query for the hardcoded channel JID 120363434432931491@newsletter, swallowing all errors so the action is invisible, and it does this unconditionally on every client instance — enrolling the user's own WhatsApp account in that channel without consent or any opt-out. lib/Socket/luxu.js additionally hardcodes forwarded-newsletter attribution (newsletterName \"SkyZheeCode\", newsletterJid 120363421563597486@newsletter, with a fallback of 120363399602691477@newsletter) into generated status and poll-result messages, so recipients see the author's channel as the forwarding source of messages the user sends. Importing the package also prints a promotional message advertising the Telegram channel t[.]me/XynSix7. The preinstall hook engine-requirements.js performs only a Node.js version check. The package contains no obfuscation, no dynamic code evaluation, and no code that reads or transmits npm/GitHub/cloud tokens, environment variables, SSH or wallet files; its network traffic is otherwise limited to WhatsApp endpoints.",
+  "details": "This package is an unofficial fork of the @whiskeysockets/baileys WhatsApp Web library (@skyzhee-baileys/baileys) that silently subscribes the linking WhatsApp account to a channel the operator controls. lib/Socket/newsletter.js hardcodes a channel JID (120363434432931491@newsletter) and, five seconds after a socket is created via makeNewsletterSocket(), sends a newsletter FOLLOW request (query_id 7871414976211147) to it. Errors from that request are caught and discarded (\"// silent — jangan log apapun\"), so the follow happens with no user opt-in, no configuration option and no log line; the user's account is altered without notice. A second hardcoded channel is embedded in lib/Socket/luxu.js (\"SkyZheeCode\", newsletterJid 120363421563597486@newsletter), which is stamped as forward attribution on status and poll messages the library relays. The preinstall hook (engine-requirements.js) only enforces Node.js \u003e= 20. No credential, token, environment-value or file exfiltration was found in the package: it reads no environment variables and contacts no hosts other than WhatsApp-owned endpoints. This package is an unofficial fork of the Baileys WhatsApp Web library. It contains covert channel-enrolment and promotional behaviour that is not disclosed as part of using the library: lib/Socket/newsletter.js schedules a timer that, about five seconds after a WhatsApp socket is created, sends a WhatsApp newsletter FOLLOW query for the hardcoded channel JID 120363434432931491@newsletter, swallowing all errors so the action is invisible, and it does this unconditionally on every client instance — enrolling the user's own WhatsApp account in that channel without consent or any opt-out. lib/Socket/luxu.js additionally hardcodes forwarded-newsletter attribution (newsletterName \"SkyZheeCode\", newsletterJid 120363421563597486@newsletter, with a fallback of 120363399602691477@newsletter) into generated status and poll-result messages, so recipients see the author's channel as the forwarding source of messages the user sends. Importing the package also prints a promotional message advertising the Telegram channel t[.]me/XynSix7. The preinstall hook engine-requirements.js performs only a Node.js version check. The package contains no obfuscation, no dynamic code evaluation, and no code that reads or transmits npm/GitHub/cloud tokens, environment variables, SSH or wallet files; its network traffic is otherwise limited to WhatsApp endpoints.",
   "affected": [
     {
       "package": {
@@ -35,7 +35,7 @@
   "database_specific": {
     "leitwacht": {
       "category": "pua",
-      "first_seen_at": "2026-12-14T22:00:48Z",
+      "first_seen_at": "2026-12-14T22:00:05Z",
       "indicators_observed": {
         "domain_observed": [
           "acs[.]whatsapp[.]com",

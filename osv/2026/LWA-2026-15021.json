@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15021",
+  "modified": "2026-12-14T22:10:59Z",
+  "published": "2026-12-14T21:59:20Z",
+  "summary": "Malicious code in harbor-mist-web (npm)",
+  "details": "This package is not a usable library but a CDN-hosted web payload carrier: its package.json declares no entry point, no bin and no lifecycle hooks, so nothing executes at install time. Its two entry files are obfuscated self-decoding loaders. yl6ui2/l71jpa0c.html is a page titled \"Notes\" with a noindex meta tag whose body is a large integer array decoded with a per-element XOR key ((value\u003e\u003e8)^99, (value\u0026255)^4) and executed with Function(new TextDecoder().decode(new Uint8Array(...))). yl6ui2/ca74i5vb.svg overrides document.createElement, document.body, document.head and document.documentElement, decodes its own integer array with a different XOR key ((value\u003e\u003e8)^196, (value\u0026255)^64), executes it with Function(), then injects a full application: it appends window.__shell HTML into the SVG and loads window.__js as a script, rendering an entire site from a file served as an image. Bundled with it are a fake in-page browser (tab strip, iframe navigation, history, bookmarks) and an in-page \"DevTools\" panel provided by the bundled eruda devtools library (tuk86e87.js), which is fetched and then executed inside the browsing iframe via target.eval(src); a WebAssembly libcurl HTTP client and fetch/Request rewriter proxy the browsing traffic. Remote control rides a service worker (yl6ui2/hrdxe72k.js) that importScripts a control script and computes rotating payload locations from a sha256-seeded word list, generating package names of the form \u003chead\u003e-\u003ctail\u003e-\u003c4 alphanumerics\u003e (optionally npm-scoped) plus version and random directory/file names, and probing 52 weeks x 2 slots by fetching hxxps://cdn[.]jsdelivr[.]net/npm/\u003cpackage\u003e@\u003cversion\u003e/\u003cdir\u003e/\u003crandom\u003e.json through four mirrors (cdn[.]jsdelivr[.]net, quantil[.]jsdelivr[.]net, gcore[.]jsdelivr[.]net, fastly[.]jsdelivr[.]net) every 6 hours. When a manifest carrying a newer buildId is found, connected clients are redirected to its entryUrl via location.href = manifest.entryUrl. The bundled carrier record yl6ui2/y1wy2r8g.json currently points at hxxps://cdn[.]jsdelivr[.]net/npm/harbor-mist-web@1[.]0[.]0/yl6ui2/ca74i5vb[.]svg. XOR-obfuscated delivery, hash-derived rotating CDN-hosted package names and a remote-updatable in-page browsing surface are the hallmarks of a fake-browser/phishing carrier built to survive takedown of any single host.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "harbor-mist-web",
+        "purl": "pkg:npm/harbor-mist-web"
+      },
+      "versions": [
+        "1.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/harbor-mist-web/v/1.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15021"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-14T21:59:20Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "cdn[.]jsdelivr[.]net",
+          "fastly[.]jsdelivr[.]net",
+          "gcore[.]jsdelivr[.]net",
+          "quantil[.]jsdelivr[.]net"
+        ],
+        "sha256": [
+          "4fd22a6e639712340dceb012e9df9b4976503be6327c6d0c1818b8ac5505b805"
+        ],
+        "url_observed": [
+          "hxxps://cdn[.]jsdelivr[.]net/npm/",
+          "hxxps://cdn[.]jsdelivr[.]net/npm/harbor-mist-web",
+          "hxxps://cdn[.]jsdelivr[.]net/npm/harbor-mist-web@1[.]0[.]0/yl6ui2/ca74i5vb[.]svg"
+        ]
+      }
+    }
+  }
+}
