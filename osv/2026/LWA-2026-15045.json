@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15045",
+  "modified": "2026-12-14T22:14:02Z",
+  "published": "2026-12-14T22:01:52Z",
+  "summary": "Malicious code in zephyr-kit-hs62 (npm)",
+  "details": "This package ships no executable npm entry point — it is a browser-side payload carrier disguised as \"Static web assets\". Its files sit in a randomly named directory (49v8qk/) and present themselves as a \"Phantom\" New Tab page. Second-stage execution: 49v8qk/phantom.html embeds a large numeric array (_ecbhgga, ~1500 integers). A loop reassembles it into bytes with ((v\u003e\u003e8)^66, (v\u0026255)^183) and executes the result at page load via Function(new TextDecoder().decode(new Uint8Array(...)))() — an encoded payload that is not shipped in readable form. Rotating CDN carrier: assets/locations.js builds deterministic package@version URLs across 52 weeks and multiple jsDelivr mirrors (cdn[.]jsdelivr[.]net, quantil[.]jsdelivr[.]net, gcore[.]jsdelivr[.]net, fastly[.]jsdelivr[.]net); assets/client.js fetches that manifest and redirects the victim to manifest.entryUrl when a \"newer build\" appears. 49v8qk/3d807nwc.json sets currentRandomCarrier to hxxps://cdn[.]jsdelivr[.]net/npm/velvet-iris-xf2824@1[.]0[.]0/s2z1hj/xqn3dvrt[.]svg, a same-structured artifact in another package, so the live payload is fetched from a public CDN under rotating package names rather than the tarball itself (entry: hxxps://cdn[.]jsdelivr[.]net/npm/zephyr-kit-hs62@2[.]19[.]8/49v8qk/x5ph3q2a[.]svg). Cloaking and proxying: x5ph3q2a.svg re-maps the SVG document to a foreignObject div, defines an XOR-90 URL codec to hide proxied destinations, and points wispUrls at wss://quiet-bridge-7f3[.]harborlane42[.]workers[.]dev/wisp/ and wss://backend[.]ablind[.]spot/wisp/; client.js applies cloak presets (Google Classroom/Docs/Drive favicon, title and redirect) so the running page masquerades as a benign Google app while routing traffic through those relays. IOCs: cdn[.]jsdelivr[.]net/npm/velvet-iris-xf2824@1.0.0/s2z1hj/xqn3dvrt.svg; wss://quiet-bridge-7f3[.]harborlane42[.]workers[.]dev/wisp/; wss://backend[.]ablind[.]spot/wisp/; mirrors quantil[.]jsdelivr[.]net, gcore[.]jsdelivr[.]net, fastly[.]jsdelivr[.]net.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "zephyr-kit-hs62",
+        "purl": "pkg:npm/zephyr-kit-hs62"
+      },
+      "versions": [
+        "2.19.14"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/zephyr-kit-hs62/v/2.19.14"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15045"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-14T22:01:52Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "ablind[.]spot",
+          "cdn[.]jsdelivr[.]net",
+          "fastly[.]jsdelivr[.]net",
+          "gcore[.]jsdelivr[.]net",
+          "harborlane42[.]workers[.]dev",
+          "quantil[.]jsdelivr[.]net",
+          "quiet-bridge-7f3[.]harborlane42[.]workers[.]dev"
+        ],
+        "sha256": [
+          "581ec4281182f6e5fdead8d0f848efe98e2bced382bc9dc43e21c49adec32b55"
+        ],
+        "url_observed": [
+          "hxxps://cdn[.]jsdelivr[.]net/npm/velvet-iris-xf2824",
+          "hxxps://cdn[.]jsdelivr[.]net/npm/velvet-iris-xf2824@1[.]0[.]0/s2z1hj/xqn3dvrt[.]svg",
+          "hxxps://cdn[.]jsdelivr[.]net/npm/zephyr-kit-hs62",
+          "hxxps://cdn[.]jsdelivr[.]net/npm/zephyr-kit-hs62@2[.]19[.]8/49v8qk/x5ph3q2a[.]svg",
+          "wss://backend[.]ablind[.]spot/wisp/",
+          "wss://quiet-bridge-7f3[.]harborlane42[.]workers[.]dev/wisp/"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15039",
+  "modified": "2026-12-14T22:13:53Z",
+  "published": "2026-12-14T22:00:06Z",
+  "summary": "Malicious code in harbor-mist-web (npm)",
+  "details": "This package ships a self-updating browser-based web proxy (a Scramjet controller with libcurl.js/WASM, an \"epoxy\"/Wisp websocket transport, a service worker and the eruda developer console) as static assets; package.json declares no lifecycle scripts. The notable behaviour is that the shipped client resolves and executes new builds over the network. In cnr11j/j053fm/tbmynb98.js a SHA-256 keystream generator derives package names, versions, directory names and file names from a seed plus the current week index, and builds URLs against cdn[.]jsdelivr[.]net, quantil[.]jsdelivr[.]net, gcore[.]jsdelivr[.]net and fastly[.]jsdelivr[.]net. In cnr11j/j053fm/vihrmocu.js, checkForUpdates() fetches \u003cdir\u003e/\u003c8-char\u003e.json manifests from those mirrors and, when the manifest reports a newer buildId, sets location.href to the manifest's entryUrl — i.e. it downloads and runs a new build from npm packages that are not dependencies of this package. The check runs 60 seconds after page load and then every 6 hours. The package also ships cnr11j/ajwwrge9.json, a carrier manifest naming a jsDelivr npm entryUrl and \"currentRandomCarrier\", and cnr11j/0x0vlriu.svg, a 17 KB SVG whose inline CDATA script rebinds document.createElement/document.body/document.head and then loads the application. Library globals are resolved through concatenated strings ('$scr'+'amjetController', 'Epo'+'oxyTransport', 'Lib'+'curlTransport') so the scramjet/epoxy/libcurl names never appear literally. No install-time hook, no credential, token, environment or wallet access, and no file exfiltration were found in the shipped code; the risk is the network-resolved, self-updating payload channel that can deliver arbitrary new code to the running application.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "harbor-mist-web",
+        "purl": "pkg:npm/harbor-mist-web"
+      },
+      "versions": [
+        "1.0.4"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/harbor-mist-web/v/1.0.4"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15039"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-14T22:00:06Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "cdn[.]jsdelivr[.]net",
+          "fastly[.]jsdelivr[.]net",
+          "gcore[.]jsdelivr[.]net",
+          "quantil[.]jsdelivr[.]net"
+        ],
+        "sha256": [
+          "a4388c3685476e6650297853b40819e1443211b719f32d8121f174fe08a54fdf"
+        ],
+        "url_observed": [
+          "hxxps://cdn[.]jsdelivr[.]net/npm/harbor-mist-web@1[.]0[.]4/cnr11j/0x0vlriu[.]svg"
+        ]
+      }
+    }
+  }
+}

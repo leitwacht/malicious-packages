@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15044",
+  "modified": "2026-12-14T22:17:43Z",
+  "published": "2026-12-14T22:01:57Z",
+  "summary": "Malicious code in zephyr-kit-hs62 (npm)",
+  "details": "zephyr-kit-hs62@2.19.13 ships only opaque \"static web assets\" under the random directory 49v8qk (no scripts, no repository). The entry point 49v8qk/x5ph3q2a.svg is an SVG-wrapped HTML application that runs a scramjet service-worker proxy browser and relays all page traffic through two third-party Wisp relays, wss://quiet-bridge-7f3[.]harborlane42[.]workers[.]dev/wisp/ and wss://backend[.]ablind[.]spot/wisp/, configurable from the UI and persisted in localStorage — placing the relay operator in the middle of every page the user visits. On boot it disguises itself: it opens an about:blank popup, rewrites the title and favicon to Google Classroom, and calls location.replace(\"hxxps://classroom[.]google[.]com/\") (cloak presets for Docs and Drive are also bundled). It also contains an update channel: 49v8qk/assets/client.js schedules a manifest fetch 60 seconds after boot and every 6 hours, pulling a JSON manifest from jsdelivr for a package name derived deterministically from a shipped seed (sha256-based generator in 49v8qk/assets/locations.js over word lists plus four random characters, walking up to 52 weeks of weekly slots and four jsdelivr mirrors) and then navigating the browser to that manifest's entryUrl, so remote operator-supplied HTML/JavaScript executes in the user's browser. The bundled manifest 49v8qk/3d807nwc.json points its entryUrl at hxxps://cdn[.]jsdelivr[.]net/npm/zephyr-kit-hs62@2[.]19[.]8/49v8qk/x5ph3q2a[.]svg and names a second carrier package, cobalt-loop-ueuse2@1.12.13, at hxxps://cdn[.]jsdelivr[.]net/npm/cobalt-loop-ueuse2@1[.]12[.]13/rom3ly/2c35fhsj[.]svg. Installing the package executes nothing in Node; the payload is a browser payload.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "zephyr-kit-hs62",
+        "purl": "pkg:npm/zephyr-kit-hs62"
+      },
+      "versions": [
+        "2.19.13"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/zephyr-kit-hs62/v/2.19.13"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15044"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-14T22:01:57Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "backend[.]ablind[.]spot",
+          "cdn[.]jsdelivr[.]net",
+          "fastly[.]jsdelivr[.]net",
+          "gcore[.]jsdelivr[.]net",
+          "quantil[.]jsdelivr[.]net",
+          "quiet-bridge-7f3[.]harborlane42[.]workers[.]dev"
+        ],
+        "package_observed": [
+          "cobalt-loop-ueuse2@1.12.13"
+        ],
+        "sha256": [
+          "0defdd48adce8dc41781133da859628a0bb3add774ae623444f8c5792c8267bd"
+        ],
+        "url_observed": [
+          "hxxps://cdn[.]jsdelivr[.]net/npm/cobalt-loop-ueuse2",
+          "hxxps://cdn[.]jsdelivr[.]net/npm/cobalt-loop-ueuse2@1[.]12[.]13/rom3ly/2c35fhsj[.]svg",
+          "hxxps://cdn[.]jsdelivr[.]net/npm/zephyr-kit-hs62",
+          "hxxps://cdn[.]jsdelivr[.]net/npm/zephyr-kit-hs62@2[.]19[.]8/49v8qk/x5ph3q2a[.]svg",
+          "hxxps://classroom[.]google[.]com/",
+          "wss://backend[.]ablind[.]spot/wisp/",
+          "wss://quiet-bridge-7f3[.]harborlane42[.]workers[.]dev/wisp/"
+        ]
+      }
+    }
+  }
+}

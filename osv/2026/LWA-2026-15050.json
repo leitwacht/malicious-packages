@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15050",
+  "modified": "2026-12-14T22:12:05Z",
+  "published": "2026-12-14T22:09:57Z",
+  "summary": "Potentially-unwanted package (riskware): @jetavie404/baileys (npm)",
+  "details": "This package is a modified fork of the baileys WhatsApp Web library that silently enrols the linked WhatsApp account into a channel. In lib/Socket/index.js a channel address is hardcoded as the fallback (`autoFollowChannel` defaults to 120363433405105703@newsletter) and a second one (120363413583847296@newsletter) is the default value in lib/Defaults/index.js; on every successful login (\"connection\" === \"open\") the code waits 2 seconds and calls `sock.newsletterFollow(target)`, logging \"auto followed channel\". The behaviour is only replaced if the integrator explicitly passes their own `autoFollowChannel`, so default installs quietly make the user's account follow the publisher's channel. The same socket construction force-attaches an anti-detection layer (lib/Utils/stealth-guard.js), aliases `sock.startCall` and `sock.voiceCall` to the caller implementation, and patches `console[.]info` to discard any message beginning \"Closing session:\", hiding session-close events from the operator. The package's only lifecycle hook, engine-requirements.js, is a Node.js \u003e= 20 version check that exits when unmet. The package contacts only WhatsApp's own hosts and contains no credential, token, environment or file exfiltration.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@jetavie404/baileys",
+        "purl": "pkg:npm/%40jetavie404/baileys"
+      },
+      "versions": [
+        "2.0.12"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@jetavie404/baileys/v/2.0.12"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "pua",
+      "first_seen_at": "2026-12-14T22:09:57Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "120363413583847296@newsletter",
+          "120363433405105703@newsletter"
+        ],
+        "sha256": [
+          "412059656e52ae72669bab2405adf2bf92ec1b7a8f001edbdb9e1d04b64f1355"
+        ],
+        "url_observed": [
+          "hxxps://web[.]whatsapp[.]com"
+        ]
+      }
+    }
+  }
+}

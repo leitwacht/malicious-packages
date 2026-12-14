@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15043",
+  "modified": "2026-12-14T22:16:14Z",
+  "published": "2026-12-14T22:01:20Z",
+  "summary": "Potentially-unwanted package (riskware): zephyr-kit-hs62 (npm)",
+  "details": "This package ships a concealed web-proxy browser rather than a library: it declares no entry point or lifecycle hook, only the asset directory 49v8qk. The file 49v8qk/x5ph3q2a.svg is an SVG wrapper whose embedded script redefines document.createElement/createElementNS and injects an application config before loading assets/client.js, which starts a Scramjet service-worker interception browser (prefix./~/sj/, assets/scramjet.wasm, assets/controller.api.js, transports assets/epoxy.js and assets/libcurl.js, and the eruda developer-tools bundle). All page traffic is tunnelled through the remote relay wss://backend[.]ablind[.]spot/wisp/, which can be swapped for another endpoint in the \"Backend override\" field. The UI is written to be mistaken for Google services: cloak presets copy the Google Classroom, Google Docs and Google Drive titles and gstatic[.]com favicons, auto-cloak defaults to on, and the real location is replaced with hxxps://classroom[.]google[.]com/ after an iframe of the app is opened in a popup; a \"keep this link working\" notice instructs users to download the HTML file and bookmark it so the newest link is found automatically. The service worker (49v8qk/sw.js) and client.js re-check for updates every six hours using randomised npm package coordinates generated from hardcoded seed fragments and a SHA-256 PRNG in assets/locations.js (word lists HEADS/TAILS/SCOPES producing names such as \"\u003cword\u003e-\u003cword\u003e-\u003crandom\u003e\"), fetching manifests from cdn[.]jsdelivr[.]net, quantil[.]jsdelivr[.]net, gcore[.]jsdelivr[.]net and fastly[.]jsdelivr[.]net that supply the next entry URL. The bundled 49v8qk/3d807nwc.json records such a pointer to zephyr-kit-hs62@2.19.8 and to cdn[.]jsdelivr[.]net/npm/cobalt-loop-ueuse2@1.12.12/rom3ly/2c35fhsj.svg, i.e. the same shell is redistributed through rotating, unrelated npm package names. No token, credential, environment-variable or file-content collection was found.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "zephyr-kit-hs62",
+        "purl": "pkg:npm/zephyr-kit-hs62"
+      },
+      "versions": [
+        "2.19.12"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/zephyr-kit-hs62/v/2.19.12"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "pua",
+      "first_seen_at": "2026-12-14T22:01:20Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "backend[.]ablind[.]spot",
+          "cdn[.]jsdelivr[.]net",
+          "fastly[.]jsdelivr[.]net",
+          "gcore[.]jsdelivr[.]net",
+          "gstatic[.]com",
+          "quantil[.]jsdelivr[.]net"
+        ],
+        "sha256": [
+          "7a7bcf8a14ebc03aa100edd2549b0fb87483f8080f30a17c0254cf9f6b0f8632"
+        ],
+        "url_observed": [
+          "hxxps://cdn[.]jsdelivr[.]net/npm/cobalt-loop-ueuse2@1[.]12[.]12/rom3ly/2c35fhsj[.]svg",
+          "hxxps://cdn[.]jsdelivr[.]net/npm/zephyr-kit-hs62@2[.]19[.]8/49v8qk/x5ph3q2a[.]svg",
+          "hxxps://classroom[.]google[.]com/",
+          "wss://backend[.]ablind[.]spot/wisp/"
+        ]
+      }
+    }
+  }
+}

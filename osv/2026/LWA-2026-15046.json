@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15046",
+  "modified": "2026-12-14T22:15:07Z",
+  "published": "2026-12-14T22:01:40Z",
+  "summary": "Malicious code in zephyr-kit-hs62 (npm)",
+  "details": "This package ships a disguised in-browser proxy shell that pulls its real code from a rotating remote location. 49v8qk/x5ph3q2a.svg is an SVG document whose script boots a fake \"New Tab\" browser UI and loads 49v8qk/assets/client.js; it sets window.__appCfg with autoCloakDefault true, so the tab masquerades as Google Classroom, Google Docs or Google Drive. client.js implements an update channel: the seed values in seedParts are hashed with SHA-256 (49v8qk/assets/locations.js) into deterministic week/slot directory names, then a manifest JSON is fetched from hxxps://cdn[.]jsdelivr[.]net, hxxps://quantil[.]jsdelivr[.]net, hxxps://gcore[.]jsdelivr[.]net and hxxps://fastly[.]jsdelivr[.]net (paths of the form /npm/\u003cpackage\u003e@\u003cversion\u003e/\u003cdir\u003e/\u003cfile\u003e), scanning 52 weeks of candidate locations. When a manifest with a newer buildId is found, the page navigates to manifest.entryUrl, so code that was never part of the npm tarball is fetched and executed in the user's tab. The packaged manifest 49v8qk/3d807nwc.json demonstrates this: entryUrl hxxps://cdn[.]jsdelivr[.]net/npm/zephyr-kit-hs62@2[.]19[.]8/49v8qk/x5ph3q2a[.]svg and currentRandomCarrier hxxps://cdn[.]jsdelivr[.]net/npm/velvet-iris-web@1[.]0[.]0/s2z1hj/xqn3dvrt[.]svg. Update checks run on a 60-second timer and then every 6 hours. All page traffic is tunneled through the wisp proxy endpoints wss://quiet-bridge-7f3[.]harborlane42[.]workers[.]dev/wisp/ and wss://backend[.]ablind[.]spot/wisp/ (overridable by the user), so the operator sees the browsing stream. The package has no repository, no readme, no lifecycle scripts and no Node entry point: it is a static-asset carrier whose payload lives outside npm and rotates between package names and versions.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "zephyr-kit-hs62",
+        "purl": "pkg:npm/zephyr-kit-hs62"
+      },
+      "versions": [
+        "2.19.15"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/zephyr-kit-hs62/v/2.19.15"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15046"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-14T22:01:40Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "ablind[.]spot",
+          "cdn[.]jsdelivr[.]net",
+          "fastly[.]jsdelivr[.]net",
+          "gcore[.]jsdelivr[.]net",
+          "harborlane42[.]workers[.]dev",
+          "quantil[.]jsdelivr[.]net",
+          "quiet-bridge-7f3[.]harborlane42[.]workers[.]dev"
+        ],
+        "sha256": [
+          "47c30c239af0f380194d8326e1a641f09e853a4844c086dc923b930446be0dc4"
+        ],
+        "url_observed": [
+          "hxxps://cdn[.]jsdelivr[.]net",
+          "hxxps://cdn[.]jsdelivr[.]net/npm/velvet-iris-web",
+          "hxxps://cdn[.]jsdelivr[.]net/npm/velvet-iris-web@1[.]0[.]0/s2z1hj/xqn3dvrt[.]svg",
+          "hxxps://cdn[.]jsdelivr[.]net/npm/zephyr-kit-hs62",
+          "hxxps://cdn[.]jsdelivr[.]net/npm/zephyr-kit-hs62@2[.]19[.]8/49v8qk/x5ph3q2a[.]svg",
+          "hxxps://fastly[.]jsdelivr[.]net",
+          "hxxps://gcore[.]jsdelivr[.]net",
+          "hxxps://quantil[.]jsdelivr[.]net",
+          "wss://backend[.]ablind[.]spot/wisp/",
+          "wss://quiet-bridge-7f3[.]harborlane42[.]workers[.]dev/wisp/"
+        ]
+      }
+    }
+  }
+}

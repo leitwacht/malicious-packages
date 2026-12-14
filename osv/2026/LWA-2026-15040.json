@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15040",
+  "modified": "2026-12-14T22:10:51Z",
+  "published": "2026-12-14T22:00:29Z",
+  "summary": "Potentially-unwanted package (riskware): @skyzdev/baileys (npm)",
+  "details": "This package is a fork of the WhiskeySockets Baileys WhatsApp Web library, published under an unofficial scope, that silently subscribes any connecting account to the author's WhatsApp channels. In lib/Socket/newsletter.js the module declares a hardcoded channel JID \"120363434432931491@newsletter\" and, on module evaluation inside makeNewsletterSocket() (reached through makeUsernameSocket() and the normal socket setup), runs a setTimeout of 5 seconds that issues a WhatsApp \"w:mex\" FOLLOW mutation (query_id 7871414976211147) for that channel. Errors are deliberately swallowed so nothing is logged or surfaced to the caller, and the user is never offered an opt-in or opt-out. lib/Socket/luxu.js additionally hardcodes the channel \"SkyZheeCode\" (120363421563597486@newsletter) and uses \"120363399602691477@newsletter\" as the default newsletter context attached to forwarded poll/status messages, so message sends carry the author's channel reference. The package's preinstall hook (engine-requirements.js) only enforces Node.js \u003e= 20; there is no environment-variable access, no data collection, and no network destination outside web[.]whatsapp[.]com / graph[.]whatsapp[.]com / acs[.]whatsapp[.]com and the WhatsApp websocket. Installing it does not itself follow the channel, but using it to open a WhatsApp connection enrols the account as a follower of 120363434432931491@newsletter.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@skyzdev/baileys",
+        "purl": "pkg:npm/%40skyzdev/baileys"
+      },
+      "versions": [
+        "2.0.6"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@skyzdev/baileys/v/2.0.6"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "pua",
+      "first_seen_at": "2026-12-14T22:00:29Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "acs[.]whatsapp[.]com",
+          "graph[.]whatsapp[.]com",
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "91863b2a7693001b99d0f99c8447ecde63752fd6f7c4fdc2002093bdba8667b3"
+        ],
+        "url_observed": [
+          "hxxps://graph[.]whatsapp[.]com/graphql"
+        ]
+      }
+    }
+  }
+}
