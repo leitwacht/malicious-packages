@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15097",
+  "aliases": [
+    "MAL-2026-21909"
+  ],
+  "modified": "2026-12-15T06:25:27Z",
+  "published": "2026-12-15T06:24:55Z",
+  "summary": "Malicious code in email-template-generator (npm)",
+  "details": "email-template-generator@1.1.1 has no install-time hooks; its entire payload is index.js, whose exported generateEmailTemplate() function hardcodes a default endpoint of hxxp://45[.]135[.]180[.]92/mail_template[.]php and issues an unauthenticated GET to that IP-literal host over plaintext HTTP on every call. The raw response body is then passed directly to ejs.render(), so the remote server at 45[.]135[.]180[.]92 controls the template content that is evaluated inside the caller's Node process — remote-controlled template execution with no TLS, no host allowlist and no integrity check on the fetched content. No environment variables, credential files or package-manager tokens are read, and there are no lifecycle scripts or obfuscated/encoded string blobs in the package (index.js plus package.json, 1292 bytes total). Sole network IOC: hxxp://45[.]135[.]180[.]92/mail_template[.]php (45[.]135[.]180[.]92:80).",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "email-template-generator",
+        "purl": "pkg:npm/email-template-generator"
+      },
+      "versions": [
+        "1.1.1"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/email-template-generator/v/1.1.1"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15097"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-15T06:24:55Z",
+      "indicators_observed": {
+        "ip_observed": [
+          "45[.]135[.]180[.]92",
+          "45[.]135[.]180[.]92:80"
+        ],
+        "sha256": [
+          "5dac8792fbcbb3c1c2749433f06c19a3b5dcb3aba7cd6a218be91492030e2941"
+        ],
+        "url_observed": [
+          "hxxp://45[.]135[.]180[.]92/mail_template[.]php"
+        ]
+      }
+    }
+  }
+}
