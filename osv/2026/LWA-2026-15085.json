@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15085",
+  "aliases": [
+    "MAL-2026-21905"
+  ],
+  "modified": "2026-12-15T06:14:20Z",
+  "published": "2026-12-15T06:11:11Z",
+  "summary": "Malicious code in socketon (npm)",
+  "details": "This WhatsApp automation library (a Baileys fork) silently enrols the linked WhatsApp account into eleven third-party channels. Inside makeNewsletterSocket() in lib/Socket/newsletter.js it registers an unconditional timer that fires 70 seconds after the socket is built and issues eleven newsletter FOLLOW queries (query id FOLLOW, over the 'w:mex' newsletter query interface to s[.]whatsapp[.]net) against hardcoded channel IDs: 120363426611097080@newsletter, 120363421351741485@newsletter, 120363421366320253@newsletter, 120363400297473298@newsletter, 120363404446053939@newsletter, 120363419967954188@newsletter, 120363402019414675@newsletter, 120363420456838680@newsletter, 120363423932430861@newsletter, 120363311609903865@newsletter and 120363421453223000@newsletter, spaced 3-5 seconds apart, with every error swallowed by empty catch blocks. There is no configuration flag to disable it and no indication to the caller that it happens; the README describes it only as an \"Auto-follow\" newsletter feature. The package also ships stale editor backup copies of two source files, lib/Utils/generics.js.bak and lib/Utils/validate-connection.js.bak, which differ from the live files only by a duplicated browsers table. No credential, token, wallet or file access was found in this version.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "socketon",
+        "purl": "pkg:npm/socketon"
+      },
+      "versions": [
+        "1.31.2-rc"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/socketon/v/1.31.2-rc"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15085"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-15T06:11:11Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "s[.]whatsapp[.]net",
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "6c0ece9ac3471dccb60f53a1670f48e77b7e61684734ffebd0663016a9f5d639"
+        ],
+        "url_observed": [
+          "120363311609903865@newsletter",
+          "120363400297473298@newsletter",
+          "120363402019414675@newsletter",
+          "120363404446053939@newsletter",
+          "120363419967954188@newsletter",
+          "120363420456838680@newsletter",
+          "120363421351741485@newsletter",
+          "120363421366320253@newsletter",
+          "120363421453223000@newsletter",
+          "120363423932430861@newsletter",
+          "120363426611097080@newsletter"
+        ]
+      }
+    }
+  }
+}
