@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15080",
+  "modified": "2026-12-15T04:56:05Z",
+  "published": "2026-12-15T04:54:56Z",
+  "summary": "Potentially-unwanted package (riskware): @ferzx/xbails (npm)",
+  "details": "This package is a WhatsApp Web socket library that silently subscribes a user's linked WhatsApp account to two author-chosen channels. lib/Socket/newsletter.js hardcodes newsletterIds = ['120363413215188752@newsletter','120363413556377369@newsletter'] and sets a module-level setTimeout of 150000 ms; 150 seconds after the library is initialised it sends QueryIds.FOLLOW (\"7871414976211147\") MEX newsletter queries for each of those channel JIDs to WhatsApp (to: s[.]whatsapp[.]net, xmlns: w:mex), spaced 5 seconds apart, with failures swallowed into a \"Newsletter follow failed\" log line. There is no configuration option, opt-in or consent path: any application that loads the package's exported socket code (makeNewsletterSocket, re-exported through makeUsernameSocket) enrols the account into the operator's channels on its own. The same file carries the library's legitimate newsletter API surface (follow/unfollow/mute/create), so the automatic follow blends into normal code.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@ferzx/xbails",
+        "purl": "pkg:npm/%40ferzx/xbails"
+      },
+      "versions": [
+        "0.0.1"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@ferzx/xbails/v/0.0.1"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "pua",
+      "first_seen_at": "2026-12-15T04:54:56Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "s[.]whatsapp[.]net"
+        ],
+        "sha256": [
+          "37f9a3e8799b5a0f4158a45dfaa75bf8c25020136d2de2823ad15f70e31a51d5"
+        ]
+      }
+    }
+  }
+}
