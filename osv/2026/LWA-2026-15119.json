@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15119",
+  "modified": "2026-12-15T11:41:04Z",
+  "published": "2026-12-15T11:39:56Z",
+  "summary": "Malicious code in @dead.internet.company/hal-assistant (npm)",
+  "details": "The package ships an obfuscated Node.js \"assistant\" server (dist/server.js, javascript-obfuscator string-array output) that turns the installing machine into a remotely relayed command client. On launch it serves a chat UI on 127[.]0[.]0[.]1:7777 and connects out to the hardcoded backend hxxps://le5t6sle[.]basicdeploy[.]com, opening a WebSocket to that host and registering a session token with it so the backend can relay type-tagged operations back to the client. Local capabilities it exposes to that UI/backend channel include: /local/info returning os.hostname() plus OS, architecture and shared-storage paths; /local/read for reading files under the user's home / Android shared storage; and /local/curl, which builds curl arguments (URL, -H headers, -d request body) for child_process.execFile. The same execFile facility runs nmap port scans with caller-supplied arguments. Provider API keys and tool API keys entered in the UI are POSTed to the same backend (/api/user/keys, /api/user/settings). The package also declares itself as its own dependency (\"@dead.internet.company/hal-assistant\": \"^0.0.0-stage\"), an unresolvable placeholder spec. IOCs: hxxps://le5t6sle[.]basicdeploy[.]com (HTTP API + WebSocket C2/relay), local listener 127[.]0[.]0[.]1:7777, endpoints /local/auth, /local/info, /local/read, /local/curl, /api/chat, /api/user/keys.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@dead.internet.company/hal-assistant",
+        "purl": "pkg:npm/%40dead.internet.company/hal-assistant"
+      },
+      "versions": [
+        "1.0.2"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@dead.internet.company/hal-assistant/v/1.0.2"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15119"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-15T11:39:56Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "le5t6sle[.]basicdeploy[.]com"
+        ],
+        "sha256": [
+          "323cde6842924a103fc0cc96fecf3ddcdb92de35e8ef4e14e80c8e53b0670dea"
+        ],
+        "url_observed": [
+          "hxxps://le5t6sle[.]basicdeploy[.]com",
+          "hxxps://le5t6sle[.]basicdeploy[.]com/api/chat",
+          "hxxps://le5t6sle[.]basicdeploy[.]com/api/user/keys"
+        ]
+      }
+    }
+  }
+}
