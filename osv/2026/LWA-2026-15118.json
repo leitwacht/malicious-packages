@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15118",
+  "aliases": [
+    "MAL-2026-18256"
+  ],
+  "modified": "2026-12-15T09:10:58Z",
+  "published": "2026-12-15T09:09:57Z",
+  "summary": "Malicious code in cordova-plugin-geofence-appit (npm)",
+  "details": "Cordova-plugin-geofence-appit is a combosquat of the cordova-plugin-geofence Cordova plugin (tsubik/cowbell original), shipping a re-published copy of that plugin's Android, iOS, wp8 and Windows sources under an \"-appit\" suffixed name. The 1.0.4 tarball contains the geofence plugin (package/plugin.xml, src/android/*.java, src/ios/*.swift, src/wp8/GeofencePlugin.cs) plus bundled Windows binaries src/windows/GeofenceComponent.winmd (PE, 15,872 bytes) and src/windows/libs/Newtonsoft.Json.dll. The plugin declares Android location/background-location, boot-completed and notification permissions and an iOS UIBackgroundModes remote-notification entry. An earlier version published under this same package name is recorded as malicious; the name should be treated as compromised. In 1.0.4 as shipped, package.json carries no install or lifecycle hooks (only test/pretest/posttest running cordova-paramedic and sed on plugin.xml), and the JavaScript in the tarball (www/geofence.js, src/windows/GeofenceProxy.js, tests/hooks/fix-swift-paramedic.js) performs no outbound network requests, reads no npm/GitHub/cloud credentials or.npmrc material, and reads only the FIX_PARAMEDIC and CORDOVA_VERSION environment variables; the earlier malicious payload is not present in this tarball. IOC: no C2 host, IP or callback URL exists in this version.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "cordova-plugin-geofence-appit",
+        "purl": "pkg:npm/cordova-plugin-geofence-appit"
+      },
+      "versions": [
+        "1.0.4"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/cordova-plugin-geofence-appit/v/1.0.4"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15118"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-15T09:09:57Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "github[.]com/appit-online/cordova-plugin-geofence-appit"
+        ],
+        "sha256": [
+          "2a22275187cf1cb88fc08e14984cc804925bbd3e3e2f9d9141efda9926c9ffcf"
+        ]
+      }
+    }
+  }
+}
