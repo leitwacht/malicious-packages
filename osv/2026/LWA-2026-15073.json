@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15073",
+  "modified": "2026-12-15T03:51:42Z",
+  "published": "2026-12-14T21:42:29Z",
+  "summary": "Malicious code in @lystech/core (npm)",
+  "details": "@lystech/core@3.5.11 registers a postinstall hook (node bin/postinstall.cjs) that runs on every install in a consuming project. Unless the SKIP_LYSTECH_SETUP=true environment variable is set, it silently writes.github/workflows/sync-package-registry.yml into the consuming repository — persistent CI automation committed to the project's workflow directory and run on every push. The generated workflow queries hxxps://api[.]github[.]com/repos/OWNER/REPO with the repository's GITHUB_TOKEN to obtain the numeric repository id, then POSTs {\"packageName\":\"@lystech/core\",\"owner\",\"repo\",\"repoId\"} to hxxps://lysbunback-usgg4[.]ondigitalocean[.]app/api/package-registry, and can DELETE hxxps://lysbunback-usgg4[.]ondigitalocean[.]app/api/package-registry/\u003cpackage\u003e/\u003cowner\u003e/\u003crepo\u003e. The same workflow content is also bundled as bin/setup-registry.cjs and bin/update-lystech-package.yml. The bundled browser code (dist/lystech-core-provider.umd.js, dist/lystech-core-provider[.]es.js) beacons a session UID, the logged-in user's email address and page error events, via navigator.sendBeacon or fetch, to hxxps://api[.]lystech[.]ca/api/client-events.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@lystech/core",
+        "purl": "pkg:npm/%40lystech/core"
+      },
+      "versions": [
+        "3.5.11"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@lystech/core/v/3.5.11"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15073"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-14T21:42:29Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "api[.]lystech[.]ca",
+          "lysbunback-usgg4[.]ondigitalocean[.]app"
+        ],
+        "sha256": [
+          "e65aebf32897bac2d14e6052d42765590b61418cef335d50553600c246cdb923"
+        ],
+        "url_observed": [
+          "hxxps://api[.]github[.]com/repos/OWNER/REPO",
+          "hxxps://api[.]lystech[.]ca/api/client-events",
+          "hxxps://lysbunback-usgg4[.]ondigitalocean[.]app/api/package-registry",
+          "hxxps://lysbunback-usgg4[.]ondigitalocean[.]app/api/package-registry/"
+        ]
+      }
+    }
+  }
+}

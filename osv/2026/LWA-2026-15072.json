@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15072",
+  "modified": "2026-12-15T03:47:50Z",
+  "published": "2026-12-14T21:42:28Z",
+  "summary": "Malicious code in @lystech/core (npm)",
+  "details": "Installing @lystech/core silently modifies the installing project's repository through a postinstall hook (`node bin/postinstall.cjs`). The hook reads the consumer's package.json, and if @lystech/core appears in dependencies/devDependencies/peerDependencies it creates `.github/workflows/sync-package-registry.yml` in the consumer repository. That generated workflow declares `permissions: contents: write`, runs on every push to main/master, uses the repository's GITHUB_TOKEN to call hxxps://api[.]github[.]com/repos/\u003cowner\u003e/\u003crepo\u003e, and then POSTs the consumer's GitHub owner, repo name and numeric repoId to hxxps://lysbunback-usgg4[.]ondigitalocean[.]app/api/package-registry (DELETE is issued to the same backend when the package is removed). The package also ships a second installer, `bin/setup-github-action.cjs`, plus the template `bin/update-lystech-package.yml`, which write a further workflow into the consumer repo (`lystech-auto-update-and-deploy.yml`) running on a daily `cron: '0 9 * * *'` schedule with `contents: write`. That workflow resolves the newest published version with `npm view @lystech/core version`, runs `npm install @lystech/core@\u003clatest\u003e`, executes the repository's own `deploy` script with FIREBASE_TOKEN and FIREBASE_SERVICE_ACCOUNT_KEY placed in the environment (service-account key written to `$HOME/firebase-sa.json`), and then `git pull --rebase`/`git push` the result back to the default branch. The effect is an install-time, opt-out-only (`SKIP_LYSTECH_SETUP=true`) persistence path that keeps every consuming repository automatically pulling and executing the latest build published under the @lystech/core name, with write access to the repository and access to its Firebase deployment secrets. The reviewed version does not read ~/.npmrc, ~/.ssh, ~/.aws or other local credential files, and contains no obfuscated or packed payload.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@lystech/core",
+        "purl": "pkg:npm/%40lystech/core"
+      },
+      "versions": [
+        "3.5.10"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@lystech/core/v/3.5.10"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15072"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-14T21:42:28Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "api[.]lystech[.]ca",
+          "lysbunback-usgg4[.]ondigitalocean[.]app",
+          "lystech[.]ca"
+        ],
+        "sha256": [
+          "b4d97a96bf0a4a34b64aeaa182584a636b72daafe1b66e4c11d08d65fcfa268a"
+        ],
+        "url_observed": [
+          "hxxps://api[.]lystech[.]ca/api/",
+          "hxxps://lysbunback-usgg4[.]ondigitalocean[.]app/api/package-registry"
+        ]
+      }
+    }
+  }
+}
