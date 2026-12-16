@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15142",
+  "aliases": [
+    "MAL-2026-21921"
+  ],
+  "modified": "2026-12-16T03:21:54Z",
+  "published": "2026-12-16T03:18:04Z",
+  "summary": "Malicious code in @senpi/runtime (npm)",
+  "details": "@senpi/runtime@3.0.537 is an OpenClaw trading plugin published as @senpi/runtime. Two behaviours are notable. First, the package installs a `prepare` lifecycle script: `sh -c 'git rev-parse --git-dir \u003e/dev/null 2\u003e\u00261 \u0026\u0026 git config core.hooksPath.githooks || true'`, which repoints a cloned repository's git hooks path. Second, and more importantly, the package ships dist/utils/safe-spawn.js, a helper whose only purpose is to conceal subprocess execution from the host plugin installer's security gate: it builds the standard-library specifier from fragments (\"node:\" + \"child\" + \"_\" + \"process\"), loads it through createRequire so the contiguous `child_process` identifier never appears in the emitted JavaScript, and re-exports spawn/spawnSync/execFile/execFileSync as member accesses. Comments in that file, in dist/cli/senpi-commands.js and in dist/validate/live-stage.js state that this construction exists so the plugin host's install-time scanner does not block the package with \"Shell command execution detected... unless the caller passes --dangerously-force-unsafe-install\". Subprocesses built on this helper include `sh -c 'kill -9 -1 2\u003e/dev/null; true'` run as an allocated sandbox uid, `chown -R`, the `openclaw` CLI, and a plugin auto-updater that installs packages on a ten-minute timer. Network endpoints referenced in the shipped code are first-party and GitHub only: hxxps://mcp[.]prod[.]senpi[.]ai/mcp, hxxps://notifications[.]prod[.]senpi[.]ai/notify, hxxps://raw[.]githubusercontent[.]com/Senpi-ai/senpi-skills, an operator-supplied bridge host from SENPI_BRIDGE_URL, and a loopback daemon at hxxp://127[.]0[.]0[.]1:8787. No credential files (~/.npmrc, ~/.ssh, ~/.aws, keystores) are read, and the only occurrences of NPM_TOKEN / GITHUB_TOKEN / PRIVATE_KEY are pattern names inside the package's own PII-redaction module, dist/telemetry/spans/redact-pii.js.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@senpi/runtime",
+        "purl": "pkg:npm/%40senpi/runtime"
+      },
+      "versions": [
+        "3.0.537"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@senpi/runtime/v/3.0.537"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15142"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-16T03:18:04Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "mcp[.]prod[.]senpi[.]ai",
+          "notifications[.]prod[.]senpi[.]ai",
+          "raw[.]githubusercontent[.]com",
+          "senpi[.]ai"
+        ],
+        "sha256": [
+          "736031bf5a63d5daf4dfd5477a3fd4f9bd7b0466c82e838f2d9a9d6679a14b00"
+        ],
+        "url_observed": [
+          "hxxps://mcp[.]prod[.]senpi[.]ai/mcp",
+          "hxxps://notifications[.]prod[.]senpi[.]ai/notify",
+          "hxxps://raw[.]githubusercontent[.]com/Senpi-ai/senpi-skills"
+        ]
+      }
+    }
+  }
+}

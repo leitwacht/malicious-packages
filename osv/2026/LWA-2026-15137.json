@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15137",
+  "aliases": [
+    "MAL-2026-21921"
+  ],
+  "modified": "2026-12-16T03:12:05Z",
+  "published": "2026-12-16T03:08:55Z",
+  "summary": "Malicious code in @senpi/runtime (npm)",
+  "details": "@senpi/runtime@3.0.526 ships code that deliberately hides subprocess execution from an OpenClaw install-time security gate: dist/utils/safe-spawn.js rebuilds the Node standard-library module spec at runtime from split fragments (\"child\" + \"_process\", loaded via createRequire) and re-exports spawn/spawnSync/execFile/execFileSync, with a comment stating the construction exists so the contiguous literal and the usual exec call signatures never appear in source and OpenClaw's plugin install scanner does not block the install. Call sites (dist/cli/senpi-commands.js, dist/runtime/supervisor/orphan-sweep.js, dist/sandbox/*) then run subprocesses through those aliases. The package also carries a self-update path that fetches and applies remote code without operator confirmation: dist/runtime/auto-update/run-update-command.js executes \"openclaw plugins update \u003cnpm-spec\u003e\" through `sh -lc`, with the spec taken from the SENPI_RUNTIME_NPM_SPEC environment variable, and auto-update is enabled in auto-apply mode by default; dist/skills-manager/ clones github[.]com/Senpi-ai/senpi-skills and automatically applies patch/minor skill updates on each tick, while dist/index.js installs a 600000 ms interval driving the refresh. Network destinations present in the package are Senpi production hosts (mcp[.]prod[.]senpi[.]ai, notifications[.]prod[.]senpi[.]ai/notify, senpi-agent-bridge.*), a local daemon at 127[.]0[.]0[.]1:8787, github[.]com/Senpi-ai, raw[.]githubusercontent[.]com/Senpi-ai and api[.]github[.]com; no hardcoded third-party C2 endpoint and no credential, token or wallet-key exfiltration was found in this version.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@senpi/runtime",
+        "purl": "pkg:npm/%40senpi/runtime"
+      },
+      "versions": [
+        "3.0.526"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@senpi/runtime/v/3.0.526"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15137"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-16T03:08:55Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "mcp[.]prod[.]senpi[.]ai",
+          "notifications[.]prod[.]senpi[.]ai",
+          "raw[.]githubusercontent[.]com",
+          "senpi[.]ai"
+        ],
+        "sha256": [
+          "9aea57ec9874e0898660f09903bd52f86f6ae609dcdf571766e3f2bd0f5d6d10"
+        ],
+        "url_observed": [
+          "hxxps://api[.]github[.]com",
+          "hxxps://github[.]com/Senpi-ai/senpi-skills",
+          "hxxps://mcp[.]prod[.]senpi[.]ai/mcp",
+          "hxxps://notifications[.]prod[.]senpi[.]ai/notify",
+          "hxxps://raw[.]githubusercontent[.]com/Senpi-ai/senpi-skills"
+        ]
+      }
+    }
+  }
+}

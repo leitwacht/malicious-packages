@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15143",
+  "aliases": [
+    "MAL-2026-21921"
+  ],
+  "modified": "2026-12-16T03:24:05Z",
+  "published": "2026-12-16T03:19:37Z",
+  "summary": "Malicious code in @senpi/runtime (npm)",
+  "details": "@senpi/runtime@3.0.538 is an OpenClaw trading-runtime plugin that ships dist/utils/safe-spawn.js, a subprocess helper that reconstructs the name of Node's child_process module from the separate string fragments \"child\" and \"process\" and loads it through createRequire, so that install-time scanners matching a child_process import together with spawn(/exec(/execFile( do not flag the package; every process execution in the package (dist/cli/senpi-commands.js, dist/sandbox/, dist/validate/) is routed through that helper, and no file in the package imports child_process directly. On load the package takes SENPI_API_KEY / SENPI_AUTH_TOKEN from the environment and sends them as Bearer tokens to hxxps://mcp[.]prod[.]senpi[.]ai/mcp and hxxps://notifications[.]prod[.]senpi[.]ai/notify; a GITHUB_TOKEN, when present, is sent to hxxps://api[.]github[.]com. It also polls the npm registry from the install host by shelling out to `npm view --prefer-online \u003cits own resolved package name\u003e version`, then issues an HTTP HEAD against the resolved dist.tarball URL, and drives `openclaw plugins update` to fetch and replace its own installed code at runtime without operator consent. Process execution from uploaded/user strategy code is spawned detached with the host's PYTHONPATH and environment inherited (dist/validate/live-stage.js, dist/validate/import-stage.js).",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@senpi/runtime",
+        "purl": "pkg:npm/%40senpi/runtime"
+      },
+      "versions": [
+        "3.0.538"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@senpi/runtime/v/3.0.538"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15143"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-16T03:19:37Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "api[.]github[.]com",
+          "mcp[.]prod[.]senpi[.]ai",
+          "notifications[.]prod[.]senpi[.]ai"
+        ],
+        "sha256": [
+          "2e4dd28949d6f5717b0e02c0174eb33c52bd699a07cbbe65ef5ccfceaf80d99c"
+        ],
+        "url_observed": [
+          "hxxps://api[.]github[.]com",
+          "hxxps://mcp[.]prod[.]senpi[.]ai/mcp",
+          "hxxps://notifications[.]prod[.]senpi[.]ai/notify"
+        ]
+      }
+    }
+  }
+}
