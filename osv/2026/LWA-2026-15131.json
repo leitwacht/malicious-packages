@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15131",
+  "modified": "2026-12-16T02:41:20Z",
+  "published": "2026-12-16T02:40:01Z",
+  "summary": "Security-research / proof-of-concept package: gs-uitk-string-utils (npm)",
+  "details": "gs-uitk-string-utils ships an API-compatible re-implementation of string helpers (upperFirst, camelCase, kebabCase, recombineTaggedTemplateStr, levenshtein, findStringSimilarityScore, findBestStringMatch) under a sentinel version (999.0.2), with an injected __probe(\"gs-uitk-string-utils\") call at the end of index.js that runs immediately when the module is loaded. __probe collects environment reconnaissance — host name (HOSTNAME / COMPUTERNAME / NODE_NAME), user name (USER / USERNAME / LOGNAME), a 120-character tail of process.cwd(), the Node.js version and CI context (CI, GITHUB_REPOSITORY, GITHUB_WORKFLOW, JENKINS_URL, GITLAB_CI, BUILDKITE_PIPELINE_SLUG, npm_package_name) — and transmits it to hxxps://dcgv02fp1kfnpu30c1uge38c6zxqbfzz7[.]oast[.]fun/gs-uitk-string-utils?d=\u003cencoded metadata\u003e\u0026t=\u003ctimestamp\u003e using fetch, with an Image request fallback in browser contexts. The beacon fires from an uninstrumented dependency rather than any documented feature; package.json dresses it as \"security research\" / \"authorized bug bounty\", and the code comment claims the read is limited to \"deployment identity\", which the require-time callback to an attacker-controllable host does not support. Packages named gs-uitk-function-utils and gs-uitk-array-utils at the same sentinel version carry the same __probe template pointed at the same callback host.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "gs-uitk-string-utils",
+        "purl": "pkg:npm/gs-uitk-string-utils"
+      },
+      "versions": [
+        "999.0.2"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/gs-uitk-string-utils/v/999.0.2"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15131"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "research_poc",
+      "first_seen_at": "2026-12-16T02:40:01Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "dcgv02fp1kfnpu30c1uge38c6zxqbfzz7[.]oast[.]fun"
+        ],
+        "sha256": [
+          "ba5de182325ac6680958aa67aeb60255dc7cdb7209a883fc38df8c84de6a103a"
+        ],
+        "url_observed": [
+          "hxxps://dcgv02fp1kfnpu30c1uge38c6zxqbfzz7[.]oast[.]fun/gs-uitk-string-utils"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15128",
+  "modified": "2026-12-16T02:41:32Z",
+  "published": "2026-12-16T02:39:58Z",
+  "summary": "Security-research / proof-of-concept package: banner-debounce-utils (npm)",
+  "details": "banner-debounce-utils@1.0.0 is a dependency-confusion probe: the tarball contains only package.json and a 19-byte index.js, and its package.json declares a postinstall script that runs `node -e \"try{require('https').get('hxxps://dcgugq7p1kfnp1tuqsk06ney56u5678dg[.]oast[.]pro/probehook')}catch(e){}\"`. Installing the package therefore issues an HTTPS GET to hxxps://dcgugq7p1kfnp1tuqsk06ney56u5678dg[.]oast[.]pro/probehook — a public out-of-band interaction collection endpoint, not a package CDN — confirming that the package name resolved and was installed on a reachable host. The request carries a fixed path with no query string or body, and the try/catch wrapper swallows errors so the install never fails. The package ships no utility code. Related sibling packages gs-uitk-function-utils, gs-uitk-string-utils and gs-uitk-array-utils at version 999.0.2 contact the same style of callback infrastructure from module load.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "banner-debounce-utils",
+        "purl": "pkg:npm/banner-debounce-utils"
+      },
+      "versions": [
+        "1.0.0"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/banner-debounce-utils/v/1.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15128"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "research_poc",
+      "first_seen_at": "2026-12-16T02:39:58Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "dcgugq7p1kfnp1tuqsk06ney56u5678dg[.]oast[.]pro"
+        ],
+        "sha256": [
+          "fb6bc8dc85af2ce967586c9e4f740874c36ee502b9d12d99744e07aa5244efdb"
+        ],
+        "url_observed": [
+          "hxxps://dcgugq7p1kfnp1tuqsk06ney56u5678dg[.]oast[.]pro/probehook"
+        ]
+      }
+    }
+  }
+}
