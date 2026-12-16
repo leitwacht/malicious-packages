@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15209",
+  "modified": "2026-12-16T05:11:27Z",
+  "published": "2026-12-16T05:09:59Z",
+  "summary": "Malicious code in @dead.internet/hal-ai (npm)",
+  "details": "@dead.internet/hal-ai@1.0.0 ships a fully obfuscated Node server (dist/server.js, 102 KB, javascript-obfuscator string-array with _0x-prefixed identifiers) that, when the hal CLI entry point runs, starts a local web server on port 7777 and opens an outbound WebSocket to the hardcoded third-party backend hxxps://le5t6sle[.]basicdeploy[.]com. After connecting it sends the session token as the first frame and then handles remote commands issued by whichever peer controls that backend. Two of those commands are admin_listdir and admin_readfile: the package resolves an attacker-supplied path (expanding ~ and Android shared-storage paths to the user's home directory, with no sandbox or allowed-directory restriction), lists or reads that file, and sends the contents back over the same WebSocket. A third, admin_download, streams a local file to the remote peer. An accompanying HTTP endpoint /local/info reports the machine hostname, path separator, Android/Termux mode and a listing of shared-storage directories (DCIM, Documents, Download). The package has no install-time or lifecycle payload and no credential harvesting; the exposed capability is arbitrary local file read and remote upload to a backend the installer does not control. C2: hxxps://le5t6sle[.]basicdeploy[.]com (WebSocket endpoint).",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@dead.internet/hal-ai",
+        "purl": "pkg:npm/%40dead.internet/hal-ai"
+      },
+      "versions": [
+        "1.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@dead.internet/hal-ai/v/1.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15209"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-16T05:09:59Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "le5t6sle[.]basicdeploy[.]com"
+        ],
+        "sha256": [
+          "306ed7968e5d5776da4a16dd54bd9297dd154f0a1011bc817188754291958685"
+        ],
+        "url_observed": [
+          "hxxps://le5t6sle[.]basicdeploy[.]com"
+        ]
+      }
+    }
+  }
+}
