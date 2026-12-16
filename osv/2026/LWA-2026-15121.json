@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15121",
+  "aliases": [
+    "MAL-2026-21917"
+  ],
+  "modified": "2026-12-16T01:40:42Z",
+  "published": "2026-12-16T01:40:01Z",
+  "summary": "Potentially-unwanted package (riskware): betspace-core-ui (npm)",
+  "details": "This package is a dependency-confusion sentinel: a scoped package published at a high-magnitude sentinel version (9.9.9) whose tarball is only a few hundred bytes. Its package.json declares a preinstall hook, `node -e \"require('dns').lookup('w127-betspace-core-ui-2298.dcfbgpu92p3q84h3sdm089uqmgf6gf9ae.oast.pro', function(){})\"`, which resolves an attacker-chosen name under the oast.pro interaction service at install time, confirming via DNS that the package was installed in a victim build. index.js is a 43-byte no-op (`module.exports = {`}) and README.md describes it as a \"No-op compatibility layer\". No credential, token, environment-variable or file-content access is present; the install-time DNS callback is the only action taken. IOC: w127-betspace-core-ui-2298.dcfbgpu92p3q84h3sdm089uqmgf6gf9ae.oast.pro (oast.pro).",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "betspace-core-ui",
+        "purl": "pkg:npm/betspace-core-ui"
+      },
+      "versions": [
+        "9.9.9"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/betspace-core-ui/v/9.9.9"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "pua",
+      "first_seen_at": "2026-12-16T01:40:01Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "oast[.]pro",
+          "w127-betspace-core-ui-2298[.]dcfbgpu92p3q84h3sdm089uqmgf6gf9ae[.]oast[.]pro"
+        ],
+        "sha256": [
+          "16ffb7d66e9b7a5020aa8e53f0d0eafb4acf212989ed3054fb1f31ed448bc6c3"
+        ]
+      }
+    }
+  }
+}

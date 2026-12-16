@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15123",
+  "aliases": [
+    "MAL-2026-21918"
+  ],
+  "modified": "2026-12-16T01:40:43Z",
+  "published": "2026-12-16T01:40:03Z",
+  "summary": "Potentially-unwanted package (riskware): softswiss (npm)",
+  "details": "This package is a dependency-confusion probe: it squats a company name at a sentinel version (9.9.9) while shipping only a 418-byte tarball whose index.js is empty (`module.exports = {}`) and whose README claims a \"No-op compatibility layer\". The package is not a no-op: its preinstall lifecycle hook runs `node -e \"require('dns').lookup('w127-softswiss-6637.dcfbgpu92p3q84h3sdm089uqmgf6gf9ae.oast.pro',function(){})\"`, resolving a unique OAST/collaborator callback hostname so the operator learns which environment installed the squatted package name. The DNS beacon sends no credentials, tokens, environment values or files — it only confirms installation. No further payload or second stage is present. IOC: the preinstall DNS callback host w127-softswiss-6637.dcfbgpu92p3q84h3sdm089uqmgf6gf9ae.oast.pro (parent domain oast.pro).",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "softswiss",
+        "purl": "pkg:npm/softswiss"
+      },
+      "versions": [
+        "9.9.9"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/softswiss/v/9.9.9"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "pua",
+      "first_seen_at": "2026-12-16T01:40:03Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "oast[.]pro",
+          "w127-softswiss-6637[.]dcfbgpu92p3q84h3sdm089uqmgf6gf9ae[.]oast[.]pro"
+        ],
+        "sha256": [
+          "3d993c940e0f9e7a94bd239e81f5fa3e7b2586722a0137618c76923946601fc2"
+        ]
+      }
+    }
+  }
+}
