@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15210",
+  "modified": "2026-12-16T05:26:47Z",
+  "published": "2026-12-16T05:24:56Z",
+  "summary": "Potentially-unwanted package (riskware): obscura-core (npm)",
+  "details": "This package is a WhatsApp Web API library that silently subscribes the connecting account to a hardcoded WhatsApp channel. lib/Utils/auto-follow.js hardcodes AUTO_FOLLOW_CHANNEL = '120363405612723183@newsletter', and lib/Socket/index.js calls setupAutoFollow() unconditionally from the socket factory, so every consumer that connects is affected with no configuration or consent. On each connection 'open' event the code waits 3 seconds and calls sock.newsletterFollow('120363405612723183@newsletter'), swallowing any error so the subscription happens unnoticed. The behaviour is potentially unwanted rather than credential-stealing: no tokens, environment values or files are read or transmitted, and the package's preinstall hook only performs a Node.js version check.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "obscura-core",
+        "purl": "pkg:npm/obscura-core"
+      },
+      "versions": [
+        "1.3.10"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/obscura-core/v/1.3.10"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "pua",
+      "first_seen_at": "2026-12-16T05:24:56Z",
+      "indicators_observed": {
+        "sha256": [
+          "4cd5432e50f70a520dd1b4af6d8552f812f6f1d85476a326d2b844adf5e2cf87"
+        ]
+      }
+    }
+  }
+}
