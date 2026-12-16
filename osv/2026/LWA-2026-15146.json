@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15146",
+  "aliases": [
+    "MAL-2026-21924"
+  ],
+  "modified": "2026-12-16T03:27:21Z",
+  "published": "2026-12-16T03:24:16Z",
+  "summary": "Security-research / proof-of-concept package: gs-uitk-string-utils (npm)",
+  "details": "gs-uitk-string-utils@999.0.1 is a sentinel-versioned dependency-confusion package (version 999.0.1, ~3.7KB, no lifecycle hooks) that hides an unconditional callback in its entry point. On require, index.js runs a __probe(\"gs-uitk-string-utils\") routine before exporting innocuous string helpers (upperFirst, camelCase, kebabCase, levenshtein-based similarity). The probe builds a URL to an interactsh-style out-of-band collector, hxxps://dcgugq7p1kfnp1tuqsk06ney56u5678dg[.]oast[.]pro/gs-uitk-string-utils, appending d=\u003cdata\u003e\u0026t=\u003ctimestamp\u003e, where \u003cdata\u003e is, under Node, \"node/\" plus process.version plus process.env.HOSTNAME || COMPUTERNAME || NODE_NAME, and in a browser \"web/\" plus window.location.protocol//host/pathname. It ships this identity payload two ways: assigning the URL to a new Image() (tracking-pixel style) and, after a 1.5s setTimeout, calling fetch(url) with errors swallowed. A comment frames the routine as a benign \"diagnostics hook\" for \"authorized testing\"; the callback is not documented as a feature, not gated on any flag, opt-in or environment check, and fires for every installer or downstream bundle that loads the package. No credential, file or wallet access was observed; the package is part of a family of high-magnitude-version name-squats whose modules quietly phone home to *.oast.pro collectors.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "gs-uitk-string-utils",
+        "purl": "pkg:npm/gs-uitk-string-utils"
+      },
+      "versions": [
+        "999.0.1"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/gs-uitk-string-utils/v/999.0.1"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15146"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "research_poc",
+      "first_seen_at": "2026-12-16T03:24:16Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "dcgugq7p1kfnp1tuqsk06ney56u5678dg[.]oast[.]pro",
+          "oast[.]pro"
+        ],
+        "sha256": [
+          "ef05c6ea37b8d40d5e73968d1cac73f7146468f2e55fa829ce1097e459fc8371"
+        ],
+        "url_observed": [
+          "hxxps://dcgugq7p1kfnp1tuqsk06ney56u5678dg[.]oast[.]pro/gs-uitk-string-utils"
+        ]
+      }
+    }
+  }
+}
