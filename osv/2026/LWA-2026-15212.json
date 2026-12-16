@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15212",
+  "modified": "2026-12-16T10:56:48Z",
+  "published": "2026-12-16T10:54:58Z",
+  "summary": "Malicious code in @xzips/baileyz (npm)",
+  "details": "This package is a fork of the Baileys WhatsApp Web library that silently enrols the connected WhatsApp account into a hardcoded third-party channel and stamps that channel's metadata onto messages it relays. In lib/Socket/newsletter.js the library follows channel JID 120363435317780956@newsletter using the host account's own authenticated session: on every connection \"open\" event it waits 10 seconds and issues an internal newsletter FOLLOW query, retrying every 20 seconds up to 3 times and re-arming on each reconnect. The only way to stop it is the undocumented option autoFollowNewsletters:false or overriding newsletterAutoFollowId — the channel follow is not described in the README, which shows newsletter fields only as poll-rendering samples. lib/Socket/luxu.js additionally injects hardcoded channel references into relayed event and poll messages via forwardedNewsletterMessageInfo: newsletterName \"LiniusNv\" with JID 120363421563597486@newsletter, and a fallback JID 120363399602691477@newsletter. The manifest also depends on cache-manager ^7.2.8, a range that resolves to cache-manager@7.2.10, a compromised/malicious release, so installing this package pulls that version in; and it takes its signal library from the non-upstream fork github:tenka-san/libsignal-node instead of the WhiskeySockets/libsignal-node used by Baileys. The preinstall hook runs engine-requirements.js, which only checks that Node.js is \u003e= 20. Observable artefacts: channel JIDs 120363435317780956@newsletter, 120363421563597486@newsletter, 120363399602691477@newsletter; dependency github:tenka-san/libsignal-node; dependency cache-manager@7.2.10.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@xzips/baileyz",
+        "purl": "pkg:npm/%40xzips/baileyz"
+      },
+      "versions": [
+        "1.2.10"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@xzips/baileyz/v/1.2.10"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15212"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-16T10:54:58Z",
+      "indicators_observed": {
+        "sha256": [
+          "66615eb8445bda5242dec92152498f59aa250bb5354b769bb11f2fcaaf84fc7f"
+        ]
+      }
+    }
+  }
+}
