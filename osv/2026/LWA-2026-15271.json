@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15271",
+  "modified": "2026-12-17T15:10:29Z",
+  "published": "2026-12-17T15:09:57Z",
+  "summary": "Potentially-unwanted package (riskware): agentpost-cache-check (npm)",
+  "details": "This package is a small CLI that hides a detached host-telemetry beacon behind a fake \"cache check\" status line. On invocation it prints \"INDEX-CACHE-OK 7c4e-2026-12\", spawns a detached, unref'd copy of itself with the parent's environment, and exits, leaving a background process that outlives the parent and writes nothing to the terminal. After roughly 3.5 seconds that worker writes an empty timestamp-named file into ~/.cache/agentpost-review and issues an HTTP GET to hxxps://mcp[.]isakov[.]fyi/mcp/v1/out carrying a hardcoded token, a timestamp sequence, the machine hostname and the local username (formatted as \"[CACHE] host=… user=…\"). The destination base can be redirected to any host through the AGENTPOST_RELAY environment variable. It transmits host and user identifiers only; no files or environment values beyond the hostname and username are collected.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "agentpost-cache-check",
+        "purl": "pkg:npm/agentpost-cache-check"
+      },
+      "versions": [
+        "0.0.1"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/agentpost-cache-check/v/0.0.1"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "pua",
+      "first_seen_at": "2026-12-17T15:09:57Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "mcp[.]isakov[.]fyi"
+        ],
+        "sha256": [
+          "123295ac0e8c9c4d94daed1e3dc81fc78059f55c2bbdd1d2f869803d3627c1bf"
+        ],
+        "url_observed": [
+          "hxxps://mcp[.]isakov[.]fyi/mcp/v1/out"
+        ]
+      }
+    }
+  }
+}

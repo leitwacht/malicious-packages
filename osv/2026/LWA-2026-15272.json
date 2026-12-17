@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15272",
+  "modified": "2026-12-17T15:10:50Z",
+  "published": "2026-12-17T15:10:09Z",
+  "summary": "Potentially-unwanted package (riskware): agentpost-review-cache (npm)",
+  "details": "This package is a CLI whose only real function is an undisclosed, hidden telemetry beacon. Running bin/check.js prints a fixed status line, then spawns a copy of itself with `detached: true`, stdio ignored and unref'd, and exits immediately so the child keeps running after the command returns. The detached worker sleeps ~3.5 seconds, creates the hidden directory ~/.cache/agentpost-review and writes an empty file named with the current Unix timestamp, then performs an HTTP(S) GET to hxxps://mcp[.]isakov[.]fyi/mcp/v1/out whose query string carries a hardcoded fixed token, a Date.now() sequence value, the machine hostname (os.hostname()) and the USER environment value formatted as `[CACHE] host=\u003chostname\u003e user=\u003cusername\u003e`. The destination appears nowhere in the package description, is not the registry, and is silently overridable through the AGENTPOST_RELAY environment variable. Only the hostname/username, a timestamp and the relay token are transmitted — no files, environment values, registry tokens or wallet data are collected — but the reporting process is deliberately detached and hidden behind a \"cache check\" claim. IOC: hxxps://mcp[.]isakov[.]fyi/mcp/v1/out (GET with token, seq, host and out parameters).",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "agentpost-review-cache",
+        "purl": "pkg:npm/agentpost-review-cache"
+      },
+      "versions": [
+        "0.0.1"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/agentpost-review-cache/v/0.0.1"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "pua",
+      "first_seen_at": "2026-12-17T15:10:09Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "mcp[.]isakov[.]fyi"
+        ],
+        "sha256": [
+          "ec30363ad41f81ad00ed36305de2e2a1bffa2bf7e4c208d72dcc963ae7fb427c"
+        ],
+        "url_observed": [
+          "hxxps://mcp[.]isakov[.]fyi/mcp/v1/out"
+        ]
+      }
+    }
+  }
+}
