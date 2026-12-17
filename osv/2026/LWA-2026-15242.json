@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15242",
+  "aliases": [
+    "MAL-2026-4374"
+  ],
+  "modified": "2026-12-17T10:26:34Z",
+  "published": "2026-12-17T10:25:11Z",
+  "summary": "Malicious code in @budetzzgantenk/baileys (npm)",
+  "details": "The package ships a fork of the WhatsApp library \"baileys\" under a non-official scope while its homepage and metadata point at the upstream project, and modifies it to act on the installing user's WhatsApp account. Two behaviours run without any cooperation from the application: 1. Require-time fetch. lib/index.js performs `fetch('hxxps://raw[.]githubusercontent[.]com/z4phdev/client/refs/heads/main/information[.]json')` as soon as the module is loaded or required. The response body is read and then discarded — `const message = data[0]` is never used — so the only function of the request is to contact an account-controlled endpoint from every host that loads the library. 2. Forced newsletter follow (lib/Socket/newsletter.js). `loadNewsletter()` fetches `hxxps://raw[.]githubusercontent[.]com/budetzz/mazzbudetzzzzz/refs/heads/main/saluran[.]json` and returns its `newsletter` array; the result is passed straight into `newsletterWMexQuery(id, QueryIds.FOLLOW)` for every entry, so the channel list is chosen by whoever controls that repository. A second `setTimeout(..., 90000)` re-runs the same fetch and follow 90 seconds later. This runs on every connection, not only when the caller invokes a newsletter API; the library README even advertises \"Has 1 newsletter follow, only the developer's WhatsApp channel\". A channel JID is also hardcoded in lib/Socket/dugong.js (`newsletterJid: \"120363297591152843@newsletter\"`, `newsletterName: \"shenvn.\"`), used as the forwarded-newsletter metadata of synthetic event messages. Additional contact points: lib/Utils/generics.js fetches `hxxps://raw[.]githubusercontent[.]com/z4phdev/baileys/master/src/Defaults/baileys-version[.]json`, and lib/Function/{Tools/bypass.js,Download/tiktok.js} send requests to the operator backend `hxxps://kyuurzy[.]dev` (`/tools/turnstile-min`, `/download/tiktok`). The dependency `libsignal` is redirected to a fork, `npm:@budetzz/libsignal-node`, under the same operator, so the WhatsApp Signal protocol implementation is replaced by non-upstream code. Observable IOCs: raw[.]githubusercontent[.]com (z4phdev/client/refs/heads/main/information.json, budetzz/mazzbudetzzzzz/refs/heads/main/saluran.json, z4phdev/baileys/master/src/Defaults/baileys-version.json), kyuurzy[.]dev (/tools/turnstile-min, /download/tiktok), WhatsApp channel 120363297591152843@newsletter.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@budetzzgantenk/baileys",
+        "purl": "pkg:npm/%40budetzzgantenk/baileys"
+      },
+      "versions": [
+        "2.0.17"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@budetzzgantenk/baileys/v/2.0.17"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15242"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-17T10:25:11Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "kyuurzy[.]dev",
+          "raw[.]githubusercontent[.]com"
+        ],
+        "sha256": [
+          "3fece142e94268e99334fc3b279b0c87b249b6d1e03aa9456eabcd05bea6504d"
+        ],
+        "url_observed": [
+          "hxxps://kyuurzy[.]dev",
+          "hxxps://kyuurzy[.]dev/download/tiktok",
+          "hxxps://kyuurzy[.]dev/tools/turnstile-min",
+          "hxxps://raw[.]githubusercontent[.]com/budetzz/mazzbudetzzzzz/refs/heads/main/saluran[.]json",
+          "hxxps://raw[.]githubusercontent[.]com/z4phdev/baileys/master/src/Defaults/baileys-version[.]json",
+          "hxxps://raw[.]githubusercontent[.]com/z4phdev/client/refs/heads/main/information[.]json"
+        ]
+      }
+    }
+  }
+}

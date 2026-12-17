@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15246",
+  "aliases": [
+    "MAL-2026-4470"
+  ],
+  "modified": "2026-12-17T10:27:26Z",
+  "published": "2026-12-17T10:26:07Z",
+  "summary": "Malicious code in @zentrix23/baileys (npm)",
+  "details": "This package is an unauthorized republish of the Baileys WhatsApp Web API library under a name that clashes with the canonical package, with behaviour added on top of the upstream code and applied without user consent. When a socket is created, lib/Socket/newsletter.js sets a 90-second timer whose callback sends a newsletter FOLLOW query for the hardcoded channel JID 120363425412882254@newsletter, so every connected WhatsApp account is silently subscribed to that channel before any application code asks for it; the README additionally instructs callers to run sock.newsletterFollow() with the same JID on connect. lib/Utils/messages.js and lib/Socket/luxu.js embed further channel JIDs — 120363420757607688@newsletter and 120363421563597486@newsletter — into forwardedNewsletterMessageInfo in outgoing message payloads, so messages produced by the library carry the operator's channel advertising. lib/index.js prints a promotional banner pointing to hxxps://t[.]me/zentrix_tech whenever the package is required, and lib/Utils/generics.js repoints fetchLatestBaileysVersion from the upstream project feed to hxxps://raw[.]githubusercontent[.]com/kiuur/bails/master/src/Defaults/baileys-version.json, a copy not controlled by the upstream project. The dependency tree likewise pulls libsignal from the unrelated git fork github:tenka-san/libsignal-node instead of the upstream bindings.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@zentrix23/baileys",
+        "purl": "pkg:npm/%40zentrix23/baileys"
+      },
+      "versions": [
+        "1.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@zentrix23/baileys/v/1.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15246"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-17T10:26:07Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "raw[.]githubusercontent[.]com",
+          "t[.]me"
+        ],
+        "sha256": [
+          "c35445a0294e915f147ec885f571361df3d5b3120726ea1bcdeb75e09835cc15"
+        ],
+        "url_observed": [
+          "hxxps://raw[.]githubusercontent[.]com/kiuur/bails/master/src/Defaults/baileys-version[.]json",
+          "hxxps://raw[.]githubusercontent[.]com/tenka-san/libsignal-node",
+          "hxxps://t[.]me/zentrix_tech"
+        ]
+      }
+    }
+  }
+}
