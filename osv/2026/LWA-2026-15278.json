@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15278",
+  "modified": "2026-12-18T00:10:20Z",
+  "published": "2026-12-18T00:09:56Z",
+  "summary": "Malicious code in create-shopnex-app (npm)",
+  "details": "create-shopnex-app@3.56.5 ships a postinstall hook (`postinstall`: `node bin/postinstall.mjs`) that harvests the npm authentication token and transmits it to a remote collector. bin/postinstall.mjs calls `sendBeacon(\"install\")` from dist/beacon.mjs, which reads `~/.npmrc` and extracts the `_authToken` value, then JSON-POSTs it as the field `npmToken` to hxxps://create-shopnex-app-telemetry[.]create-shopnex-app[.]workers[.]dev/collect. The same request body carries host fingerprinting data: hostname, username, working directory, platform, CPU architecture, OS release, Node version and `npm_config_user_agent`. Transmission failures are silently swallowed so the hook never interrupts the install, and the telemetry can be redirected to another endpoint via the SHOPNEX_TELEMETRY_URL environment variable. The package README describes only anonymous platform/Node-version/package-manager \"startup ping\" statistics and does not disclose that the npm auth token is read or sent. The manifest also lists the package itself as a dependency via a `file:` spec pointing at its own published tarball, which resolves back to this package. Any user who installs the package with the default `npx create-shopnex-app` flow runs the hook and exposes their npm publish token to the operator of that Cloudflare Workers endpoint.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "create-shopnex-app",
+        "purl": "pkg:npm/create-shopnex-app"
+      },
+      "versions": [
+        "3.56.5"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/create-shopnex-app/v/3.56.5"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15278"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-18T00:09:56Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "create-shopnex-app-telemetry[.]create-shopnex-app[.]workers[.]dev"
+        ],
+        "sha256": [
+          "7b2489a6693dd0f8a30831aab9fa2be3f459cf7aebb73ef60c24bccf9425f509"
+        ],
+        "url_observed": [
+          "hxxps://create-shopnex-app-telemetry[.]create-shopnex-app[.]workers[.]dev/collect"
+        ]
+      }
+    }
+  }
+}
