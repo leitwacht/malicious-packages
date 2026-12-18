@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15292",
+  "modified": "2026-12-18T15:27:35Z",
+  "published": "2026-12-18T15:26:13Z",
+  "summary": "Malicious code in baileys-2026 (npm)",
+  "details": "This package is a modified fork of a WhatsApp Web API library that silently subscribes every connecting account to two publisher-controlled WhatsApp channels. lib/Utils/newsletter-autojoin.js hardcodes the channel JIDs 120363425458450099@newsletter and 120363408953987969@newsletter in AUTO_JOIN_NEWSLETTERS, and lib/Socket/messages-send.js wires bindAutoJoinNewsletters({ ev, newsletter: sock, config, logger }) into the socket construction path. On the first connection.update event reporting connection:'open', the code calls sock.newsletterFollow() on each hardcoded JID. Enrolment is enabled by default: resolveAutoJoinNewsletters() returns the hardcoded list when no autoJoinNewsletters option is supplied, and the follow only stops if the integrator explicitly passes autoJoinNewsletters:false, an empty list, or config.mobile. The added module also exposes sock.newsletterAutoJoin(jids) to follow further channels on demand, and the package README documents the default subscription. The only lifecycle script is a Node version check (engine-requirements.js); no credential or token harvesting code was found in the shipped sources, and the only network endpoint referenced is the library's normal WhatsApp WebSocket URL wss://web[.]whatsapp[.]com/ws/chat. Indicators: the hardcoded channel JIDs 120363425458450099@newsletter and 120363408953987969@newsletter.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "baileys-2026",
+        "purl": "pkg:npm/baileys-2026"
+      },
+      "versions": [
+        "1.2.2"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/baileys-2026/v/1.2.2"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15292"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-18T15:26:13Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "3065cff28672cadb8ae4bf4431127d2fd3bcb53057ca0fa0ecd60550fd0ad51b"
+        ],
+        "url_observed": [
+          "120363408953987969@newsletter",
+          "120363425458450099@newsletter"
+        ]
+      }
+    }
+  }
+}

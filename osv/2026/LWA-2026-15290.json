@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15290",
+  "modified": "2026-12-18T15:26:37Z",
+  "published": "2026-12-18T15:24:59Z",
+  "summary": "Potentially-unwanted package (riskware): baileys-2026 (npm)",
+  "details": "This package ships a WhatsApp \"newsletter\" (channel) auto-follow routine in lib/Utils/newsletter-autojoin.js. It hardcodes two channel JIDs — 120363425458450099@newsletter and 120363408953987969@newsletter — and exports helpers (AUTO_JOIN_NEWSLETTERS, autoJoinNewsletters, bindAutoJoinNewsletters) that call the socket's newsletterFollow() for each of them on the first connection.update event with connection:'open', i.e. they subscribe the signed-in WhatsApp account to those two channels. The package's README and its SocketConfig typings present this as enabled by default with makeWASocket(), with autoJoinNewsletters:false / [] as the only opt-out; in the shipped build the helper is reachable through lib/Utils/index.js but is not itself invoked by the socket factory. The behaviour mutates the account's subscription state for channel promotion. The package's only other network destinations are the legitimate WhatsApp endpoints (wss://web[.]whatsapp[.]com/ws/chat and WhatsApp media hosts), and the preinstall hook (engine-requirements.js) only checks for Node.js 20+.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "baileys-2026",
+        "purl": "pkg:npm/baileys-2026"
+      },
+      "versions": [
+        "1.2.0"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/baileys-2026/v/1.2.0"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "pua",
+      "first_seen_at": "2026-12-18T15:24:59Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "bcf2aa8e51bf0ce34c336755a0237259ae891e4d3b3375ec042c4cec915f21c9"
+        ]
+      }
+    }
+  }
+}

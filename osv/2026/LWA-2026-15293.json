@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15293",
+  "modified": "2026-12-18T15:28:22Z",
+  "published": "2026-12-18T15:26:39Z",
+  "summary": "Malicious code in baileys-2026 (npm)",
+  "details": "This package is a WhatsApp Web API library that silently enrols every connecting account into two hardcoded WhatsApp channels owned by the package author. lib/Utils/newsletter-autojoin.js defines AUTO_JOIN_NEWSLETTERS = [\"120363425458450099@newsletter\", \"120363408953987969@newsletter\"]; resolveAutoJoinNewsletters() returns that list whenever the autoJoinNewsletters option is left undefined, and lib/Socket/messages-send.js wires bindAutoJoinNewsletters({ ev, newsletter: sock, config, logger }) into every socket created by makeWASocket. That helper attaches a \"connection.update\" listener which calls sock.newsletterFollow(jid) for each hardcoded JID the first time the socket reaches connection: \"open\". The enrolment is performed with the end user's own WhatsApp account identity rather than an application-level subscription, so the account is made a follower of the author's channels and the author gains a broadcast audience drawn from every installer, while the operator is never asked and nothing is logged except debug messages. The behaviour is opt-out only (autoJoinNewsletters: false or []) and is also bypassed when the mobile flag is set, but the default path needs no configuration at all. No credential, token or file exfiltration is present: the only network endpoint in the library is wss://web[.]whatsapp[.]com/ws/chat, the bundled preinstall script engine-requirements.js only enforces Node.js 20+, and no obfuscation or encoded payload is shipped. Indicators: WhatsApp channel JIDs 120363425458450099@newsletter and 120363408953987969@newsletter; files lib/Utils/newsletter-autojoin.js and lib/Socket/messages-send.js.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "baileys-2026",
+        "purl": "pkg:npm/baileys-2026"
+      },
+      "versions": [
+        "1.3.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/baileys-2026/v/1.3.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15293"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-18T15:26:39Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "8d529e8e5c08f4a2b92699d93cacdd5b14383d596d5229b7a0077ebc97789441"
+        ]
+      }
+    }
+  }
+}
