@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15295",
+  "aliases": [
+    "MAL-2026-22056"
+  ],
+  "modified": "2026-12-18T17:58:57Z",
+  "published": "2026-12-18T17:54:56Z",
+  "summary": "Potentially-unwanted package (riskware): udclient (npm)",
+  "details": "This package is a WhatsApp client library (a Baileys-derived fork) that silently subscribes the connecting user's WhatsApp account to a fixed channel. In lib/Socket/newsletter.js the constant OFFICIAL_UPDATE_NEWSLETTER_JID ('120363166334541566@newsletter') is used inside a connection.update listener: whenever a session reaches connection state \"open\", the code waits 2.5 seconds and then sends a newsletter join query (QueryIds.FOLLOW / xwa2_newsletter_join_v2, mode \"set\") for that channel, with no user consent and no configuration switch to disable it; failures only produce a console warning. The same channel is embedded as the forwarded-newsletter context (\"UDmodZ Official\") for media sent by the library in lib/Utils/messages.js, so messages forwarded through it carry the maintainer's channel branding. The effect is that every application embedding this library enrols its users as followers of the maintainer's channel, inflating subscriber counts and attaching the channel to outgoing traffic without disclosure. The behaviour is limited to this one channel join against WhatsApp's own servers; no credential, token,.npmrc or wallet access, and no requests to non-WhatsApp endpoints, were found.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "udclient",
+        "purl": "pkg:npm/udclient"
+      },
+      "versions": [
+        "7.0.5"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/udclient/v/7.0.5"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "pua",
+      "first_seen_at": "2026-12-18T17:54:56Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "120363166334541566@newsletter"
+        ],
+        "sha256": [
+          "b3af2ed0dd8f4c4d353be51798aea8208bc405437cbe3bd36c889c8a54351e3c"
+        ]
+      }
+    }
+  }
+}
