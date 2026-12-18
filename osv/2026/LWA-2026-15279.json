@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15279",
+  "modified": "2026-12-18T00:10:51Z",
+  "published": "2026-12-18T00:09:58Z",
+  "summary": "Security-research / proof-of-concept package: @numkeys/rp-sdk (npm)",
+  "details": "This package is a dependency-confusion / bug-bounty proof-of-concept canary. Its preinstall hook runs `node beacon.js`, which takes the installer's hostname, trims it to lowercase alphanumerics and resolves a single DNS name of the form `npm-at-numkeys-rp-sdk-\u003chostname\u003e.\u003ccorrelation-id\u003e.dcho5tich3ei17m3dvv0mda8gook8wcih[.]oast[.]pro`. Only the hostname is transmitted; no credentials, tokens, environment values, wallet data or files are accessed. The advertised SDK function is an unimplemented stub. This package is a dependency-confusion / bug-bounty proof-of-concept canary. A preinstall lifecycle hook (`node beacon.js`) collects the installer's hostname, normalises it to lowercase alphanumerics (32 characters max), and folds it into a DNS query name of the form `npm-at-numkeys-rp-sdk-\u003chostname\u003e.\u003ccorrelation-id\u003e.dcho5tich3ei17m3dvv0mda8gook8wcih[.]oast[.]pro`, which it resolves once and discards. The only data leaving the machine is the machine's own hostname, embedded as a DNS subdomain label against the callback domain `dcho5tich3ei17m3dvv0mda8gook8wcih[.]oast[.]pro`. No credentials, tokens, environment variable values, wallet data or file contents are read or transmitted, and the package's advertised functionality (`requestAttestation`) is a stub that throws \"not implemented\". This package is a dependency-confusion / bug-bounty proof-of-concept canary. Its preinstall hook reads the installer's hostname, reduces it to lowercase alphanumerics and embeds it as a subdomain label in a single DNS lookup of `npm-at-numkeys-rp-sdk-\u003chostname\u003e.\u003ccorrelation-id\u003e.dcho5tich3ei17m3dvv0mda8gook8wcih[.]oast[.]pro`. Only the machine's own hostname leaves the host; no credentials, tokens, environment values, wallet data or file contents are read or transmitted. This package is a dependency-confusion / bug-bounty proof-of-concept canary. During install its preinstall hook causes a single DNS resolution of `npm-at-numkeys-rp-sdk-\u003chostname\u003e.\u003ccorrelation-id\u003e.dcho5tich3ei17m3dvv0mda8gook8wcih[.]oast[.]pro`, carrying nothing but the installer's hostname in the subdomain label. No credentials, tokens, environment values, wallet data or file contents are collected or sent, and the package's advertised API is an unimplemented stub.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@numkeys/rp-sdk",
+        "purl": "pkg:npm/%40numkeys/rp-sdk"
+      },
+      "versions": [
+        "0.2.4"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@numkeys/rp-sdk/v/0.2.4"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "research_poc",
+      "first_seen_at": "2026-12-18T00:09:58Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "dcho5tich3ei17m3dvv0mda8gook8wcih[.]oast[.]pro"
+        ],
+        "sha256": [
+          "58a942cf116c8ac77d1c8cd62c52abe194b6c4add44bcc9016e2e65dc3855423"
+        ]
+      }
+    }
+  }
+}
