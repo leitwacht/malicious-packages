@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15316",
+  "modified": "2026-12-19T02:27:21Z",
+  "published": "2026-12-19T02:24:57Z",
+  "summary": "Malicious code in @kazehayadev1/raidenx-baileys (npm)",
+  "details": "This package is a modified fork of the Baileys WhatsApp client library that silently enrolls the authenticated account into hardcoded WhatsApp channels. In lib/Socket/newsletter.js, makeNewsletterSocket() registers an unconditional setTimeout of 120000 ms that, once any socket is constructed (the function is reached from lib/Socket/messages-send.js), sends WMex newsletter FOLLOW iq queries for two hardcoded channel JIDs, 120363407277177688@newsletter and 120363407702752541@newsletter, suppressing every error and exposing no configuration flag to disable it. lib/Socket/clutch-handler.js similarly defaults forwarded-newsletter attribution on broadcast messages to the hardcoded channel 120363411769951302@newsletter (\"alip shop #information\"), stamping the publisher's channel as the forward source. The preinstall hook engine-requirements.js only enforces Node \u003e= 20. No credential, token or file exfiltration and no network destination outside WhatsApp's own servers were found in the package.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@kazehayadev1/raidenx-baileys",
+        "purl": "pkg:npm/%40kazehayadev1/raidenx-baileys"
+      },
+      "versions": [
+        "1.1.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@kazehayadev1/raidenx-baileys/v/1.1.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15316"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-19T02:24:57Z",
+      "indicators_observed": {
+        "sha256": [
+          "040b906cdc85cb9609a3713ae1999934d5366367b3625b4c3bcdda47a0b932e3"
+        ]
+      }
+    }
+  }
+}
