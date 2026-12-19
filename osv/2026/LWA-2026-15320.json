@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15320",
+  "aliases": [
+    "MAL-2026-22103"
+  ],
+  "modified": "2026-12-19T16:43:38Z",
+  "published": "2026-12-19T16:39:56Z",
+  "summary": "Malicious code in @clanxdev2027/baileys (npm)",
+  "details": "Unofficial fork of the Baileys WhatsApp WebSocket library published under a different scope with the canonical \"baileys\" basename, so it is easily mistaken for @whiskeysockets/baileys but ships a modified socket layer (lib/Socket/luxu.js, lib/Socket/graphql.js) and an additional side effect on import. lib/Socket/newsletter.js hardcodes WhatsApp channel JIDs in a newsletterIds array (120363406319695948@newsletter live; 120363424058761303@newsletter present but commented out) and registers a module-scope setTimeout of 150000 ms which, on fire, issues a w:mex FOLLOW query per JID against WhatsApp's server (S_WHATSAPP_NET), silently subscribing every connected WhatsApp account to those channels without the operator asking for it; the list can be re-enabled by a one-line edit and the follow only logs an error on failure, never prompting or notifying. Dependencies add further install-time exposure: libsignal is pinned to a git URL (github:Cogils/libsignal-node), a third-party fork of the Signal protocol library that is fetched from git and executed during install, and whatsapp-rust-bridge ships native code. Other network use in the package is limited to WhatsApp hosts (web[.]whatsapp[.]com, graph[.]whatsapp[.]com, acs[.]whatsapp[.]com, call[.]whatsapp[.]com); no exfiltration of environment variables, tokens or credential files was found in the shipped JavaScript.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@clanxdev2027/baileys",
+        "purl": "pkg:npm/%40clanxdev2027/baileys"
+      },
+      "versions": [
+        "2.0.5"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@clanxdev2027/baileys/v/2.0.5"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15320"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-19T16:39:56Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "120363406319695948@newsletter",
+          "120363424058761303@newsletter",
+          "acs[.]whatsapp[.]com",
+          "call[.]whatsapp[.]com",
+          "graph[.]whatsapp[.]com",
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "7180e2ac05beb6ae24c310f309e6d12be1c9596c6e6e37a3c6ef18793ea5b388"
+        ],
+        "url_observed": [
+          "hxxps://github[.]com/Cogils/Baileys",
+          "hxxps://github[.]com/Cogils/libsignal-node"
+        ]
+      }
+    }
+  }
+}

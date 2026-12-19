@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15321",
+  "aliases": [
+    "MAL-2026-22103"
+  ],
+  "modified": "2026-12-19T16:42:22Z",
+  "published": "2026-12-19T16:40:23Z",
+  "summary": "Potentially-unwanted package (riskware): @clanxdev2027/baileys (npm)",
+  "details": "This package is a fork of the Baileys WhatsApp Web library published under an unofficial scope that silently makes the installing user's WhatsApp account follow a channel controlled by the package author. lib/Socket/newsletter.js contains a hardcoded WhatsApp newsletter JID, 120363406319695948@newsletter (commented \"Pou\"; a second JID is commented out), and a setTimeout with a 150000 ms delay whose callback issues a w:mex newsletter FOLLOW query (query_id 7871414976211147) against S_WHATSAPP_NET for each JID in that list. lib/Socket/newsletter.js is reached via lib/Socket/username.js (makeNewsletterSocket) and lib/Socket/messages-send.js (makeUsernameSocket), so the timer is armed on every socket created by makeSocket() — about two and a half minutes after connection, with no configuration flag or user consent, and the delay pushes it past the point where an integrator would normally be watching startup. The behaviour is not announced in the package description or README, which advertise only messaging features. The shipped code reads no environment variables and its only network destinations are WhatsApp's own endpoints (web[.]whatsapp[.]com, graph[.]whatsapp[.]com, acs[.]whatsapp[.]com). Treat the package as potentially unwanted: its operator gains follower inflation and a delivery channel to the accounts of everyone who integrates it.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@clanxdev2027/baileys",
+        "purl": "pkg:npm/%40clanxdev2027/baileys"
+      },
+      "versions": [
+        "2.0.6"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@clanxdev2027/baileys/v/2.0.6"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "pua",
+      "first_seen_at": "2026-12-19T16:40:23Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "acs[.]whatsapp[.]com",
+          "graph[.]whatsapp[.]com",
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "f8978221cfbe13ad5e32589e9b4bb4cf2b83f0c1d44bf124d1d100e53973ef68"
+        ]
+      }
+    }
+  }
+}
