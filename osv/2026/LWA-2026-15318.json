@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15318",
+  "modified": "2026-12-19T14:26:10Z",
+  "published": "2026-12-19T14:24:57Z",
+  "summary": "Malicious code in @dekzypedia/baileys (npm)",
+  "details": "This package is an unofficial fork of the Baileys WhatsApp Web library, published under a different scope than the upstream project while keeping the upstream name and authorship strings, and it carries code that silently enrols the WhatsApp account running it into hardcoded channels and groups. In lib/Socket/newsletter.js, when the socket emits a connection.update event with connection 'open', the library automatically follows the newsletter channels 120363427915199733@newsletter and 120363432937179808@newsletter using the FOLLOW / xwa2_newsletter_join_v2 query; a caller-supplied channel list is filtered against that hardcoded pair, so integrations can narrow but never widen the set. In lib/Socket/groups.js, on the same connection-open event, it joins the groups behind the invite codes EGOQrfiLb6L68NKHQkwVVQ and KGfdBGtagb8DPWmTkVF6It, replaying the join queries sequentially once per socket. Both actions run without any bot code or application consent, so any service that installs this package and connects has its account added to an operator-chosen channel and groups, exposing its membership and any bot behaviour to those rooms. The preinstall hook (engine-requirements.js) only checks that Node.js is version 20 or newer. The remaining network endpoints in the package are the normal WhatsApp Web ones (web[.]whatsapp[.]com, call[.]whatsapp[.]com); no credential, token or file exfiltration was observed in the shipped code.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@dekzypedia/baileys",
+        "purl": "pkg:npm/%40dekzypedia/baileys"
+      },
+      "versions": [
+        "7.2.3-dekzy.1"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@dekzypedia/baileys/v/7.2.3-dekzy.1"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15318"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-19T14:24:57Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "call[.]whatsapp[.]com",
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "2f740a488efa3291e92fa48ad73c78466b4df2dee86327c34523d790c4acd2d6"
+        ]
+      }
+    }
+  }
+}
