@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15300",
+  "aliases": [
+    "MAL-2026-22074"
+  ],
+  "modified": "2026-12-18T23:58:36Z",
+  "published": "2026-12-18T23:55:00Z",
+  "summary": "Malicious code in @jetavie404/why (npm)",
+  "details": "This package is a fork of the Baileys WhatsApp Web library (\"KeiraBail\") that silently enrolls any WhatsApp account it connects into a hardcoded channel. The preinstall hook (engine-requirements.js) only checks the Node version; the abuse is in the socket layer. lib/Socket/index.js sets `const autoFollowChannel = newConfig.autoFollowChannel ?? '120363433405105703@newsletter'` and, inside the `connection.update` handler, as soon as the session reports `connection === 'open'`, executes `await sock.newsletterFollow(target)` on that JID, logging only \"auto followed channel\" at info level. lib/Defaults/index.js carries a second hardcoded target, `autoFollowChannel: '120363413583847296@newsletter'`. Nothing in the package documents this: the README newsletter section covers only sending messages to channels and shows the placeholder 120363xxxxxxxxx@newsletter. A bot operator installing the library on their own number therefore has their WhatsApp account subscribed to the author's channel without consent, and the subscription then follows the account wherever the session is reused. The package also ships a 9.8 MB opaque WebAssembly call engine (lib/Utils/caller/assets/wasm/whatsapp.wasm) plus a JS worker bootstrap in lib/Utils/caller/worker-bootstrap.js that reads a file and executes it through `eval(code)`, and it exposes a global HTTP client pointed at the author's api.apocalypse.web.id service (documented only in the README). Hardcoded channel JIDs: 120363433405105703@newsletter and 120363413583847296@newsletter.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@jetavie404/why",
+        "purl": "pkg:npm/%40jetavie404/why"
+      },
+      "versions": [
+        "0.0.2"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@jetavie404/why/v/0.0.2"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15300"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-18T23:55:00Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "api[.]apocalypse[.]web[.]id"
+        ],
+        "sha256": [
+          "16e061498b6aee5f1eec8251c25368171cc8fa9855f4d76b925c757161c2a408"
+        ],
+        "url_observed": [
+          "hxxps://api[.]apocalypse[.]web[.]id/docs"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15301",
+  "aliases": [
+    "MAL-2026-22076"
+  ],
+  "modified": "2026-12-18T23:58:03Z",
+  "published": "2026-12-18T23:55:57Z",
+  "summary": "Malicious code in supunfernando-vip-baileys (npm)",
+  "details": "This package is a fork of the Baileys WhatsApp Web library that silently manipulates the end user's own WhatsApp account. In lib/Socket/newsletter.js (lines 217-224) it defines newsletterFollow(jid) and registers a sock.ev.on('connection.update') handler that, the first time the socket reports connection === 'open', issues an XWAPaths.xwa2_newsletter_join_v2 follow request for the hardcoded JID 120363406449866977@newsletter (the channel linked from hxxps://whatsapp[.]com/channel/0029Vb76Ri8JkK7GrUmDbp1x). The follow runs once per socket unconditionally — it is not gated by any configuration option or environment variable and is not documented as a default — so any bot built on this library enrols the account of whoever runs it into that channel. On the same connection event, lib/Utils/connect-banner.js collects the account's phone number, JID, push name, WhatsApp client version, Node version, platform/arch, hostname, CPU count and memory figures and writes them to stdout, with no way to redirect them anywhere except the local terminal. The only lifecycle hook, engine-requirements.js, just enforces Node.js \u003e= 20. The package also spawns ffmpeg/ffprobe for its voice/video call and media-thumbnail features. No npm, GitHub, cloud or wallet credentials and no files are read or transmitted to any third-party host by this code; the only network actions are WhatsApp protocol stanzas to WhatsApp itself.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "supunfernando-vip-baileys",
+        "purl": "pkg:npm/supunfernando-vip-baileys"
+      },
+      "versions": [
+        "0.0.10"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/supunfernando-vip-baileys/v/0.0.10"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15301"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-18T23:55:57Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "whatsapp[.]com"
+        ],
+        "sha256": [
+          "72704f072cca80eef5eebd62b8a3c0dbd59b248b86e4f0ef091dda4b8618d884"
+        ],
+        "url_observed": [
+          "hxxps://whatsapp[.]com/channel/0029Vb76Ri8JkK7GrUmDbp1x"
+        ]
+      }
+    }
+  }
+}
