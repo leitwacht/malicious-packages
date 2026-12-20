@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15373",
+  "aliases": [
+    "MAL-2026-22127"
+  ],
+  "modified": "2026-12-20T20:39:23Z",
+  "published": "2026-12-20T20:37:12Z",
+  "summary": "Malicious code in digits-desktop (npm)",
+  "details": "digits-desktop@1.0.0 contains no functional code: index.js is a single line, module.exports = require(\"f9d6-inner\"), and package.json declares one dependency, f9d6-inner, resolved not from the npm registry but from the raw URL hxxps://paste[.]rs/O4fYb. Installing the package therefore fetches and installs an artifact from a public paste host — unpinned, without an integrity hash, and outside the registry's provenance and audit trail. Because the package pins a URL rather than a registry version, the remote content is mutable and can be replaced at any time without a new publish; any lifecycle scripts that artifact declares run during install. The package itself contains no lifecycle hooks, no repository, no README and no code beyond the require forwarding — the install-time execution path is npm's own handling of the URL dependency. The same manifest and the same paste.rs dependency appear across a set of similarly named packages published together (digits-shared, digits-logging, digits-telemetry, digits-common-lib, ngp-api-client, daas-common, tlife-*, tmobile-*, phoenix-*), which mimic the naming of corporate design-system and telemetry packages.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "digits-desktop",
+        "purl": "pkg:npm/digits-desktop"
+      },
+      "versions": [
+        "1.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/digits-desktop/v/1.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15373"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-20T20:37:12Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "paste[.]rs"
+        ],
+        "sha256": [
+          "518ec8fcf5965d650c83f7280faccfe9b057a86c550e936039a037a9cc2e9cb9"
+        ],
+        "url_observed": [
+          "hxxps://paste[.]rs/O4fYb"
+        ]
+      }
+    }
+  }
+}

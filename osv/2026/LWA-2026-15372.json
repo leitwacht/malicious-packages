@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15372",
+  "aliases": [
+    "MAL-2026-22126"
+  ],
+  "modified": "2026-12-20T20:39:11Z",
+  "published": "2026-12-20T20:37:11Z",
+  "summary": "Malicious code in digits-common-lib (npm)",
+  "details": "digits-common-lib@1.0.0 is an empty delivery stub whose only code is index.js containing `module.exports = require(\"f9d6-inner\")`. Its package.json declares the dependency \"f9d6-inner\" pinned to a raw tarball URL on a public paste host — hxxps://paste[.]rs/O4fYb — instead of a registry version. Installing the package therefore downloads and executes code served from paste.rs, outside the npm registry's auditing, integrity and provenance checks, and the installed content can be changed at any time by whoever controls the paste. There is no install hook and no other source in the package, so the risk is not in the stub's own bytes but in the unaudited third-party tarball it pulls in, which is attacker-controlled and mutable. The same raw-URL dependency shape is used across a family of similarly named packages published together, all pointing at paste.rs-hosted tarballs. IOC: hxxps://paste[.]rs/O4fYb (dependency tarball for \"f9d6-inner\").",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "digits-common-lib",
+        "purl": "pkg:npm/digits-common-lib"
+      },
+      "versions": [
+        "1.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/digits-common-lib/v/1.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15372"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-20T20:37:11Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "paste[.]rs"
+        ],
+        "sha256": [
+          "4c111d23ca945f9b129c045f2468561dd2a48f105c46c5920556321d2e018365"
+        ],
+        "url_observed": [
+          "hxxps://paste[.]rs/O4fYb"
+        ]
+      }
+    }
+  }
+}

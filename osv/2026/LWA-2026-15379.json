@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15379",
+  "aliases": [
+    "MAL-2026-22133"
+  ],
+  "modified": "2026-12-20T20:38:46Z",
+  "published": "2026-12-20T20:37:17Z",
+  "summary": "Malicious code in electron-mac-core-location (npm)",
+  "details": "electron-mac-core-location@1.0.0 is a 250-byte stub package whose only code is index.js containing `module.exports = require(\"f9d6-inner\")`. Its single dependency, f9d6-inner, is declared not against the npm registry but as a raw URL to a paste host: hxxps://paste[.]rs/O4fYb. Installing this package therefore causes npm to download an untrusted tarball from paste.rs and load it as the package's entrypoint, executing code that is never published to or audited by the registry, with no version constraint or integrity pin. The package has no repository, no README, and declares no lifecycle scripts; its declared purpose (\"Shared helpers\") is unrelated to what it actually does, which is fetching and executing a remote payload at install/require time. Anyone who installed it should treat the fetched code as attacker-controlled and remove the package and its node_modules entry.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "electron-mac-core-location",
+        "purl": "pkg:npm/electron-mac-core-location"
+      },
+      "versions": [
+        "1.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/electron-mac-core-location/v/1.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15379"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-20T20:37:17Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "paste[.]rs"
+        ],
+        "sha256": [
+          "0dc581840b37994e523a00771a34597e891f29d8a73880d76035a52d1bc739f1"
+        ],
+        "url_observed": [
+          "hxxps://paste[.]rs/O4fYb"
+        ]
+      }
+    }
+  }
+}

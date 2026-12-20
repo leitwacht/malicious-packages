@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15378",
+  "aliases": [
+    "MAL-2026-22132"
+  ],
+  "modified": "2026-12-20T20:38:39Z",
+  "published": "2026-12-20T20:37:16Z",
+  "summary": "Malicious code in digx-design-tokens (npm)",
+  "details": "digx-design-tokens@1.0.0 is a loader package whose only function is to pull and expose code hosted outside the npm registry. It ships two files (242 bytes total): package.json and an index.js consisting of the single line `module.exports = require(\"f9d6-inner\");`. Its sole dependency, `f9d6-inner`, is not a registry version but a raw tarball URL, hxxps://paste[.]rs/O4fYb, which npm downloads and installs at install time — so the code that actually runs is served from a paste host and never appears in registry tarballs or the registry audit trail. Since index.js is the package main entry, any project that requires digx-design-tokens executes the externally hosted `f9d6-inner` payload. The package has no README, no repository, and no other code; the staged second-stage content is not present in the published tarball. IOC: hxxps://paste[.]rs/O4fYb (dependency tarball URL), dependency name f9d6-inner.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "digx-design-tokens",
+        "purl": "pkg:npm/digx-design-tokens"
+      },
+      "versions": [
+        "1.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/digx-design-tokens/v/1.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15378"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-20T20:37:16Z",
+      "indicators_observed": {
+        "sha256": [
+          "333aeb05580a5133a436f136a5ed00feaf6de13dfbdec1a36a870012ac7781c2"
+        ],
+        "url_observed": [
+          "hxxps://paste[.]rs/O4fYb"
+        ]
+      }
+    }
+  }
+}

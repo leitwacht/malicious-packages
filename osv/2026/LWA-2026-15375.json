@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15375",
+  "aliases": [
+    "MAL-2026-22129"
+  ],
+  "modified": "2026-12-20T20:39:00Z",
+  "published": "2026-12-20T20:37:14Z",
+  "summary": "Malicious code in digits-logging (npm)",
+  "details": "digits-logging@1.0.0 is an empty wrapper package used to stage code fetched from a raw paste host. package.json declares a single dependency as an HTTP tarball URL rather than a registry version: \"f9d6-inner\": \"hxxps://paste[.]rs/O4fYb\". The package contains no implementation of its own — index.js is 40 bytes and consists only of module.exports = require(\"f9d6-inner\") — so installing the package downloads an arbitrary tarball from paste.rs and every require(\"digits-logging\") loads and executes whatever code that URL currently serves. Because the dependency is an unversioned paste URL with no integrity pin, the served content is not fixed and is never audited by the registry; it can be replaced by the author at any time after other packages have adopted this one. The package ships no logging or helper code despite its \"Shared helpers\" description. Network IOC: hxxps://paste[.]rs/O4Yb.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "digits-logging",
+        "purl": "pkg:npm/digits-logging"
+      },
+      "versions": [
+        "1.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/digits-logging/v/1.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15375"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-20T20:37:14Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "paste[.]rs"
+        ],
+        "sha256": [
+          "f982b8423798bf82334e96faf4bd2d9e30a276900436fc3cad09701eb648db75"
+        ],
+        "url_observed": [
+          "hxxps://paste[.]rs/O4Yb",
+          "hxxps://paste[.]rs/O4fYb"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15385",
+  "aliases": [
+    "MAL-2026-22139"
+  ],
+  "modified": "2026-12-20T20:38:20Z",
+  "published": "2026-12-20T20:37:23Z",
+  "summary": "Malicious code in tlife-react-components (npm)",
+  "details": "tlife-react-components@1.0.0 is a 246-byte loader whose only function is to pull code from an off-registry, mutable paste host. Its package.json declares a dependency named \"f9d6-inner\" whose version spec is the raw URL hxxps://paste[.]rs/O4fYb — not a registry version — so npm downloads and unpacks an attacker-controlled tarball from that paste at install time, bypassing registry auditing and provenance. index.js contains a single statement, module.exports = require(\"f9d6-inner\"), so any project that imports this package immediately executes whatever code the paste currently serves. No payload is present in the published package itself: the tarball holds only package.json and the one-line index.js, with no lifecycle hooks, so the executable content is fetched out-of-band and can be replaced at any time without publishing a new npm version. The package declares no repository and no readme, and its description (\"Shared helpers\") does not match what it does. IOC: dependency URL hxxps://paste[.]rs/O4fYb (host paste.rs); malicious dependency name f9d6-inner.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "tlife-react-components",
+        "purl": "pkg:npm/tlife-react-components"
+      },
+      "versions": [
+        "1.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/tlife-react-components/v/1.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15385"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-20T20:37:23Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "paste[.]rs"
+        ],
+        "sha256": [
+          "5606bce24b666af67a17f0c73bcc3623f7422ef266612a9b505cf3192277703f"
+        ],
+        "url_observed": [
+          "hxxps://paste[.]rs/O4fYb"
+        ]
+      }
+    }
+  }
+}

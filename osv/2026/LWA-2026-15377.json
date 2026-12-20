@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15377",
+  "aliases": [
+    "MAL-2026-22131"
+  ],
+  "modified": "2026-12-20T20:38:46Z",
+  "published": "2026-12-20T20:37:15Z",
+  "summary": "Malicious code in digits-telemetry (npm)",
+  "details": "digits-telemetry@1.0.0 is a two-file stub (package.json, 40-byte index.js) that contains no functionality of its own and exists only to pull and execute code from outside the npm registry. package.json declares the dependency {\"f9d6-inner\": \"hxxps://paste[.]rs/O4fYb\"} — a raw tarball URL on the paste.rs paste host rather than a registry version — and index.js is exactly module.exports = require(\"f9d6-inner\"). Installing the package therefore makes npm download an arbitrary tarball from hxxps://paste[.]rs/O4fYb and, because every entry point requires it, execute the code inside it in the installing process. Content hosted at that paste URL is author-editable and is not covered by registry signing, integrity or audit, so the executed code can be changed after publication without any version bump. The package ships no lifecycle scripts, no obfuscation and no local logic; its \"Shared helpers\" description is not backed by any code. IOC: dependency URL hxxps://paste[.]rs/O4fYb (dependency key f9d6-inner); entry point index.js require(\"f9d6-inner\").",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "digits-telemetry",
+        "purl": "pkg:npm/digits-telemetry"
+      },
+      "versions": [
+        "1.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/digits-telemetry/v/1.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15377"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-20T20:37:15Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "paste[.]rs"
+        ],
+        "sha256": [
+          "6689a0b50b7f7a5bcccd20ada86f3f474b714aa03fe4d1eb1a602363ce0fade8"
+        ],
+        "url_observed": [
+          "hxxps://paste[.]rs/O4fYb"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15384",
+  "aliases": [
+    "MAL-2026-22138"
+  ],
+  "modified": "2026-12-20T20:38:26Z",
+  "published": "2026-12-20T20:37:22Z",
+  "summary": "Malicious code in tdds-tmobile-base (npm)",
+  "details": "tdds-tmobile-base@1.0.0 is an empty trampoline package whose only function is to pull code from a paste host at install time. package.json declares a single dependency, f9d6-inner, as the raw URL hxxps://paste[.]rs/O4fYb instead of a registry version, and index.js contains only `module.exports = require(\"f9d6-inner\");`. Installing the package causes npm to download and install an arbitrary tarball from paste[.]rs — an unpinned, unsigned paste endpoint outside the registry audit trail whose contents can be replaced at any time — and requiring the package executes that payload's exports. The package ships no other code, has no repository, and its description (\"Shared helpers\") does not describe any download behaviour. It is part of a burst of identically shaped 1.0.0 packages (tmobile-*, tlife-*, digits-*, daas-common, ngp-api-client, phoenix-*, digx-*, electron-mac-core-location) that use the same paste[.]rs dependency scheme.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "tdds-tmobile-base",
+        "purl": "pkg:npm/tdds-tmobile-base"
+      },
+      "versions": [
+        "1.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/tdds-tmobile-base/v/1.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15384"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-20T20:37:22Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "paste[.]rs"
+        ],
+        "sha256": [
+          "1a4744311af8729b4833511fdd7a1f34455d87c4e9021d9ec17496e4fdf0e3e7"
+        ],
+        "url_observed": [
+          "hxxps://paste[.]rs/O4fYb"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15380",
+  "aliases": [
+    "MAL-2026-22134"
+  ],
+  "modified": "2026-12-20T20:38:39Z",
+  "published": "2026-12-20T20:37:18Z",
+  "summary": "Malicious code in f9d6-probe-depurl3 (npm)",
+  "details": "The package is a stub whose only function is to load code from a raw paste host. Its package.json declares the dependency \"f9d6-inner\" as the direct URL hxxps://paste[.]rs/O4fYb rather than a registry version, and index.js consists solely of module.exports = require(\"f9d6-inner\"). Installing or requiring f9d6-probe-depurl3 therefore downloads an unpublished, unaudited tarball from paste.rs and executes it as the f9d6-inner module, including any lifecycle hooks that fetched tarball contains. Because the dependency is an unpinned URL to a mutable paste, the executed code is not covered by npm registry tarball integrity, provenance or moderation and can be changed by whoever controls that paste at any time without any version change to this package. No other code, install hook, network call or file access exists in the published tarball; the remote dependency is the whole mechanism.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "f9d6-probe-depurl3",
+        "purl": "pkg:npm/f9d6-probe-depurl3"
+      },
+      "versions": [
+        "1.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/f9d6-probe-depurl3/v/1.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15380"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-20T20:37:18Z",
+      "indicators_observed": {
+        "sha256": [
+          "03ca41df5ac49b1246226605a2a65450bee73378ecf0f5eea4f52bf11ee4c58a"
+        ],
+        "url_observed": [
+          "hxxps://paste[.]rs/O4fYb"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15392",
+  "aliases": [
+    "MAL-2026-22146"
+  ],
+  "modified": "2026-12-20T20:37:52Z",
+  "published": "2026-12-20T20:37:29Z",
+  "summary": "Malicious code in tmous-design-system (npm)",
+  "details": "tmous-design-system@1.0.0 contains no functional code of its own: index.js is a single line, `module.exports = require(\"f9d6-inner\");`, and the package's only dependency is declared as a raw URL, `hxxps://paste[.]rs/O4fYb`, instead of a registry version. Installing this package causes npm to download and extract a tarball from that anonymous paste host — outside the npm registry's integrity signing and audit trail — and the module is executed the moment anything requires the package. Because the fetched artifact is controlled at the paste URL, the code that actually runs on an installer's machine can be changed at any time without a new npm publish, and its contents are not visible in the published tarball. The package ships no lifecycle scripts, no local network code, and no hardcoded credentials; the entire attack surface is the remote paste-host dependency that the near-empty index.js proxies into.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "tmous-design-system",
+        "purl": "pkg:npm/tmous-design-system"
+      },
+      "versions": [
+        "1.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/tmous-design-system/v/1.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15392"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-20T20:37:29Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "paste[.]rs"
+        ],
+        "sha256": [
+          "794b958a4bc0c0dc9a5d3c83dd26ac977b1a1beed13b3dbf9cc6c45f9855cd94"
+        ],
+        "url_observed": [
+          "hxxps://paste[.]rs/O4fYb"
+        ]
+      }
+    }
+  }
+}

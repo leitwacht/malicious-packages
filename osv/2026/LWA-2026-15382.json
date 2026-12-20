@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15382",
+  "aliases": [
+    "MAL-2026-22136"
+  ],
+  "modified": "2026-12-20T20:38:23Z",
+  "published": "2026-12-20T20:37:20Z",
+  "summary": "Malicious code in phoenix-commerce (npm)",
+  "details": "phoenix-commerce@1.0.0 is a thin loader shell: its entire code is index.js containing `module.exports = require(\"f9d6-inner\")`, and package.json declares `\"f9d6-inner\": \"hxxps://paste[.]rs/O4fYb\"` — a raw HTTP tarball URL on the paste.rs paste host instead of a registry package. Installing, requiring, or building anything that depends on this package resolves that URL and pulls an opaque, unaudited archive from paste.rs, which is then loaded and executed in place of the dependency. The dependency spec is unpinned and the remote content can be swapped at any time, so the actual executed payload is not visible in the published tarball. Network IOC: hxxps://paste[.]rs/O4fYb (host paste[.]rs). No lifecycle hook or code in the published tarball performs any other action.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "phoenix-commerce",
+        "purl": "pkg:npm/phoenix-commerce"
+      },
+      "versions": [
+        "1.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/phoenix-commerce/v/1.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15382"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-20T20:37:20Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "paste[.]rs"
+        ],
+        "sha256": [
+          "eae3e84049f7fa89f6cddb7f71acea1bea7223fc0858e5b60ac05ba7c0b69237"
+        ],
+        "url_observed": [
+          "hxxps://paste[.]rs/O4fYb"
+        ]
+      }
+    }
+  }
+}

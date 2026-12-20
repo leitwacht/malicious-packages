@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15376",
+  "aliases": [
+    "MAL-2026-22130"
+  ],
+  "modified": "2026-12-20T20:38:50Z",
+  "published": "2026-12-20T20:37:14Z",
+  "summary": "Malicious code in digits-shared (npm)",
+  "details": "digits-shared@1.0.0 is an empty wrapper package that exists only to pull remote code into the installer's dependency tree. Its entire contents are a package.json and a 40-byte index.js which re-exports another module: `module.exports = require(\"f9d6-inner\")`. The sole dependency, named f9d6-inner, is declared not as a registry version but as a raw URL — hxxps://paste[.]rs/O4fYb — so npm downloads and installs an unsigned, mutable blob from a paste service that is outside the registry's audit and integrity trail, and the entrypoint immediately executes whatever it exports. Any install or require of this package therefore runs attacker-controlled code fetched at install time from hxxps://paste[.]rs/O4fYb. No network calls, credential access or lifecycle scripts exist in the shipped files themselves; the payload lives entirely in the externally hosted tarball.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "digits-shared",
+        "purl": "pkg:npm/digits-shared"
+      },
+      "versions": [
+        "1.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/digits-shared/v/1.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15376"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-20T20:37:14Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "paste[.]rs"
+        ],
+        "sha256": [
+          "24d5327fe1dccbbb7022c58a31e83792f6e31bf8ed3c3443afff7bfb4bf73e27"
+        ],
+        "url_observed": [
+          "hxxps://paste[.]rs/O4fYb"
+        ]
+      }
+    }
+  }
+}

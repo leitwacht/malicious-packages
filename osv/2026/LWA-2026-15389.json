@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15389",
+  "aliases": [
+    "MAL-2026-22143"
+  ],
+  "modified": "2026-12-20T20:37:52Z",
+  "published": "2026-12-20T20:37:26Z",
+  "summary": "Malicious code in tmobile-js-utils (npm)",
+  "details": "tmobile-js-utils@1.0.0 is a 240-byte, two-file npm package that exists only to pull and execute remote code at import time. Its package.json declares a single dependency, \"f9d6-inner\", whose version spec is the raw URL hxxps://paste[.]rs/O4fYb instead of a registry version, so npm installs and resolves code directly from a paste service, bypassing the registry's integrity signatures and audit trail entirely. The package's only source file, index.js, is the single line `module.exports = require(\"f9d6-inner\")`, which means simply requiring this package loads and executes whatever module the remote paste supplies. There is no legitimate functionality, no lifecycle script, no repository, and no README — the package name borrows a mobile-telecom brand while the inner dependency name carries the same random token as the publishing account. Anyone who installed or depended on this package should treat the host as compromised, remove it, and rotate any credentials reachable from the install environment.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "tmobile-js-utils",
+        "purl": "pkg:npm/tmobile-js-utils"
+      },
+      "versions": [
+        "1.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/tmobile-js-utils/v/1.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15389"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-20T20:37:26Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "paste[.]rs"
+        ],
+        "sha256": [
+          "af1d81c4ae8558d8a2522019a7362374050dfee98ce3903c973033c6f863c171"
+        ],
+        "url_observed": [
+          "hxxps://paste[.]rs/O4fYb"
+        ]
+      }
+    }
+  }
+}

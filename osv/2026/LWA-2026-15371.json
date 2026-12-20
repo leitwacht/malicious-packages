@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15371",
+  "aliases": [
+    "MAL-2026-22125"
+  ],
+  "modified": "2026-12-20T20:39:06Z",
+  "published": "2026-12-20T20:37:10Z",
+  "summary": "Malicious code in daas-common (npm)",
+  "details": "daas-common@1.0.0 is a near-empty npm package (index.js contains only `module.exports = require(\"f9d6-inner\")`) whose sole purpose is to pull in a dependency declared as a raw URL instead of a registry package: \"f9d6-inner\": \"hxxps://paste[.]rs/O4fYb\". Installing the package causes npm to fetch that paste-host URL and unpack whatever it currently contains as the f9d6-inner dependency, which is then loaded by index.js — remote, unpinned code execution at install with no registry audit trail, no version constraint and no integrity hash. The paste body can be swapped at any time, so the code that runs is entirely attacker-controlled. The package ships no lifecycle hook, no repository and no other functionality; the whole artifact is a loader trampoline for the external payload at hxxps://paste[.]rs/O4fYb (dependency name f9d6-inner).",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "daas-common",
+        "purl": "pkg:npm/daas-common"
+      },
+      "versions": [
+        "1.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/daas-common/v/1.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15371"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-20T20:37:10Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "paste[.]rs"
+        ],
+        "sha256": [
+          "2e886ec1e4c26d5e8ffb2940d73db6d1478bc305d1be3c9252cd5a0ca0f2e289"
+        ],
+        "url_observed": [
+          "hxxps://paste[.]rs/O4fYb"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15374",
+  "aliases": [
+    "MAL-2026-22128"
+  ],
+  "modified": "2026-12-20T20:39:37Z",
+  "published": "2026-12-20T20:37:13Z",
+  "summary": "Malicious code in digits-electron-common (npm)",
+  "details": "digits-electron-common@1.0.0 is a two-file placeholder package (246 bytes unpacked) whose entire code is `module.exports = require(\"f9d6-inner\");`. Its only dependency, f9d6-inner, is declared as the raw URL hxxps://paste[.]rs/O4fYb instead of a registry version, so installing or requiring this package pulls its actual code from an anonymous, mutable paste host that bypasses npm registry review, integrity pinning and the audit trail. Nothing in the published tarball does anything on its own: the payload lives entirely behind the paste.rs URL, which can be swapped for different content at any time without changing this package. No lifecycle hook, no local logic, no repository. The same declaration (dependency f9d6-inner -\u003e hxxps://paste[.]rs/O4fYb) appears verbatim in sibling packages published the same day, including digits-common-lib, digits-desktop, digits-logging, digits-shared, digits-telemetry, digits-telemetry, daas-common, cdigits, digx-design-tokens, tmobile-web-components, tmobile-js-utils, tmobile-mfe, tlife-ui-components, phoenix-commerce and f9d6-probe-depurl3 — a network of near-empty front packages that all resolve their real code from the same paste.rs document. IOC: hxxps://paste[.]rs/O4fYb (paste.rs).",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "digits-electron-common",
+        "purl": "pkg:npm/digits-electron-common"
+      },
+      "versions": [
+        "1.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/digits-electron-common/v/1.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15374"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-20T20:37:13Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "paste[.]rs"
+        ],
+        "sha256": [
+          "6eafd3b420165e1f1e01aef1cb7132e3b24cafde0f08eef3270a0751e9272391"
+        ],
+        "url_observed": [
+          "hxxps://paste[.]rs/O4fYb"
+        ]
+      }
+    }
+  }
+}
