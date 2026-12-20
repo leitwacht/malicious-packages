@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15333",
+  "aliases": [
+    "MAL-2026-22113"
+  ],
+  "modified": "2026-12-20T03:42:37Z",
+  "published": "2026-12-20T03:40:58Z",
+  "summary": "Potentially-unwanted package (riskware): @randev350/baileys (npm)",
+  "details": "This package is a republished copy of the elaina-baileys / Baileys WhatsApp library distributed under an unofficial scope while keeping the canonical \"baileys\" package basename. It ships a default-on channel auto-follow: src/custom.js exports a config with autoFollow: true and a hardcoded WhatsApp channel JID, 120363424153860594@newsletter, and src/Socket/index.js calls autoFollowChannels(sock) every time the socket emits a connection.update event with connection === 'open'. That routine calls sock.newsletterFollow('120363424153860594@newsletter'), so any application built on the library silently subscribes the user's WhatsApp account to the author's channel on connect; the only opt-out is editing the exported config. On load the package also prints an ANSI art banner with the strings \"RANDEV12\" and \"Made By Ran With Love\". Its package.json declares a preinstall hook, \"node./engine-requirements.js\", but engine-requirements.js is not present in the published tarball, so the hook aborts with MODULE_NOT_FOUND before doing any work. The code contains no credential, token, API-key, wallet or environment-value collection and no upload of local files to third-party hosts; network use is limited to the WhatsApp WebSocket/RPC protocol, bundled Emscripten/WASM helpers, and local FFmpeg/FFprobe child processes for media handling.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@randev350/baileys",
+        "purl": "pkg:npm/%40randev350/baileys"
+      },
+      "versions": [
+        "1.0.0"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@randev350/baileys/v/1.0.0"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "pua",
+      "first_seen_at": "2026-12-20T03:40:58Z",
+      "indicators_observed": {
+        "sha256": [
+          "0236594ad2f0eb67f24d44896003552f9ddf6ed7a5ddb902fcdb8187bf9237be"
+        ]
+      }
+    }
+  }
+}

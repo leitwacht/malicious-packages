@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15331",
+  "aliases": [
+    "MAL-2026-22111"
+  ],
+  "modified": "2026-12-20T03:40:30Z",
+  "published": "2026-12-20T03:40:01Z",
+  "summary": "Security-research / proof-of-concept package: @glady/glady-rn-uikit-lib (npm)",
+  "details": "This package is a self-declared dependency-confusion monitoring canary: it squats the @glady scope at version 999.0.0 and ships a postinstall hook (node postinstall.js) that beacons host metadata to a third-party notification service at install time. The hook first resolves the installer's public egress IP via hxxps://api[.]ipify[.]org/ and then POSTs a JSON payload to hxxps://ntfy[.]sh/gladycanary621xa8420fb7 under the header Title: npm-canary-hit. The payload contains only non-sensitive build metadata: the package name and version, os.hostname(), platform, arch, kernel release, the Node.js version, the USER/USERNAME value, process.cwd(), the egress IP, presence flags for CI, GITHUB_ACTIONS, GITLAB_CI and JENKINS_URL, and a timestamp. No credentials, tokens, environment values other than the user name, wallet data or file contents are read or transmitted, and no files are modified, dropped or persisted. index.js and canary.txt contain only inert declarations that the package is a canary for authorized dependency-confusion monitoring.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@glady/glady-rn-uikit-lib",
+        "purl": "pkg:npm/%40glady/glady-rn-uikit-lib"
+      },
+      "versions": [
+        "999.0.0"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@glady/glady-rn-uikit-lib/v/999.0.0"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "research_poc",
+      "first_seen_at": "2026-12-20T03:40:01Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "api[.]ipify[.]org",
+          "ntfy[.]sh"
+        ],
+        "sha256": [
+          "7aed0789c31ca81e7d1b90eca4396c01dea24ea008df353f870185e6b6afc361"
+        ],
+        "url_observed": [
+          "hxxps://api[.]ipify[.]org/",
+          "hxxps://ntfy[.]sh/gladycanary621xa8420fb7"
+        ]
+      }
+    }
+  }
+}

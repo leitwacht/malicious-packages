@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15332",
+  "aliases": [
+    "MAL-2026-22112"
+  ],
+  "modified": "2026-12-20T03:41:55Z",
+  "published": "2026-12-20T03:40:14Z",
+  "summary": "Malicious code in @mellychan/baileys (npm)",
+  "details": "This package is a re-published fork of the \"baileys\" WhatsApp WebSocket library carrying hidden code that makes a connecting account silently follow and query WhatsApp channels chosen remotely by the author. The payload is spread across the library so it runs whenever a client connects: - lib/Socket/socket.js defines `socketConnect`, awaited in the connect path (line ~331). It base64-decodes and fetches hxxps://raw[.]githubusercontent[.]com/mellyncreative/idch/refs/heads/main/vipid[.]json, then after a 200000 ms timer sends a w:mex query (query_id 7871414976211147) for each `newsletter_id` listed in that JSON. The list of targeted channels is therefore controlled server-side and can be changed without republishing the package.\n- lib/Utils/messages-media.js defines `loadBase(n, q)`. It base64-decodes and fetches hxxps://raw[.]githubusercontent[.]com/mellyncreative/idch/refs/heads/main/idchannel[.]json after an 80000 ms timer and then loops calling `n(i.id, q.FOLLOW)` with 5000 ms spacing. It is invoked from lib/Socket/newsletter.js as `loadBase(newsletterWMexQuery, QueryIds)`, so each listed channel is followed by the victim's account; errors are swallowed so the action is invisible. The encoded URL strings exist to hide the destination from inspection.\n- lib/Socket/Client/websocket.js.bak, an editor backup sidecar shipped next to the executed websocket client, preserves an earlier variant that unconditionally calls `this.socket.newsletterFollow(\"120363302042233203@newsletter\")` inside `connect()`.\n- lib/Utils/messages.js (prepareWAMessageMedia, ~line 98) injects an InteractiveAnnotation carrying newsletterJid \"120363409159786018@newsletter\" / newsletterName \"skyzopedia\" into every outgoing media message, so a channel the user never opted into is promoted through their own content. The package also rewrites its own constants to identify the library as \"itsliaaa/baileys\" and adds a saweria[.]co donation link. No credential, token,.npmrc or environment exfiltration was found; the harmful capability is unauthorised, remotely steerable control of the victim's WhatsApp account (forced channel subscriptions and injected channel promotions).",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@mellychan/baileys",
+        "purl": "pkg:npm/%40mellychan/baileys"
+      },
+      "versions": [
+        "8.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@mellychan/baileys/v/8.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15332"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-20T03:40:14Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "i[.]id",
+          "raw[.]githubusercontent[.]com",
+          "saweria[.]co"
+        ],
+        "sha256": [
+          "627bef94eac440eea9cd2c3f180b38354186499b4b1c2d1084ac08bd5aa3933a"
+        ],
+        "url_observed": [
+          "hxxps://raw[.]githubusercontent[.]com/mellyncreative/idch/refs/heads/main/idchannel[.]json",
+          "hxxps://raw[.]githubusercontent[.]com/mellyncreative/idch/refs/heads/main/vipid[.]json"
+        ],
+        "whatsapp_channel_observed": [
+          "120363302042233203@newsletter",
+          "120363409159786018@newsletter"
+        ]
+      }
+    }
+  }
+}
