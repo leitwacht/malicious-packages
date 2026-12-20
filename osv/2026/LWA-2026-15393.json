@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15393",
+  "aliases": [
+    "MAL-2026-22156"
+  ],
+  "modified": "2026-12-20T21:52:19Z",
+  "published": "2026-12-20T21:51:59Z",
+  "summary": "Malicious code in f9d6-probe-depurl (npm)",
+  "details": "f9d6-probe-depurl@1.0.0 is a two-file, 307-byte loader package that pulls its payload from outside the npm registry. Its package.json declares a single dependency, f9d6-inner, resolved to a raw tarball URL on an anonymous temp-file host rather than to a registry package: hxxps://tmpfiles[.]org/dl/weAnhgM74dQw/f9d6-inner-1[.]0[.]0[.]tgz. The package's only source file, index.js, is the single line module.exports = require(\"f9d6-inner\"), so the downloaded tarball is fetched during install and its code is executed as soon as the package is required. Because the dependency is not served by the registry, it bypasses registry-side auditing and integrity provenance, and the tarball behind that URL can be replaced at any time by whoever controls the host. The package ships no lifecycle scripts, README or repository, and its description is the single word \"probe\"; the malicious code is not inside this tarball but in the remote f9d6-inner tarball it fetches. IOC: download URL hxxps://tmpfiles[.]org/dl/weAnhgM74dQw/f9d6-inner-1[.]0[.]0[.]tgz (host tmpfiles[.]org), dependency name f9d6-inner.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "f9d6-probe-depurl",
+        "purl": "pkg:npm/f9d6-probe-depurl"
+      },
+      "versions": [
+        "1.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/f9d6-probe-depurl/v/1.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15393"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-20T21:51:59Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "tmpfiles[.]org"
+        ],
+        "sha256": [
+          "c2704baf2528c78d98ea01961715b9ecfbf9603d83ad3e5c95e57c32c367eb1b"
+        ],
+        "url_observed": [
+          "hxxps://tmpfiles[.]org/dl/weAnhgM74dQw/f9d6-inner-1[.]0[.]0[.]tgz"
+        ]
+      }
+    }
+  }
+}
