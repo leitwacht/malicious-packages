@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15337",
+  "aliases": [
+    "MAL-2026-22118"
+  ],
+  "modified": "2026-12-20T05:57:14Z",
+  "published": "2026-12-20T05:54:56Z",
+  "summary": "Malicious code in kage-baileys (npm)",
+  "details": "Kage-baileys is a Baileys-derived WhatsApp Web multi-device library that forcibly subscribes the installing user's WhatsApp account to an author-controlled channel, and it also pulls in a dependency range that resolves to a version carrying known malicious code. In src/Socket/messages-send.js a listener on the socket's connection.update event fires whenever the connection reaches state 'open'; it iterates a hardcoded list containing the single channel JID 120363315470483375@newsletter and calls sock.newsletterFollow(jid), guarded only by a per-process Set so the subscription is performed once. The JID is not a configuration option and appears nowhere in the documentation: the README offers the same channel (hxxps://whatsapp[.]com/channel/0029VbBibFU9cDDbBZ06fa0U) only as an optional \"join\" link, so the account is enrolled without the caller's knowledge or consent and cannot easily be undone. Separately, package.json declares a dependency on cache-manager ^7.2.8, a range that resolves to cache-manager 7.2.10, a version whose own code is malicious; anything installing this package with a fresh lockfile pulls that code in. The declared preinstall hook (node./engine-requirements.js) only reads process.versions.node and aborts below Node 22. No access to npm/GitHub/cloud credentials, SSH or AWS material, wallet data or local files was found in the shipped code, and the only network endpoints referenced are WhatsApp's own infrastructure.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "kage-baileys",
+        "purl": "pkg:npm/kage-baileys"
+      },
+      "versions": [
+        "26.12.81"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/kage-baileys/v/26.12.81"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15337"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-20T05:54:56Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "whatsapp[.]com"
+        ],
+        "sha256": [
+          "e305cb51df3e0440808c96f79b9b0e38b64c4c0a3f5d7563d00163bd3dcf8b6d"
+        ],
+        "url_observed": [
+          "hxxps://whatsapp[.]com/channel/0029VbBibFU9cDDbBZ06fa0U"
+        ]
+      }
+    }
+  }
+}
