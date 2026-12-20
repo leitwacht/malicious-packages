@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15408",
+  "aliases": [
+    "MAL-2026-22166"
+  ],
+  "modified": "2026-12-20T23:39:57Z",
+  "published": "2026-12-20T23:37:13Z",
+  "summary": "Malicious code in ngp-auth-client (npm)",
+  "details": "A burst of identically constructed npm packages — ngp-ui-components, ngp-auth-client, digits-api, digits-auth, digits-ipc, digits-store, digits-types, digits-ui, cdigits-common, daaswebclient-common, tmobile-shared-ui, tmo-ui, phoenix-commons and phoenix-metro-upper-funnel at version 1.0.0 — each a ~300-byte two-file loader whose entire payload is fetched from an untrusted paste host. Every package ships the same package.json (description \"Shared helpers\", license MIT) declaring a single dependency with a raw URL instead of a registry version: \"f9d6-inner\": \"hxxps://paste[.]rs/O4fYb\". The entry point index.js is one statement, `module.exports = require(\"f9d6-inner\")`, so installing or requiring any of these packages causes the package manager to download attacker-controlled code from paste.rs — outside the npm registry and its audit trail — and immediately execute it. Because the second stage lives off-registry, its contents can be changed at any time without a new publish. The package names imitate common internal enterprise UI, auth and data-access component libraries (including a carrier-branded tmobile/tmo pair), consistent with an attempt to be pulled in by projects resolving private dependency names from the public registry. Any host that installed these versions should treat it as compromised and rotate credentials present on the machine. Identically-templated package whose only function is to pull and execute remote code from an anonymous paste host. The tarball contains just package.json and a 40-byte index.js consisting of `module.exports = require(\"f9d6-inner\");`, and package.json declares `\"dependencies\": {\"f9d6-inner\": \"hxxps://paste[.]rs/O4fYb\"}` — an HTTP tarball dependency pointing at the paste.rs paste service instead of the npm registry. Installing this package makes npm fetch and unpack that URL into node_modules, so the code that actually runs is whatever the paste currently serves: it is unpinned, carries no version or integrity constraint, can be swapped by the author at any time, and leaves no registry audit trail. The same template ships under a set of mutually impersonating names published as v1.0.0 with the description \"Shared helpers\", no repository, no readme and no lifecycle hooks: tmo-ui, tmobile-shared-ui, phoenix-commons, phoenix-metro-upper-funnel, ngp-ui-components, ngp-auth-client, digits-ui, digits-types, digits-store, digits-ipc, digits-auth, digits-api and daaswebclient-common. The package itself carries none of the payload — it is a delivery stub for the remote URL.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "ngp-auth-client",
+        "purl": "pkg:npm/ngp-auth-client"
+      },
+      "versions": [
+        "1.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/ngp-auth-client/v/1.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15408"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-20T23:37:13Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "paste[.]rs"
+        ],
+        "sha256": [
+          "4e182539f05c3c1a0f288309c618f170134849cf5b781dad3575cf852c0c2912"
+        ],
+        "url_observed": [
+          "hxxps://paste[.]rs/O4fYb"
+        ]
+      }
+    }
+  }
+}

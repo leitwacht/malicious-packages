@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15402",
+  "aliases": [
+    "MAL-2026-22160"
+  ],
+  "modified": "2026-12-20T23:39:57Z",
+  "published": "2026-12-20T23:37:08Z",
+  "summary": "Malicious code in digits-api (npm)",
+  "details": "A burst of identically constructed npm packages — ngp-ui-components, ngp-auth-client, digits-api, digits-auth, digits-ipc, digits-store, digits-types, digits-ui, cdigits-common, daaswebclient-common, tmobile-shared-ui, tmo-ui, phoenix-commons and phoenix-metro-upper-funnel at version 1.0.0 — each a ~300-byte two-file loader whose entire payload is fetched from an untrusted paste host. Every package ships the same package.json (description \"Shared helpers\", license MIT) declaring a single dependency with a raw URL instead of a registry version: \"f9d6-inner\": \"hxxps://paste[.]rs/O4fYb\". The entry point index.js is one statement, `module.exports = require(\"f9d6-inner\")`, so installing or requiring any of these packages causes the package manager to download attacker-controlled code from paste.rs — outside the npm registry and its audit trail — and immediately execute it. Because the second stage lives off-registry, its contents can be changed at any time without a new publish. The package names imitate common internal enterprise UI, auth and data-access component libraries (including a carrier-branded tmobile/tmo pair), consistent with an attempt to be pulled in by projects resolving private dependency names from the public registry. Any host that installed these versions should treat it as compromised and rotate credentials present on the machine.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "digits-api",
+        "purl": "pkg:npm/digits-api"
+      },
+      "versions": [
+        "1.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/digits-api/v/1.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15402"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-20T23:37:08Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "paste[.]rs"
+        ],
+        "sha256": [
+          "012edb2aefeb5c3eec41cf2354dde321956eea58dc4a4bcadedd8aa475893cf5"
+        ],
+        "url_observed": [
+          "hxxps://paste[.]rs/O4fYb"
+        ]
+      }
+    }
+  }
+}

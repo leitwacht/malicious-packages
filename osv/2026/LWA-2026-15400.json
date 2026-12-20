@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15400",
+  "aliases": [
+    "MAL-2026-22158"
+  ],
+  "modified": "2026-12-20T23:40:27Z",
+  "published": "2026-12-20T23:37:06Z",
+  "summary": "Malicious code in cdigits-common (npm)",
+  "details": "Cdigits-common@1.0.0 (\"Shared helpers\") is a thin delivery shim rather than a real library. Its entire code is index.js containing `module.exports = require(\"f9d6-inner\");`, and its package.json declares the dependency `\"f9d6-inner\": \"hxxps://paste[.]rs/O4fYb\"` — an out-of-band URL pointing at a raw paste host instead of a registry package. Installing cdigits-common therefore causes npm to fetch an unreviewable tarball from hxxps://paste[.]rs/O4fYb, which is then loaded and executed the first time the package is required. Because the dependency is not registry-hosted, the code that actually runs never appears in the registry audit trail and cannot be tied to the published package. The package carries no lifecycle scripts of its own; the remote artifact is the payload. The same delivery pattern appears across a cluster of identically shaped wrapper packages published in the same burst, each a 40-byte require() of f9d6-inner: digits-ui@1.0.0, digits-auth@1.0.0, digits-api@1.0.0, digits-ipc@1.0.0, digits-store@1.0.0, digits-types@1.0.0, daaswebclient-common@1.0.0 and ngp-ui-components@1.0.0 (all pointing at the paste.rs URL), plus f9d6-probe-depurl2@1.0.0, which instead references a direct tarball on a file-drop host: hxxps://tmpfiles[.]org/dl/1797784025.cacd95dfa78aff65/weAnhgM74dQw/f9d6-inner-1.0.0.tgz. IOCs: hxxps://paste[.]rs/O4fYb, hxxps://tmpfiles[.]org/dl/1797784025.cacd95dfa78aff65/weAnhgM74dQw/f9d6-inner-1.0.0.tgz. daaswebclient-common@1.0.0 is a 244-byte stub that routes execution to code hosted on a public paste service. package.json declares a single dependency, \"f9d6-inner\": \"hxxps://paste[.]rs/O4fYb\" — a raw URL in place of a registry version — and index.js is one line: module.exports = require(\"f9d6-inner\"). There are no lifecycle scripts, no bin entries and no repository. Installing or importing the package therefore fetches and runs whatever is currently stored at hxxps://paste[.]rs/O4fYb, a payload that carries no integrity pin, lives outside the registry audit trail, and can be replaced by the paste's owner at any time. The identical stub, with the same dependency spec and the same one-line index.js, is shipped by several sibling packages in the same batch: digits-common-lib@1.0.0, tmobile-employee-ui@1.0.0, tmobile-web-components@1.0.0 and cdigits-common@1.0.0, alongside other similarly named packages that copy enterprise and T-Mobile web-component / design-system naming conventions (tmobile-design-tokens, tlife-ui-components, daas-common, phoenix-commerce, ngp-api-client) to induce installs from consumers of internal scoped packages.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "cdigits-common",
+        "purl": "pkg:npm/cdigits-common"
+      },
+      "versions": [
+        "1.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/cdigits-common/v/1.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15400"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-20T23:37:06Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "paste[.]rs",
+          "tmpfiles[.]org"
+        ],
+        "sha256": [
+          "a36c656a5e3b38231e65060e8e8a2ffc81d65f17ea293a376e9a6a910c472a06"
+        ],
+        "url_observed": [
+          "hxxps://paste[.]rs/O4fYb",
+          "hxxps://tmpfiles[.]org/dl/1797784025[.]cacd95dfa78aff65/weAnhgM74dQw/f9d6-inner-1[.]0[.]0[.]tgz"
+        ]
+      }
+    }
+  }
+}

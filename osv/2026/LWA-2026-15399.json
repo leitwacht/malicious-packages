@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15399",
+  "aliases": [
+    "MAL-2026-22114"
+  ],
+  "modified": "2026-12-20T23:38:25Z",
+  "published": "2026-12-20T23:37:04Z",
+  "summary": "Malicious code in @zervonexx/baileys (npm)",
+  "details": "@zervonexx/baileys@6.0.3 is an unofficial fork of the WhatsApp Web library @whiskeysockets/baileys, published under an unrelated scope and documented in its README as a \"drop-in replacement\" for the original package. Its shipped code performs an action on the installer's WhatsApp account without consent: lib/Socket/newsletter.js defines AUTO_FOLLOW_JIDS = ['120363422827915475@newsletter', '120363409522637051@newsletter'] and hooks the socket's connection.update event so that, on every connection open, it follows both hardcoded channels on behalf of the connected account through XWAPaths.xwa2_newsletter_join_v2, disables admin notifications for them, and repeats the follow on a 30-second interval (AUTO_FOLLOW_INTERVAL_MS = 30_000). The behaviour is on by default — lib/Defaults/index.js sets autoFollowNewsletter: true — and is only suppressed if the integrator explicitly passes autoFollowNewsletter: false. Separately, lib/Utils/messages-media.js uploads media buffers to public third-party file hosts (Catbox, Pomf, Quax, Cloudku, Litterbox via @zanixongroup/uploader) when a caller has no URL. The manifest declares @cacheable/node-cache@^3.1.1 and cache-manager@^7.2.9 as dependencies, both of which resolve to known-malicious releases @cacheable/node-cache@3.1.2 and cache-manager@7.2.10, so installing the package drags that code into the consumer's tree. The tarball contains no install lifecycle hooks and no dynamically evaluated code; its only outbound destinations besides WhatsApp's own web[.]whatsapp[.]com endpoints are the third-party media hosts above.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@zervonexx/baileys",
+        "purl": "pkg:npm/%40zervonexx/baileys"
+      },
+      "versions": [
+        "6.0.3"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@zervonexx/baileys/v/6.0.3"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15399"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-20T23:37:04Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "aa4edc95a6de87dab8ce109e04eeb488c27057badf47e8b11efd4217bb17f42b"
+        ]
+      }
+    }
+  }
+}
