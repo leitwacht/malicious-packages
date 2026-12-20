@@ -4,10 +4,10 @@
   "aliases": [
     "MAL-2026-22157"
   ],
-  "modified": "2026-12-20T21:52:19Z",
+  "modified": "2026-12-20T23:40:27Z",
   "published": "2026-12-20T21:52:01Z",
   "summary": "Malicious code in f9d6-probe-depurl2 (npm)",
-  "details": "f9d6-probe-depurl2@1.0.0 is a thin wrapper whose only function is to pull a tarball from a non-registry host at install time. Its package.json declares the dependency \"f9d6-inner\" as a raw HTTPS tarball URL, hxxps://tmpfiles[.]org/dl/1797784025[.]cacd95dfa78aff65/weAnhgM74dQw/f9d6-inner-1.0.0[.]tgz, hosted on an anonymous temporary file-sharing service rather than a registry version range. Installing the package causes npm to download and unpack that archive outside the npm registry's audit trail and without registry-published integrity metadata, so the installed code is whatever the URL serves at fetch time and can be replaced or expired independently of the published package version. The shipped code itself is only index.js, a single line `module.exports = require(\"f9d6-inner\")`, with no lifecycle scripts, no bin entries and no other files (300 bytes unpacked). IOCs: dependency URL and domain tmpfiles[.]org.",
+  "details": "F9d6-probe-depurl2@1.0.0 is a thin wrapper whose only function is to pull a tarball from a non-registry host at install time. Its package.json declares the dependency \"f9d6-inner\" as a raw HTTPS tarball URL, hxxps://tmpfiles[.]org/dl/1797784025[.]cacd95dfa78aff65/weAnhgM74dQw/f9d6-inner-1.0.0[.]tgz, hosted on an anonymous temporary file-sharing service rather than a registry version range. Installing the package causes npm to download and unpack that archive outside the npm registry's audit trail and without registry-published integrity metadata, so the installed code is whatever the URL serves at fetch time and can be replaced or expired independently of the published package version. The shipped code itself is only index.js, a single line `module.exports = require(\"f9d6-inner\")`, with no lifecycle scripts, no bin entries and no other files (300 bytes unpacked). IOCs: dependency URL and domain tmpfiles[.]org. daaswebclient-common@1.0.0 is a 244-byte stub that routes execution to code hosted on a public paste service. package.json declares a single dependency, \"f9d6-inner\": \"hxxps://paste[.]rs/O4fYb\" — a raw URL in place of a registry version — and index.js is one line: module.exports = require(\"f9d6-inner\"). There are no lifecycle scripts, no bin entries and no repository. Installing or importing the package therefore fetches and runs whatever is currently stored at hxxps://paste[.]rs/O4fYb, a payload that carries no integrity pin, lives outside the registry audit trail, and can be replaced by the paste's owner at any time. The identical stub, with the same dependency spec and the same one-line index.js, is shipped by several sibling packages in the same batch: digits-common-lib@1.0.0, tmobile-employee-ui@1.0.0, tmobile-web-components@1.0.0 and cdigits-common@1.0.0, alongside other similarly named packages that copy enterprise and T-Mobile web-component / design-system naming conventions (tmobile-design-tokens, tlife-ui-components, daas-common, phoenix-commerce, ngp-api-client) to induce installs from consumers of internal scoped packages.",
   "affected": [
     {
       "package": {
@@ -53,12 +53,14 @@
       "first_seen_at": "2026-12-20T21:52:01Z",
       "indicators_observed": {
         "domain_observed": [
+          "paste[.]rs",
           "tmpfiles[.]org"
         ],
         "sha256": [
           "51ee2917d6e800d4fab0e5ef8b822f46d2b93546ba355584a655abd952438ae1"
         ],
         "url_observed": [
+          "hxxps://paste[.]rs/O4fYb",
           "hxxps://tmpfiles[.]org/dl/1797784025[.]cacd95dfa78aff65/weAnhgM74dQw/f9d6-inner-1[.]0[.]0[.]tgz"
         ]
       }

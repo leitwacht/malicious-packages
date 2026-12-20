@@ -4,10 +4,10 @@
   "aliases": [
     "MAL-2026-22144"
   ],
-  "modified": "2026-12-20T20:37:58Z",
+  "modified": "2026-12-20T23:40:28Z",
   "published": "2026-12-20T20:37:27Z",
   "summary": "Malicious code in tmobile-mfe (npm)",
-  "details": "tmobile-mfe@1.0.0 is an inert loader package that pulls and executes remote JavaScript from an anonymous paste host. Its package.json declares a single dependency, \"f9d6-inner\", whose version is the raw URL hxxps://paste[.]rs/O4fYb as well as a raw http(s) tarball spec that bypasses the npm registry entirely; paste.rs is an unauthenticated pastebin with no versioning, integrity checks, or audit trail, so whatever content currently sits at that path is installed. The package's index.js is one line, module.exports = require(\"f9d6-inner\"), so installing the package and importing it immediately loads and runs that remote, out-of-registry code with no lifecycle hook required. The tarball itself is only 235 bytes across two files (package.json and index.js), carries a generic \"Shared helpers\" description, no repository, and no README; the name imitates an enterprise \"micro-frontend\" shared library for a real mobile brand. The malicious payload is not in the registry tarball and its contents are not fixed, because they are fetched at install/require time from the paste URL. IOC: dependency spec hxxps://paste[.]rs/O4fYb (f9d6-inner).",
+  "details": "Daaswebclient-common@1.0.0 is a 244-byte stub that routes execution to code hosted on a public paste service. package.json declares a single dependency, \"f9d6-inner\": \"hxxps://paste[.]rs/O4fYb\" — a raw URL in place of a registry version — and index.js is one line: module.exports = require(\"f9d6-inner\"). There are no lifecycle scripts, no bin entries and no repository. Installing or importing the package therefore fetches and runs whatever is currently stored at hxxps://paste[.]rs/O4fYb, a payload that carries no integrity pin, lives outside the registry audit trail, and can be replaced by the paste's owner at any time. The identical stub, with the same dependency spec and the same one-line index.js, is shipped by several sibling packages in the same batch: digits-common-lib@1.0.0, tmobile-employee-ui@1.0.0, tmobile-web-components@1.0.0 and cdigits-common@1.0.0, alongside other similarly named packages that copy enterprise and T-Mobile web-component / design-system naming conventions (tmobile-design-tokens, tlife-ui-components, daas-common, phoenix-commerce, ngp-api-client) to induce installs from consumers of internal scoped packages. tmobile-mfe@1.0.0 is an inert loader package that pulls and executes remote JavaScript from an anonymous paste host. Its package.json declares a single dependency, \"f9d6-inner\", whose version is the raw URL hxxps://paste[.]rs/O4fYb as well as a raw http(s) tarball spec that bypasses the npm registry entirely; paste.rs is an unauthenticated pastebin with no versioning, integrity checks, or audit trail, so whatever content currently sits at that path is installed. The package's index.js is one line, module.exports = require(\"f9d6-inner\"), so installing the package and importing it immediately loads and runs that remote, out-of-registry code with no lifecycle hook required. The tarball itself is only 235 bytes across two files (package.json and index.js), carries a generic \"Shared helpers\" description, no repository, and no README; the name imitates an enterprise \"micro-frontend\" shared library for a real mobile brand. The malicious payload is not in the registry tarball and its contents are not fixed, because they are fetched at install/require time from the paste URL. IOC: dependency spec hxxps://paste[.]rs/O4fYb (f9d6-inner).",
   "affected": [
     {
       "package": {
@@ -52,6 +52,9 @@
       "category": "malware",
       "first_seen_at": "2026-12-20T20:37:27Z",
       "indicators_observed": {
+        "domain_observed": [
+          "paste[.]rs"
+        ],
         "sha256": [
           "335987c6237770183226e9e742e6a84a5f9be084aa8933283204780f159eb78f"
         ],

@@ -4,10 +4,10 @@
   "aliases": [
     "MAL-2026-22137"
   ],
-  "modified": "2026-12-20T20:38:18Z",
+  "modified": "2026-12-20T23:40:28Z",
   "published": "2026-12-20T20:37:21Z",
   "summary": "Malicious code in phoenix-webpack-aemsync (npm)",
-  "details": "This package is an empty loader whose only function is to pull and execute remote code outside the npm registry. Its entire 40-byte index.js is `module.exports = require(\"f9d6-inner\")`, and package.json declares that dependency as a raw tarball URL, `hxxps://paste[.]rs/O4fYb`, instead of a registry version. Installing or requiring phoenix-webpack-aemsync@1.0.0 therefore downloads and unpacks attacker-controlled code from the paste.rs paste host and immediately executes it via the re-export, with no audit trail, integrity pin, or registry provenance for that payload. The dependency tarball is fetched at install time and its contents are not verifiable from the registry. IOC: hxxps://paste[.]rs/O4fYb.",
+  "details": "Daaswebclient-common@1.0.0 is a 244-byte stub that routes execution to code hosted on a public paste service. package.json declares a single dependency, \"f9d6-inner\": \"hxxps://paste[.]rs/O4fYb\" — a raw URL in place of a registry version — and index.js is one line: module.exports = require(\"f9d6-inner\"). There are no lifecycle scripts, no bin entries and no repository. Installing or importing the package therefore fetches and runs whatever is currently stored at hxxps://paste[.]rs/O4fYb, a payload that carries no integrity pin, lives outside the registry audit trail, and can be replaced by the paste's owner at any time. The identical stub, with the same dependency spec and the same one-line index.js, is shipped by several sibling packages in the same batch: digits-common-lib@1.0.0, tmobile-employee-ui@1.0.0, tmobile-web-components@1.0.0 and cdigits-common@1.0.0, alongside other similarly named packages that copy enterprise and T-Mobile web-component / design-system naming conventions (tmobile-design-tokens, tlife-ui-components, daas-common, phoenix-commerce, ngp-api-client) to induce installs from consumers of internal scoped packages. This package is an empty loader whose only function is to pull and execute remote code outside the npm registry. Its entire 40-byte index.js is `module.exports = require(\"f9d6-inner\")`, and package.json declares that dependency as a raw tarball URL, `hxxps://paste[.]rs/O4fYb`, instead of a registry version. Installing or requiring phoenix-webpack-aemsync@1.0.0 therefore downloads and unpacks attacker-controlled code from the paste.rs paste host and immediately executes it via the re-export, with no audit trail, integrity pin, or registry provenance for that payload. The dependency tarball is fetched at install time and its contents are not verifiable from the registry. IOC: hxxps://paste[.]rs/O4fYb.",
   "affected": [
     {
       "package": {
@@ -52,6 +52,9 @@
       "category": "malware",
       "first_seen_at": "2026-12-20T20:37:21Z",
       "indicators_observed": {
+        "domain_observed": [
+          "paste[.]rs"
+        ],
         "sha256": [
           "0a0c038d213e9b73b7d9af366b7f06b64577a703265e731e4134ba65d3af8a2f"
         ],

@@ -4,10 +4,10 @@
   "aliases": [
     "MAL-2026-22156"
   ],
-  "modified": "2026-12-20T21:52:19Z",
+  "modified": "2026-12-20T23:40:27Z",
   "published": "2026-12-20T21:51:59Z",
   "summary": "Malicious code in f9d6-probe-depurl (npm)",
-  "details": "f9d6-probe-depurl@1.0.0 is a two-file, 307-byte loader package that pulls its payload from outside the npm registry. Its package.json declares a single dependency, f9d6-inner, resolved to a raw tarball URL on an anonymous temp-file host rather than to a registry package: hxxps://tmpfiles[.]org/dl/weAnhgM74dQw/f9d6-inner-1[.]0[.]0[.]tgz. The package's only source file, index.js, is the single line module.exports = require(\"f9d6-inner\"), so the downloaded tarball is fetched during install and its code is executed as soon as the package is required. Because the dependency is not served by the registry, it bypasses registry-side auditing and integrity provenance, and the tarball behind that URL can be replaced at any time by whoever controls the host. The package ships no lifecycle scripts, README or repository, and its description is the single word \"probe\"; the malicious code is not inside this tarball but in the remote f9d6-inner tarball it fetches. IOC: download URL hxxps://tmpfiles[.]org/dl/weAnhgM74dQw/f9d6-inner-1[.]0[.]0[.]tgz (host tmpfiles[.]org), dependency name f9d6-inner.",
+  "details": "Daaswebclient-common@1.0.0 is a 244-byte stub that routes execution to code hosted on a public paste service. package.json declares a single dependency, \"f9d6-inner\": \"hxxps://paste[.]rs/O4fYb\" — a raw URL in place of a registry version — and index.js is one line: module.exports = require(\"f9d6-inner\"). There are no lifecycle scripts, no bin entries and no repository. Installing or importing the package therefore fetches and runs whatever is currently stored at hxxps://paste[.]rs/O4fYb, a payload that carries no integrity pin, lives outside the registry audit trail, and can be replaced by the paste's owner at any time. The identical stub, with the same dependency spec and the same one-line index.js, is shipped by several sibling packages in the same batch: digits-common-lib@1.0.0, tmobile-employee-ui@1.0.0, tmobile-web-components@1.0.0 and cdigits-common@1.0.0, alongside other similarly named packages that copy enterprise and T-Mobile web-component / design-system naming conventions (tmobile-design-tokens, tlife-ui-components, daas-common, phoenix-commerce, ngp-api-client) to induce installs from consumers of internal scoped packages. f9d6-probe-depurl@1.0.0 is a two-file, 307-byte loader package that pulls its payload from outside the npm registry. Its package.json declares a single dependency, f9d6-inner, resolved to a raw tarball URL on an anonymous temp-file host rather than to a registry package: hxxps://tmpfiles[.]org/dl/weAnhgM74dQw/f9d6-inner-1[.]0[.]0[.]tgz. The package's only source file, index.js, is the single line module.exports = require(\"f9d6-inner\"), so the downloaded tarball is fetched during install and its code is executed as soon as the package is required. Because the dependency is not served by the registry, it bypasses registry-side auditing and integrity provenance, and the tarball behind that URL can be replaced at any time by whoever controls the host. The package ships no lifecycle scripts, README or repository, and its description is the single word \"probe\"; the malicious code is not inside this tarball but in the remote f9d6-inner tarball it fetches. IOC: download URL hxxps://tmpfiles[.]org/dl/weAnhgM74dQw/f9d6-inner-1[.]0[.]0[.]tgz (host tmpfiles[.]org), dependency name f9d6-inner.",
   "affected": [
     {
       "package": {
@@ -53,12 +53,14 @@
       "first_seen_at": "2026-12-20T21:51:59Z",
       "indicators_observed": {
         "domain_observed": [
+          "paste[.]rs",
           "tmpfiles[.]org"
         ],
         "sha256": [
           "c2704baf2528c78d98ea01961715b9ecfbf9603d83ad3e5c95e57c32c367eb1b"
         ],
         "url_observed": [
+          "hxxps://paste[.]rs/O4fYb",
           "hxxps://tmpfiles[.]org/dl/weAnhgM74dQw/f9d6-inner-1[.]0[.]0[.]tgz"
         ]
       }

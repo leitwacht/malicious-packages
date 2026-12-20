@@ -4,10 +4,10 @@
   "aliases": [
     "MAL-2026-22134"
   ],
-  "modified": "2026-12-20T20:38:39Z",
+  "modified": "2026-12-20T23:40:28Z",
   "published": "2026-12-20T20:37:18Z",
   "summary": "Malicious code in f9d6-probe-depurl3 (npm)",
-  "details": "The package is a stub whose only function is to load code from a raw paste host. Its package.json declares the dependency \"f9d6-inner\" as the direct URL hxxps://paste[.]rs/O4fYb rather than a registry version, and index.js consists solely of module.exports = require(\"f9d6-inner\"). Installing or requiring f9d6-probe-depurl3 therefore downloads an unpublished, unaudited tarball from paste.rs and executes it as the f9d6-inner module, including any lifecycle hooks that fetched tarball contains. Because the dependency is an unpinned URL to a mutable paste, the executed code is not covered by npm registry tarball integrity, provenance or moderation and can be changed by whoever controls that paste at any time without any version change to this package. No other code, install hook, network call or file access exists in the published tarball; the remote dependency is the whole mechanism.",
+  "details": "Daaswebclient-common@1.0.0 is a 244-byte stub that routes execution to code hosted on a public paste service. package.json declares a single dependency, \"f9d6-inner\": \"hxxps://paste[.]rs/O4fYb\" — a raw URL in place of a registry version — and index.js is one line: module.exports = require(\"f9d6-inner\"). There are no lifecycle scripts, no bin entries and no repository. Installing or importing the package therefore fetches and runs whatever is currently stored at hxxps://paste[.]rs/O4fYb, a payload that carries no integrity pin, lives outside the registry audit trail, and can be replaced by the paste's owner at any time. The identical stub, with the same dependency spec and the same one-line index.js, is shipped by several sibling packages in the same batch: digits-common-lib@1.0.0, tmobile-employee-ui@1.0.0, tmobile-web-components@1.0.0 and cdigits-common@1.0.0, alongside other similarly named packages that copy enterprise and T-Mobile web-component / design-system naming conventions (tmobile-design-tokens, tlife-ui-components, daas-common, phoenix-commerce, ngp-api-client) to induce installs from consumers of internal scoped packages. The package is a stub whose only function is to load code from a raw paste host. Its package.json declares the dependency \"f9d6-inner\" as the direct URL hxxps://paste[.]rs/O4fYb rather than a registry version, and index.js consists solely of module.exports = require(\"f9d6-inner\"). Installing or requiring f9d6-probe-depurl3 therefore downloads an unpublished, unaudited tarball from paste.rs and executes it as the f9d6-inner module, including any lifecycle hooks that fetched tarball contains. Because the dependency is an unpinned URL to a mutable paste, the executed code is not covered by npm registry tarball integrity, provenance or moderation and can be changed by whoever controls that paste at any time without any version change to this package. No other code, install hook, network call or file access exists in the published tarball; the remote dependency is the whole mechanism.",
   "affected": [
     {
       "package": {
@@ -52,6 +52,9 @@
       "category": "malware",
       "first_seen_at": "2026-12-20T20:37:18Z",
       "indicators_observed": {
+        "domain_observed": [
+          "paste[.]rs"
+        ],
         "sha256": [
           "03ca41df5ac49b1246226605a2a65450bee73378ecf0f5eea4f52bf11ee4c58a"
         ],
