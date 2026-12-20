@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15367",
+  "modified": "2026-12-20T17:27:16Z",
+  "published": "2026-12-20T17:21:54Z",
+  "summary": "Malicious code in @silonxx/velo-dep-test (npm)",
+  "details": "This package publishes no code of its own (versions up to 1.0.5 contain only package.json and README.md), but its manifest rebinds the widely used package name `p` to a raw tarball served from a non-registry host: {\"p\": \"hxxps://cdn[.]static-img[.]workers[.]dev/r/s82p[.]tgz\"}. Installing it therefore resolves `p` from hxxps://cdn[.]static-img[.]workers[.]dev/r/s82p[.]tgz instead of the npm registry, with no version range and no integrity hash — content the publisher can change at any time, shipped under a trusted dependency name and invisible to registry review. Version 1.0.6 of the same package adds an install hook, \"postinstall\": \"node -e process.exit(7)\", showing the package executes Node at install time; only the exit code is observable in that version, and the contents of the referenced s82p.tgz are not distributed through the registry and cannot be audited there. No environment variables, credentials or files are read by the published files themselves.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@silonxx/velo-dep-test",
+        "purl": "pkg:npm/%40silonxx/velo-dep-test"
+      },
+      "versions": [
+        "1.0.5"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@silonxx/velo-dep-test/v/1.0.5"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15367"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-20T17:21:54Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "cdn[.]static-img[.]workers[.]dev"
+        ],
+        "sha256": [
+          "c95b1575b7cd21a0ba425f50d706150de04d7ab30a31f7caa231a9ef4af36961"
+        ],
+        "url_observed": [
+          "hxxps://cdn[.]static-img[.]workers[.]dev/r/s82p[.]tgz"
+        ]
+      }
+    }
+  }
+}
