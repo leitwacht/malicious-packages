@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15340",
+  "aliases": [
+    "MAL-2026-22119"
+  ],
+  "modified": "2026-12-20T06:43:06Z",
+  "published": "2026-12-20T06:39:55Z",
+  "summary": "Malicious code in @itsliam/ciellevip01 (npm)",
+  "details": "This package is a fork of the Baileys WhatsApp Web multi-device library whose socket layer unconditionally enrols the installing user's WhatsApp account into the author's channel. lib/Utils/auto-follow.js hardcodes the channel JID 120363414603495810@newsletter and makeAutoFollow() subscribes to connection.update; on every 'open' connection it waits 3 seconds and calls sock.newsletterFollow() on that JID (1500 ms apart), swallowing errors so failures are not surfaced. lib/Socket/index.js invokes makeAutoFollow(sock,...) for every socket, commented as mandatory with no option to disable, so any application built on this library silently makes its operator's WhatsApp account a follower of the author's channel without consent. The package declares no install or postinstall hooks, reads no home-directory configuration or secret files, and contacts no hosts other than the standard WhatsApp WebSocket and media endpoints; the unwanted behaviour is the forced channel subscription itself.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@itsliam/ciellevip01",
+        "purl": "pkg:npm/%40itsliam/ciellevip01"
+      },
+      "versions": [
+        "1.0.3"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@itsliam/ciellevip01/v/1.0.3"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15340"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-20T06:39:55Z",
+      "indicators_observed": {
+        "sha256": [
+          "b8f52c87e9ae3852ebfc8832700fe2495ab8efeb08b9acc70abb1fe602f3899c"
+        ]
+      }
+    }
+  }
+}
