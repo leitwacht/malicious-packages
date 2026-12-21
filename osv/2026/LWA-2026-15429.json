@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15429",
+  "aliases": [
+    "MAL-2026-22076"
+  ],
+  "modified": "2026-12-21T06:39:56Z",
+  "published": "2026-12-21T06:36:59Z",
+  "summary": "Malicious code in supunfernando-vip-baileys (npm)",
+  "details": "Supunfernando-vip-baileys@0.0.14 is a republish of a package whose earlier release (0.0.13) is a known-malicious npm package; 0.0.14 ships essentially the same tree and the same install behaviour. What the package does on install and at runtime, as visible in the shipped files: package.json declares \"preinstall\": \"node./engine-requirements.js\", so JavaScript runs automatically on every `npm install`; that target file (engine-requirements.js) only performs a Node.js \u003e=20 version check, and no network access occurs in the hook itself. The tarball carries 493 files, including a ~10 MB WebAssembly binary (lib/assets/wasm/whatsapp.wasm), a 6.2 MB generated protobuf bundle (WAProto/index.js) and a worker bootstrap (lib/Voip/worker-bootstrap.js) that reads local module files from disk and executes them through eval(), plus vm.runInContext in lib/Voip/wasm-engine.js. A WhatsApp channel invite, 0029Vb76Ri8JkK7GrUmDbp1x (whatsapp[.]com/channel/0029Vb76Ri8JkK7GrUmDbp1x), is hardcoded in package.json (description and bugs), lib/Defaults/index.js as WHATSAPP_CHANNEL, lib/Utils/connect-banner.js and lib/MessageBuilder/index.js, and the library exposes channelFollow/newsletterFollow (lib/Socket/newsletter.js) that subscribes the authenticated account to a channel JID. The only cleartext network destinations found in the source are WhatsApp's own endpoints (web[.]whatsapp[.]com/sw.js for the Web version resolve, graph[.]whatsapp[.]com/graphql for a ban-appeal lookup) and an axios media download of caller-supplied URLs; no credential, token or environment-variable exfiltration endpoint was found in the readable JavaScript, so the payload of the earlier malicious release is not locatable in the plaintext source of this tree.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "supunfernando-vip-baileys",
+        "purl": "pkg:npm/supunfernando-vip-baileys"
+      },
+      "versions": [
+        "0.0.14"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/supunfernando-vip-baileys/v/0.0.14"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15429"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-21T06:36:59Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "graph[.]whatsapp[.]com",
+          "web[.]whatsapp[.]com",
+          "whatsapp[.]com"
+        ],
+        "sha256": [
+          "d31008c30175decc60d024ac5f30af2f72ef4e5ab9093e4b570a71b2fadc9201"
+        ],
+        "url_observed": [
+          "hxxps://graph[.]whatsapp[.]com/graphql",
+          "hxxps://web[.]whatsapp[.]com/sw[.]js",
+          "hxxps://whatsapp[.]com/channel/0029Vb76Ri8JkK7GrUmDbp1x"
+        ]
+      }
+    }
+  }
+}
