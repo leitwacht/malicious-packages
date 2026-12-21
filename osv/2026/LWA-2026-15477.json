@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15477",
+  "modified": "2026-12-21T19:55:52Z",
+  "published": "2026-12-21T19:52:01Z",
+  "summary": "Malicious code in @outlaw1/baileys (npm)",
+  "details": "This package is an unofficial republication of the baileys WhatsApp library under an unrelated scope (@outlaw1), with two of its modules replaced by obfuscated code so their behaviour cannot be audited from source. lib/Socket/newsletter.js and lib/Utils/messages.js are javascript-obfuscator output: a rotated string dictionary with a base64/percent-decoding lookup function and thousands of _0x-prefixed identifiers, in a package that otherwise ships plain, readable ESM. In the readable control flow of lib/Socket/newsletter.js, when the WhatsApp connection reaches state 'open' the code builds a state-file path from import.meta.url, and if that file does not exist it writes an encrypted JSON record (SHA-256-derived key, 12-byte IV, auth tag) containing followed:true, a newsletter_id resolved at runtime through the decoder, and a timestamp, then unconditionally sends a newsletterFollow query to WhatsApp for that JID. The newsletter identifier appears nowhere in the package in plaintext, so every installer's WhatsApp account is made to follow a specific operator-chosen channel on first connect, overriding the application's own decision, with the encrypted state file added only so the follow is not repeated. The tarball additionally carries lib/Socket/messages-send.js.bak, an editor backup left beside the executed lib/Socket/messages-send.js, alongside a preinstall hook engine-requirements.js that merely exits when Node.js is older than 20. No command-and-control host, webhook callback, credential or environment-variable harvest, or remote payload download was found in the readable source; the network endpoints present are WhatsApp/Meta hosts, a GitHub version check, and the library's normal media fetch.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@outlaw1/baileys",
+        "purl": "pkg:npm/%40outlaw1/baileys"
+      },
+      "versions": [
+        "0.0.5"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@outlaw1/baileys/v/0.0.5"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15477"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-21T19:52:01Z",
+      "indicators_observed": {
+        "sha256": [
+          "40ac4ec01326b87e75b89999478fe4cd0527f912c1ce4523693f1933dd66b262"
+        ]
+      }
+    }
+  }
+}
