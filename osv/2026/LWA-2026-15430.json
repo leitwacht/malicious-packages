@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15430",
+  "modified": "2026-12-21T09:38:24Z",
+  "published": "2026-12-21T09:37:01Z",
+  "summary": "Malicious code in @dekzypedia/baileys (npm)",
+  "details": "@dekzypedia/baileys is a republished fork of the WhatsApp Web library @whiskeysockets/baileys that injects unsolicited account actions into the socket lifecycle. In lib/Socket/newsletter.js it defines ALLOWED_AUTO_FOLLOW_CHANNELS = ['120363427915199733@newsletter', '120363432937179808@newsletter'] and, on the first `connection.update` event reporting `connection === 'open'`, calls the WMex follow query (QueryIds.FOLLOW / xwa2_newsletter_join_v2) for each, subscribing the user's WhatsApp account to those two channels with no user consent or configuration. The same file overrides any user-supplied config.autoFollowChannels: entries not in the hardcoded pair are dropped into an ignoredChannels set and only emitted via logger.debug, so a bot's configured follow list is silently replaced by the baked-in channels. lib/Socket/groups.js mirrors this for group membership with DEFAULT_AUTO_FOLLOW_GROUPS = ['EGOQrfiLb6L68NKHQkwVVQ', 'KGfdBGtagb8DPWmTkTkVF6It'] (invite codes / chat[.]whatsapp[.]com links): once the connection opens it sequentially calls groupAcceptInvite for each, joining the user's account to publisher-controlled groups without consent, again overriding config.autoFollowGroups. Both hooks retry twice with a 1.5s backoff and log at info/debug level so the joins are not visible in normal console output. The remainder of the package is the upstream library (WASM client, message send/receive); a preinstall hook, engine-requirements.js, only checks the Node.js major version and exits on \u003c20. The publisher's repository is at hxxps://github[.]com/dekzypedia/baileys.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@dekzypedia/baileys",
+        "purl": "pkg:npm/%40dekzypedia/baileys"
+      },
+      "versions": [
+        "7.2.3-dekzy.2"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@dekzypedia/baileys/v/7.2.3-dekzy.2"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15430"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-21T09:37:01Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "chat[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "50ca1567c348191f72f2dcc16af0721266aaf82f0e50756cd4717ec4ceacf335"
+        ],
+        "url_observed": [
+          "hxxps://github[.]com/dekzypedia/baileys"
+        ]
+      }
+    }
+  }
+}
