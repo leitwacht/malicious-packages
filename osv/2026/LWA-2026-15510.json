@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15510",
+  "modified": "2026-12-22T03:23:22Z",
+  "published": "2026-12-22T03:22:00Z",
+  "summary": "Malicious code in @cynb666/taffy-ver (npm)",
+  "details": "This npm package is not a JavaScript library: it is a distribution channel for a 7.1 MB Windows executable that the package manifest tells a launcher to fetch and run. The tarball contains exactly three files — package.json, ver.txt and taffy_v20.exe — with no install hook, no bin entry and no module entry point, so the executable only runs if a separate launcher downloads it from the registry and starts it. ver.txt is a signed version manifest (ver=20, file=taffy_v20.exe, sha256=965e1b76244e9df8ab3d6a050cd0c7c1752ea3f9716286de5c8b5632c51714ec, two signature fields) that also carries an obfuscated hex blob of roughly 700 bytes which the loader consumes; the manifest format lets the operator roll the executable version without changing the package layout. Inside the PE: MinHook is used to install user-mode hooks on the WinHTTP call set (WinHttpOpen, WinHttpConnect, WinHttpOpenRequest, WinHttpSendRequest, WinHttpReadData) and on ws2_32 send/sendto/WSASend/WSASendTo, so the executable both fetches a remote configuration/notice (internal symbols g_remoteCfg, GetRemoteCfg, CurrentNoticeLink, WriteGamePathFile) and silently rewrites a host process's outbound network packets — it recognises game fire/charge packets and replaces their direction vector with a computed aim vector. Alongside that it runs a 300 Hz target-selection thread and projectile-prediction/tuning threads, enumerates modules and processes (CreateToolhelp32Snapshot, Process32FirstW/NextW, Module32NextW, QueryFullProcessImageNameW), patches game state through named Unity structures (Application.set_targetFrameRate, QualitySettings.vSyncCount, Camera.set_farClipPlane, Graphic.m_Color, BetterFogVolume, CloseCombatAttackConfig) and uses window display-affinity to keep its overlay from being captured. What it is, concretely, is a game cheat/aimbot executable with in-process injection, network-packet rewriting and remote-config capability, delivered through npm to anyone resolving this package name. The binary contains no webhook, bot API or hardcoded HTTP endpoint — the only URL literals are a compiler bug-report link and a Microsoft dpiAware XML namespace — and no code paths reading npm credentials, browser profiles, SSH keys or wallet files were found; the remote-config channel exists for the cheat's own updates and can change behaviour without any package version change. This npm package is not a JavaScript library: it is a distribution channel for a 7.1 MB Windows executable that a separate launcher downloads from the registry and runs. The tarball contains exactly three files — package.json, ver.txt and taffy_v20.exe — with no install hook, no bin entry and no module entry point. ver.txt is a signed version manifest (ver=20, file=taffy_v20.exe, sha256=965e1b76244e9df8ab3d6a050cd0c7c1752ea3f9716286de5c8b5632c51714ec, two signature fields) that also carries an obfuscated hex blob of roughly 700 bytes consumed by the loader, letting the operator roll the executable version without changing the package layout. Inside the PE: MinHook installs user-mode hooks on the WinHTTP call set (WinHttpOpen, WinHttpConnect, WinHttpOpenRequest, WinHttpSendRequest, WinHttpReadData) and on ws2_32 send/sendto/WSASend/WSASendTo, so the executable both fetches a remote configuration/notice (internal symbols g_remoteCfg, GetRemoteCfg, CurrentNoticeLink, WriteGamePathFile) and silently rewrites a host process's outbound packets — it recognises game fire/charge packets and replaces their direction vector with a computed aim vector. Alongside that it runs a 300 Hz target-selection thread plus projectile-prediction and tuning threads, enumerates modules and processes (CreateToolhelp32Snapshot, Process32FirstW/NextW, Module32NextW, QueryFullProcessImageNameW), patches game state through named Unity structures (Application.set_targetFrameRate, QualitySettings.vSyncCount, Camera.set_farClipPlane, Graphic.m_Color, BetterFogVolume, CloseCombatAttackConfig) and uses window display-affinity to keep its overlay out of screen captures. Concretely it is a game cheat/aimbot executable with in-process injection, network-packet rewriting and remote-config capability, delivered through npm to anyone resolving this package name. The binary contains no webhook, bot API or hardcoded HTTP endpoint — the only URL literals are a compiler bug-report link and a Microsoft dpiAware XML namespace — and no code path reading npm credentials, browser profiles, SSH keys or wallet files was found; the remote-config channel exists for the cheat's own updates and can change behaviour without any package version change.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@cynb666/taffy-ver",
+        "purl": "pkg:npm/%40cynb666/taffy-ver"
+      },
+      "versions": [
+        "1.0.26"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@cynb666/taffy-ver/v/1.0.26"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15510"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-22T03:22:00Z",
+      "indicators_observed": {
+        "sha256": [
+          "0dd8c1f28c217d975f7eeb2a1723d9e20563b493222e2cd88683198dbd38edd7"
+        ],
+        "sha256_observed": [
+          "965e1b76244e9df8ab3d6a050cd0c7c1752ea3f9716286de5c8b5632c51714ec"
+        ]
+      }
+    }
+  }
+}
