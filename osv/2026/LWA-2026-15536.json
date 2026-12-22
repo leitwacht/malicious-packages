@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15536",
+  "modified": "2026-12-22T13:10:02Z",
+  "published": "2026-12-22T12:52:03Z",
+  "summary": "Malicious code in @silonxx/velo-build-test (npm)",
+  "details": "Version 1.0.0 of this package installs a dependency-confusion / install-protocol probe. It declares a dependency named \"bufferutil\" pointing at the local path file:/usr/local/lib/node_modules/corepack-does-not-exist instead of the real registry package, and its install lifecycle hook is \"node build-check.js \u0026\u0026 node-gyp rebuild\". build-check.js computes 100 plus the Node.js major version and exits immediately, deliberately failing the install; the 18-byte binding.gyp exists only so node-gyp rebuild is attempted. The package reads no environment variables, credentials or user files, makes no network requests, and decodes or executes no payload — its observable behaviour is the failed install and the dependency-name collision.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@silonxx/velo-build-test",
+        "purl": "pkg:npm/%40silonxx/velo-build-test"
+      },
+      "versions": [
+        "1.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-829",
+            "name": "Inclusion of Functionality from Untrusted Control Sphere"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@silonxx/velo-build-test/v/1.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15536"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "dependency_confusion",
+      "first_seen_at": "2026-12-22T12:52:03Z",
+      "indicators_observed": {
+        "sha256": [
+          "f8ddfae6a607bbb23fd87d4deede9fc3d2448743412c831cdd5147eb6edc9cc2"
+        ]
+      }
+    }
+  }
+}
