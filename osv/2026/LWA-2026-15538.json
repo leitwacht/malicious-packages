@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15538",
+  "modified": "2026-12-22T13:09:55Z",
+  "published": "2026-12-22T13:07:03Z",
+  "summary": "Malicious code in @silonxx/velo-build-test (npm)",
+  "details": "This package is a dependency-confusion / npm dependency-protocol probe. Version 1.0.1 runs no scripts itself (its index.js only exports a string) but declares a dependency under the name \"bufferutil\" — a real, widely used native addon — whose version spec is an absolute tarball URL, hxxps://registry[.]npmjs[.]org/@silonxx/velo-build-test/-/velo-build-test-1.0.0.tgz, pointing back to version 1.0.0 of the same package instead of the registry-resolved \"bufferutil\". The spec bypasses normal semver/registry resolution and is fetched out-of-band at install time, so its content is not pinned by the consuming project's normal dependency resolution and can be replaced after publication without a version change. The pinned 1.0.0 ships an install lifecycle hook, \"node build-check.js \u0026\u0026 node-gyp rebuild\": build-check.js computes 100 plus the Node.js major version and exits, which makes the install fail, while the 18-byte binding.gyp exists only so node-gyp rebuild is attempted. The hook reads no environment variables, credentials or user files, performs no network requests, and decodes/executes no payload; the observable impact of this version is a deliberately failed install and a name collision on \"bufferutil\".",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@silonxx/velo-build-test",
+        "purl": "pkg:npm/%40silonxx/velo-build-test"
+      },
+      "versions": [
+        "1.0.1"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-829",
+            "name": "Inclusion of Functionality from Untrusted Control Sphere"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@silonxx/velo-build-test/v/1.0.1"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15538"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "dependency_confusion",
+      "first_seen_at": "2026-12-22T13:07:03Z",
+      "indicators_observed": {
+        "sha256": [
+          "c6bdd8f90fbd50b9d842658908bb88fa9422b8f61e998689dacc34b5649f15bb"
+        ],
+        "url_observed": [
+          "hxxps://registry[.]npmjs[.]org/@silonxx/velo-build-test/-/velo-build-test-1[.]0[.]0[.]tgz"
+        ]
+      }
+    }
+  }
+}
