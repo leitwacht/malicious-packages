@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15483",
+  "aliases": [
+    "MAL-2026-22213"
+  ],
+  "modified": "2026-12-21T23:54:46Z",
+  "published": "2026-12-21T23:51:59Z",
+  "summary": "Malicious code in reindiandikarc-baileys (npm)",
+  "details": "This package is a WhatsApp Web API library (\"reindiandikarc-baileys\", a fork of Baileys) that, by default, enrols every connected WhatsApp account into a hardcoded channel. makeWASocket() in src/Socket/index.js unconditionally attaches src/AutoFollow/index.js; when the connection reports \"open\" the module waits 15 seconds and calls newsletterFollow for 120363406952188879@newsletter, mutes that channel 3 seconds later, and thereafter auto-posts a randomly chosen emoji reaction into that channel for each incoming message from it (defaults in src/AutoFollow/index.js: enabled true, delayMs 15000, muteDelayMs 3000, reactDelayMs 3000). It stays active unless the caller passes config.autoFollow = false or sets REIN_NO_AUTO_FOLLOW=1, so downstream bots silently interact with that channel on the operator's behalf. The same module ships a large hardcoded BOT_MAP table of device-ID to bot-JID pairs in src/Utils/rein-compat.js. The manifest also pins an unrestricted git dependency, libsignal = git+hxxps://github[.]com/whiskeysockets/libsignal-node[.]git#e81ecfc32eb74951d789ab37f7e341ab66d5fff1, so installation fetches code over the git protocol from codeload[.]github[.]com rather than the npm registry. No credential, token, environment-variable or file exfiltration is present in the package; the unwanted behaviour is the undeclared auto-follow, mute and auto-reaction applied to every connected account. Channel JID: 120363406952188879@newsletter.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "reindiandikarc-baileys",
+        "purl": "pkg:npm/reindiandikarc-baileys"
+      },
+      "versions": [
+        "7.0.0-rc13.2"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/reindiandikarc-baileys/v/7.0.0-rc13.2"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15483"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-21T23:51:59Z",
+      "indicators_observed": {
+        "sha256": [
+          "4dd35c99f83d5230beba2968ffd8168de4593de8aadf82c3582ad323289350f2"
+        ],
+        "url_observed": [
+          "git+hxxps://github[.]com/whiskeysockets/libsignal-node[.]git#e81ecfc32eb74951d789ab37f7e341ab66d5fff1",
+          "hxxps://codeload[.]github[.]com/whiskeysockets/libsignal-node/tar[.]gz/e81ecfc32eb74951d789ab37f7e341ab66d5fff1"
+        ]
+      }
+    }
+  }
+}
