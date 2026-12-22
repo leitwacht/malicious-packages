@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15520",
+  "modified": "2026-12-22T08:38:33Z",
+  "published": "2026-12-22T08:37:02Z",
+  "summary": "Malicious code in @silonxx/local-dep-test (npm)",
+  "details": "This package is a reconnaissance helper for npm local-dependency probing. It declares a non-registry dependency, \"localdep\": \"file:...\", aimed at the installing host's global Node tree: version 1.0.0 points at /usr/local/lib/node_modules/corepack-does-not-exist, and 1.0.1 points at /usr/local/lib/node_modules/corepack. The shipped module package/index.js resolves that specifier with require.resolve('localdep/package.json'), recursively enumerates the resolved directory (skipping node_modules), reads the dependency's package.json, and returns the absolute directory path, the file count, the first 15 relative file paths, the resolved name and version, and the SHA-256 of that manifest. The description says \"Test package, no functionality\" while the code does the opposite. The package itself performs no network access, no process execution, no environment or credential reads, and contains no token or credential strings — the impact is host filesystem fingerprinting plus manifest hashing through a dependency specifier that bypasses ordinary registry dependency pinning.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@silonxx/local-dep-test",
+        "purl": "pkg:npm/%40silonxx/local-dep-test"
+      },
+      "versions": [
+        "1.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@silonxx/local-dep-test/v/1.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15520"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-22T08:37:02Z",
+      "indicators_observed": {
+        "sha256": [
+          "e54388f9580c792b47f7ccf235f2ef50e32d43cb4c3f999cd644c4de2f61997b"
+        ]
+      }
+    }
+  }
+}

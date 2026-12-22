@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15522",
+  "modified": "2026-12-22T08:38:51Z",
+  "published": "2026-12-22T08:37:04Z",
+  "summary": "Malicious code in @silonxx/local-dep-test (npm)",
+  "details": "@silonxx/local-dep-test@1.0.2 contains no code — index.js is an empty `module.exports = {};` — and its only payload is a malicious dependency declaration in package.json: `\"dependencies\": { \"localdep\": \"file:/proc/1/cwd/package.json\" }`. The package ships no `localdep` directory, so the spec resolves a path on the *installing* machine — the working directory of the installing process — rather than anything in the package. Installing this package therefore instructs the package manager to treat a file chosen by the local environment as a dependency, the local-path/registry-resolution probing technique used to test for dependency-confusion and local-file dependency abuse before a real payload is published. There is no install hook, so nothing executes on its own: the risk arrives when a consumer runs the install and the resolver follows the absolute `file:` path. The tarball is 291 bytes in total and contains only package.json and index.js. No network IOCs — the payload is the path string itself: file:/proc/1/cwd/package.json referenced by the declared dependency alias localdep.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@silonxx/local-dep-test",
+        "purl": "pkg:npm/%40silonxx/local-dep-test"
+      },
+      "versions": [
+        "1.0.2"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-829",
+            "name": "Inclusion of Functionality from Untrusted Control Sphere"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@silonxx/local-dep-test/v/1.0.2"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15522"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "dependency_confusion",
+      "first_seen_at": "2026-12-22T08:37:04Z",
+      "indicators_observed": {
+        "sha256": [
+          "a5e8e948a581056b41b8d0ffa8d5769d5a5682d04bdbc4a27d1ce8e768fa4f54"
+        ],
+        "url_observed": [
+          "file:/proc/1/cwd/package[.]json"
+        ]
+      }
+    }
+  }
+}
