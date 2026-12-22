@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15487",
+  "modified": "2026-12-22T03:09:16Z",
+  "published": "2026-12-22T03:07:15Z",
+  "summary": "Malicious code in @cynb666/taffy-ver (npm)",
+  "details": "These versions of the package are not JavaScript libraries: each tarball holds a native Windows executable (a versioned taffy_v*.exe PE, ~6.6-6.8MB) plus a version manifest (ver.txt: ver, file, sha256, a signature field and a hex-encoded blob) and a package.json that declares no scripts, no bin entries and no dependencies. There is no install lifecycle hook, so the binary only runs if a user downloads and launches it. The executable is an in-game cheat and process injector: it injects a DLL (Taffy.dll) into the game process, installs Present/OnGUI and input hooks, reads game memory to render an entity \"ESP\" overlay with aim-assist, and dumps IL2CPP class data to C:\\ProgramData\\CzrEsp_dump.txt. It links the WinHTTP client and its configuration table contains the keys min_ver, inject_enable, notice, notice_url, fallback_url and blob, describing a remote launcher version/notice channel; no plaintext domain, URL or IP appears in these packages — the endpoint and configuration travel as the hex-encoded blob in ver.txt and as obfuscated string tables inside the binary. No credential, browser-profile, wallet or persistence paths are present.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@cynb666/taffy-ver",
+        "purl": "pkg:npm/%40cynb666/taffy-ver"
+      },
+      "versions": [
+        "1.0.12"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@cynb666/taffy-ver/v/1.0.12"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15487"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-22T03:07:15Z",
+      "indicators_observed": {
+        "path_observed": [
+          "C:\\ProgramData\\CzrEsp_dump.txt"
+        ],
+        "sha256": [
+          "de1363fbec6e49ba393520d11cf2422a7c00c3967a10b54b97acce78d0e2e8cd"
+        ]
+      }
+    }
+  }
+}

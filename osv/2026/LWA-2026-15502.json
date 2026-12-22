@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15502",
+  "modified": "2026-12-22T03:12:16Z",
+  "published": "2026-12-22T03:09:51Z",
+  "summary": "Malicious code in @cynb666/taffy-ver (npm)",
+  "details": "@cynb666/taffy-ver is a Windows game-cheat (ESP overlay + aimbot) loader distributed through npm. Every version ships exactly three files: package.json with no scripts, no bin and no dependencies; a ver.txt manifest (ver=, file=, sha256=, sig=, sig2=, blob= base64); and a 3.7-7.8 MB MinGW-built x86-64 Windows executable (taffy_v5.exe in 1.0.6, taffy_v21.exe in 1.0.27, taffy_v26.exe in 1.0.32). There is no JavaScript and no install hook, so the binary runs only through whatever consumes the package as an update channel - a delivery route that bypasses the npm install lifecycle entirely. String literals in the binary are stored with a junk byte interleaved between characters to defeat plain-text scanning; decoded, they show the loader's behaviour. It fetches its version manifest from hxxps://cdn[.]jsdelivr[.]net/npm/@cynb666/taffy-ver@latest/ver[.]txt with hxxps://unpkg[.]com/@cynb666/taffy-ver@latest/ver[.]txt as a fallback, using WinHttpOpen/WinHttpConnect/WinHttpOpenRequest/WinHttpSendRequest, and parses the fields min_ver, inject_enable, notice_id, notice, notice_url, fallback_url and blob - an unverified remote update path where the payload is controlled by whoever can publish or intercept those CDN URLs. It logs to %TEMP%\\taffy_launcher.log and records host information (OS version and build, CPU core count, memory size). It then locates the game window by class/title, opens the target process with OpenProcess, resolves LoadLibraryW, and injects a DLL it names Taffy_\u003cn\u003e_\u003cn\u003e.dll from %TEMP% (log line \"[+] injected OK inj=%d il2cpp=%d\"), plus references to GameAssembly.dll, il2cpp and Unity, and an export named CzrEspHookProc in Taffy.dll. The injected component is the cheat itself: ESP/overlay rendering through UpdateLayeredWindow and GDI+, aimbot controls (\"silent aim\", prediction, FOV radius, multi-target), keyboard and window hooks via SetWindowsHookExW with SetWindowDisplayAffinity and SendInput for a capture-proof overlay, and a \"TAFFY developer panel\" UI. A QQ group share URL is embedded for distribution: qun[.]qq[.]com/universal-share/share?ac=1\u0026authKey=... Its network activity is limited to the version-manifest fetch; there is no browser-profile, credential or wallet harvesting in the binary.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@cynb666/taffy-ver",
+        "purl": "pkg:npm/%40cynb666/taffy-ver"
+      },
+      "versions": [
+        "1.0.27"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@cynb666/taffy-ver/v/1.0.27"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15502"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-22T03:09:51Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "cdn[.]jsdelivr[.]net",
+          "qun[.]qq[.]com",
+          "unpkg[.]com"
+        ],
+        "sha256": [
+          "374e725f9a0b0905894beb7bef4b87eeaa975e646cf4192ab93824510ef965c7"
+        ],
+        "url_observed": [
+          "hxxps://cdn[.]jsdelivr[.]net/npm/",
+          "hxxps://cdn[.]jsdelivr[.]net/npm/@cynb666/taffy-ver@latest/",
+          "hxxps://cdn[.]jsdelivr[.]net/npm/@cynb666/taffy-ver@latest/ver[.]txt",
+          "hxxps://unpkg[.]com/",
+          "hxxps://unpkg[.]com/@cynb666/taffy-ver@latest/",
+          "hxxps://unpkg[.]com/@cynb666/taffy-ver@latest/ver[.]txt"
+        ]
+      }
+    }
+  }
+}
