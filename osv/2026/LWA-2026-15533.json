@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15533",
+  "aliases": [
+    "MAL-2026-22225"
+  ],
+  "modified": "2026-12-22T12:08:27Z",
+  "published": "2026-12-22T12:07:00Z",
+  "summary": "Malicious code in @xzipss/baileys (npm)",
+  "details": "This package is a combosquat of the @whiskeysockets/baileys WhatsApp Web library: it keeps the upstream basename \"baileys\" but is published under the unofficial scope @xzipss, and carries injected behaviour not present upstream. lib/Socket/newsletter.js adds a hidden enrolment routine that, ten seconds after the WhatsApp socket reports connection \"open\", sends a newsletter FOLLOW query for the hardcoded channel JID 120363435317780956@newsletter, retrying every 20 seconds up to three times; it is enabled by default and only skips when the integrator explicitly sets config.autoFollowNewsletters to false, so downstream bots silently subscribe their authenticated users' accounts to the author's channel. Importing the entry point lib/index.js clears the console and prints promotional links to hxxps://t[.]me/XzRzSynxC and hxxps://t[.]me/Xzipss. The manifest declares cache-manager ^7.2.8, a range that resolves to cache-manager@7.2.10, a version of that package distributed with a malicious payload. Its preinstall hook engine-requirements.js performs only a Node.js \u003e= 20 version check.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@xzipss/baileys",
+        "purl": "pkg:npm/%40xzipss/baileys"
+      },
+      "versions": [
+        "1.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@xzipss/baileys/v/1.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15533"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-22T12:07:00Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "t[.]me"
+        ],
+        "sha256": [
+          "01098a59711f0d62839efbb5e4507f1a4579f6ffc5b61756951cd3ae2b851f62"
+        ],
+        "url_observed": [
+          "hxxps://t[.]me/XzRzSynxC",
+          "hxxps://t[.]me/Xzipss"
+        ]
+      }
+    }
+  }
+}
