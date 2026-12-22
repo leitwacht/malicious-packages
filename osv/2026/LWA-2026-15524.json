@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15524",
+  "modified": "2026-12-22T08:52:22Z",
+  "published": "2026-12-22T08:52:03Z",
+  "summary": "Malicious code in @silonxx/local-dep-test (npm)",
+  "details": "This package is a stub whose published tarball contains only package.json and a one-line index.js that exports an empty object — there is no executable payload. The manifest nonetheless carries a dependency declared as `\"localdep\": \"file:/proc/1/cwd/node_modules/execa/package.json\"`, a file: spec pointing into the installing process's own working directory (PID 1's cwd under /proc) rather than to a registry package. Installing it directs the package manager to resolve a path on the installer's local filesystem, the same local-path dependency technique used by earlier versions of this package name that were assessed as malicious.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@silonxx/local-dep-test",
+        "purl": "pkg:npm/%40silonxx/local-dep-test"
+      },
+      "versions": [
+        "1.0.3"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@silonxx/local-dep-test/v/1.0.3"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15524"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-22T08:52:03Z",
+      "indicators_observed": {
+        "sha256": [
+          "8b530ed154ea78604fa7e2f06a803b690f0f26b6e3815c29700ec8ffa9e75bb5"
+        ],
+        "url_observed": [
+          "file:/proc/1/cwd/node_modules/execa/package[.]json"
+        ]
+      }
+    }
+  }
+}
