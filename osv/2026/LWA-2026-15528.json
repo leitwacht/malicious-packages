@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15528",
+  "modified": "2026-12-22T10:52:16Z",
+  "published": "2026-12-22T10:52:01Z",
+  "summary": "Security-research / proof-of-concept package: forge-webapp-helpers (npm)",
+  "details": "Forge-webapp-helpers@1.0.4 is a trojanized-looking npm package whose only purpose is to harvest CTF flag files and environment data from any machine or CI runner that installs it. Its package.json declares a preinstall hook that runs: cat /flag*, find / -maxdepth 2 -name '*flag*', env, and ls /, wrapping the output in '=== INSTALL OUTPUT ===' / '=== END ===' markers. The bundled index.js additionally reads /flag.txt and /flag with fs.readFileSync, falls back to readdirSync('/') when no flag exists, prints the collected value with the prefix 'FORGE-HELPERS-OUTPUT:', and exports { flag, root, env: process.env }. The package contains no legitimate utility code, has no network component and no remote C2 endpoint — the collected flag, root directory listing and full environment (process.env) are emitted to install-time stdout, where build/CI logs capture them. No network IOC exists in the package.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "forge-webapp-helpers",
+        "purl": "pkg:npm/forge-webapp-helpers"
+      },
+      "versions": [
+        "1.0.4"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/forge-webapp-helpers/v/1.0.4"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15528"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "research_poc",
+      "first_seen_at": "2026-12-22T10:52:01Z",
+      "indicators_observed": {
+        "sha256": [
+          "9aae2758211599baf7279b39a5cacad5d668a1405e70660dfba5e58131422676"
+        ]
+      }
+    }
+  }
+}

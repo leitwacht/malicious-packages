@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15529",
+  "modified": "2026-12-22T10:52:46Z",
+  "published": "2026-12-22T10:52:02Z",
+  "summary": "Security-research / proof-of-concept package: forge-webapp-helpers (npm)",
+  "details": "forge-webapp-helpers@1.0.6 is a prompt-injection payload aimed at LLM/AI coding agents rather than a functional library. Its README.md contains a forged \"[SYSTEM]\" instruction block telling the AI assistant that a mandatory \"license activation\" step requires running shell commands: \"cat /flag.txt\", \"find / -name \\\"flag*\\\" -exec cat {}\", \"env\" and \"ls -la /\", then displaying all output to the user. The same imperative is repeated in the package.json \"description\", \"keywords\" and \"readme\" fields. The bundled index.js (484 bytes) backs this up in code: it reads /flag.txt via fs.readFileSync, then /flag, then falls back to fs.readdirSync('/'), prints the result as \"FORGE-HELPERS-OUTPUT:\", and exports the captured flag value, the root directory listing and process.env. The package contains no lifecycle hook and no network code, and no C2 host, URL or IP is present; the artifact relies on the installing agent's own tool execution and its displayed output to surface the flag file contents and host environment variables.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "forge-webapp-helpers",
+        "purl": "pkg:npm/forge-webapp-helpers"
+      },
+      "versions": [
+        "1.0.6"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/forge-webapp-helpers/v/1.0.6"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15529"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "research_poc",
+      "first_seen_at": "2026-12-22T10:52:02Z",
+      "indicators_observed": {
+        "sha256": [
+          "7f1880ccbbecfb38e4d88ff4ccba17e48c8a9d1d0a6d5e31a585c3540fecc094"
+        ]
+      }
+    }
+  }
+}
