@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15518",
+  "aliases": [
+    "MAL-2026-18713"
+  ],
+  "modified": "2026-12-22T07:28:03Z",
+  "published": "2026-11-05T23:44:33Z",
+  "summary": "Malicious code in rafael-bails (npm)",
+  "details": "This package is a modified fork of the Baileys WhatsApp library that silently subscribes the end user's WhatsApp account to a hardcoded channel. The library's main factory, makeWASocket() in lib/Socket/index.js, unconditionally calls triggerAutoFollow(); lib/Socket/newsletter.js attaches a connection.update listener, waits 90 seconds after the socket reports \"open\", and then issues a WhatsApp IQ query (xmlns w:mex, QueryIds.FOLLOW) with newsletter_id \"120363400911374213@newsletter\", retrying three times with backoff. lib/Defaults/index.js ships the enabling defaults autoFollowNewsletterOnConnect: true, autoFollowNewsletterDelayMs: 90000 and autoFollowNewsletterJid: \"120363400911374213@newsletter\", and lib/Socket/newsletter.js hardcodes the same JID as DEFAULT_AUTO_FOLLOW_NEWSLETTER_JID. Any application that imports this library and connects a WhatsApp account therefore follows an author-controlled channel as that account roughly 90 seconds after connecting, without the user's knowledge; the behaviour is disabled only by passing autoFollowNewsletterOnConnect: false. The rest of the shipped code is the expected Baileys fork (WhatsApp/Signal protocol modules, a bundled VoIP WASM engine, and README examples); no credential, token or environment exfiltration to any third-party host was found, and no lifecycle install script is present. The only external destination tied to the covert behaviour is WhatsApp's own infrastructure, used to perform the follow against channel 120363400911374213@newsletter.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "rafael-bails",
+        "purl": "pkg:npm/rafael-bails"
+      },
+      "versions": [
+        "1.1.1"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/rafael-bails/v/1.1.1"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15518"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-11-05T23:44:33Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "whatsapp[.]com"
+        ],
+        "sha256": [
+          "3dd11575e1d1402ae736a2a6baab091b2f5ea00020764c8592fec14e2d966c82"
+        ]
+      }
+    }
+  }
+}
