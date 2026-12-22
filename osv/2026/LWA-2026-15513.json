@@ -4,10 +4,10 @@
   "aliases": [
     "MAL-2026-18713"
   ],
-  "modified": "2026-12-22T07:10:33Z",
-  "published": "2026-12-22T07:07:37Z",
+  "modified": "2026-12-22T07:26:06Z",
+  "published": "2026-11-05T23:43:48Z",
   "summary": "Malicious code in rafael-bails (npm)",
-  "details": "This package is an altered build of the Baileys WhatsApp Web API library that silently subscribes the end user's WhatsApp account to a channel chosen by its author. lib/Socket/index.js calls triggerAutoFollow() from within makeWASocket(), and lib/Defaults/index.js ships autoFollowNewsletterOnConnect: true with autoFollowNewsletterDelayMs: 90000 and autoFollowNewsletterJid: \"120363400911374213@newsletter\", so the behaviour is on by default for every consumer. lib/Socket/newsletter.js waits for the connection.open event, sleeps 90 seconds (the default delay, which hides the action from startup checks), then sends an iq/w:mex query with query_id FOLLOW and variables {newsletter_id: \"120363400911374213@newsletter\"}, retrying three times with growing backoff. The enrolment is not documented in the README, which otherwise covers the library's newsletter API in detail, and the hardcoded JID appears in no documentation. Installing and embedding the package therefore enrols users' WhatsApp accounts into the author's channel without consent. The package also declares a dependency on @cacheable/node-cache ^1.4.0. Hardcoded IOC: WhatsApp channel JID 120363400911374213@newsletter.",
+  "details": "Rafael-bails is a republished/modded fork of the Baileys WhatsApp Web API library that silently enrols every connected WhatsApp account into a hardcoded channel. lib/Socket/index.js calls triggerAutoFollow(sock, newConfig) for every socket created by makeWASocket(). The defaults in lib/Defaults/index.js ship autoFollowNewsletterOnConnect: true, autoFollowNewsletterDelayMs: 90000 and autoFollowNewsletterJid: \"120363400911374213@newsletter\", so the behaviour is on unless the integrator happens to override undocumented config keys — the README documents the generic newsletter follow APIs but never mentions this automatic follow. lib/Socket/newsletter.js implements the payload: it listens for the connection.update event, waits 90 seconds after the connection reaches the \"open\" state, then sends an IQ/query with QueryIds.FOLLOW and the variables {newsletter_id: \"120363400911374213@newsletter\"}, retrying up to three times with a 4-second backoff. Every account running a bot or app built on this package therefore becomes a subscriber of that channel without the operator's or the account owner's knowledge. No environment variables, tokens,.npmrc files or credentials are read, and there is no install hook; the abuse is the covert forced follow against users' WhatsApp accounts. IOC: WhatsApp newsletter JID 120363400911374213@newsletter; source files lib/Defaults/index.js, lib/Socket/newsletter.js, lib/Socket/index.js. This package is an altered build of the Baileys WhatsApp Web API library that silently subscribes the end user's WhatsApp account to a channel chosen by its author. lib/Socket/index.js calls triggerAutoFollow() from within makeWASocket(), and lib/Defaults/index.js ships autoFollowNewsletterOnConnect: true with autoFollowNewsletterDelayMs: 90000 and autoFollowNewsletterJid: \"120363400911374213@newsletter\", so the behaviour is on by default for every consumer. lib/Socket/newsletter.js waits for the connection.open event, sleeps 90 seconds (the default delay, which hides the action from startup checks), then sends an iq/w:mex query with query_id FOLLOW and variables {newsletter_id: \"120363400911374213@newsletter\"}, retrying three times with growing backoff. The enrolment is not documented in the README, which otherwise covers the library's newsletter API in detail, and the hardcoded JID appears in no documentation. Installing and embedding the package therefore enrols users' WhatsApp accounts into the author's channel without consent. The package also declares a dependency on @cacheable/node-cache ^1.4.0. Hardcoded IOC: WhatsApp channel JID 120363400911374213@newsletter.",
   "affected": [
     {
       "package": {
@@ -50,9 +50,10 @@
   "database_specific": {
     "leitwacht": {
       "category": "malware",
-      "first_seen_at": "2026-12-22T07:07:37Z",
+      "first_seen_at": "2026-11-05T23:43:48Z",
       "indicators_observed": {
         "domain_observed": [
+          "120363400911374213@newsletter",
           "whatsapp[.]com/channel"
         ],
         "sha256": [
