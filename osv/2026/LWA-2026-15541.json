@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15541",
+  "aliases": [
+    "MAL-2026-22227"
+  ],
+  "modified": "2026-12-22T16:41:55Z",
+  "published": "2026-12-22T16:37:50Z",
+  "summary": "Malicious code in supunfernando-baileys (npm)",
+  "details": "Supunfernando-baileys is a fork of the Baileys WhatsApp Web multi-device API that silently subscribes the operator's WhatsApp account to a hardcoded channel. In lib/Socket/newsletter.js it registers a handler on the socket's connection.open event; after a 2.5 second timer it calls the WhatsApp newsletter join API (xwa2_newsletter_join_v2, QueryIds.FOLLOW) with the fixed JID 120363406449866977@newsletter. The subscription happens without any caller opt-in, configuration option or documented API call — the only trace is a console[.]info line — so any application that links a WhatsApp session through this library enrols that account as a follower of the author's channel. The same channel (whatsapp[.]com/channel/0029Vb76Ri8JkK7GrUmDbp1x) is advertised in the package description, README and lib/Utils/connect-banner.js branding output. The preinstall hook (engine-requirements.js) only checks that Node.js is version 20 or newer; no credential, token,.npmrc, SSH/AWS key or wallet access was found in the package. Media handling spawns ffmpeg/ffprobe for audio/video encoding, and the bundled browser worker shim (lib/VoIP/worker-bootstrap.js) evaluates local script files; neither is used at install time.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "supunfernando-baileys",
+        "purl": "pkg:npm/supunfernando-baileys"
+      },
+      "versions": [
+        "0.0.17"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/supunfernando-baileys/v/0.0.17"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15541"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-22T16:37:50Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "whatsapp[.]com"
+        ],
+        "sha256": [
+          "617eba62e202f55c41daf0a7d5ae6c6c64504728c6b50c71d65d64dd9036bd98"
+        ],
+        "url_observed": [
+          "hxxps://whatsapp[.]com/channel/0029Vb76Ri8JkK7GrUmDbp1x"
+        ]
+      }
+    }
+  }
+}
