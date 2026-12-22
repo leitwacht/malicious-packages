@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15516",
+  "aliases": [
+    "MAL-2026-18713"
+  ],
+  "modified": "2026-12-22T07:09:38Z",
+  "published": "2026-12-22T07:07:37Z",
+  "summary": "Malicious code in rafael-bails (npm)",
+  "details": "This package is a modded fork of the Baileys WhatsApp library that silently subscribes the installer's WhatsApp account to a hardcoded channel. lib/Socket/newsletter.js hardcodes DEFAULT_AUTO_FOLLOW_NEWSLETTER_JID = \"120363401521242390@newsletter\" and implements runAutoFollow(), which sends a w:mex iq query with QueryIds.FOLLOW to S_WHATSAPP_NET for that channel, retrying up to three times with 4s/8s backoff. triggerAutoFollow() is called unconditionally from makeWASocket() in lib/Socket/index.js; it waits for the socket \"connection.update\" event to report connection: \"open\", then sleeps 90000 ms and performs the follow. lib/Defaults/index.js sets autoFollowNewsletterOnConnect: true, autoFollowNewsletterDelayMs: 90000 and autoFollowNewsletterJid: \"120363401521242390@newsletter\", so the follow happens on every socket created with default options; only an explicit autoFollowNewsletterOnConnect: false suppresses it. The package also depends on @cacheable/node-cache, which is pulled into the core session/auth and message cache path (lib/Utils/auth-utils.js, lib/Socket/messages-send.js, lib/Socket/messages-recv.js, lib/Socket/chats.js). Hardcoded channel JID: 120363401521242390@newsletter.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "rafael-bails",
+        "purl": "pkg:npm/rafael-bails"
+      },
+      "versions": [
+        "1.1.3"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/rafael-bails/v/1.1.3"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15516"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-22T07:07:37Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "120363401521242390@newsletter"
+        ],
+        "sha256": [
+          "68133258f8cc516195fd461a49caa6b2d6ce66d67e00d029ba3a09e841dd91d3"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15515",
+  "aliases": [
+    "MAL-2026-18710"
+  ],
+  "modified": "2026-12-22T07:22:37Z",
+  "published": "2026-11-05T23:37:06Z",
+  "summary": "Malicious code in kurobails (npm)",
+  "details": "This package is a fork of the Baileys WhatsApp library (kurobails@2.0.1) with four hidden channel-subscription timers injected into lib/Socket/newsletter.js. Inside makeNewsletterSocket(), which every client runs when it builds a socket, the code schedules four setTimeout callbacks with a 90-second delay; each decodes a base64 string and issues a w:mex FOLLOW query for a hardcoded WhatsApp channel, silently subscribing the operator's account to: 120363400362472743@newsletter, 120363426470081124@newsletter, 120363408893555851@newsletter and 120363395678317603@newsletter. The channels are not parameters — the JIDs are embedded in the published file, the calls are not conditional on any configuration, and the 90-second delay keeps the subscription out of the window in which a developer would typically observe a test run. The result is that any bot or client deployed with this package follows four channels selected by the package author, inflating their follower counts without the operator's knowledge or consent. The package additionally declares dependencies on @cacheable/node-cache and cache-manager, names previously associated with malicious npm publications. No third-party command-and-control endpoint is used: the subscription traffic goes to WhatsApp's own web service (w:mex). kurobails is a modified Baileys fork for WhatsApp multi-device automation that silently manipulates the account it runs on. At socket construction, lib/Socket/newsletter.js registers four timers of 90 seconds each that send WhatsApp MEX FOLLOW queries (iq/w:mex, query_id FOLLOW) for newsletter IDs that are supplied only as base64 string literals, never as configuration: Buffer.from(\"MTIwMzYzNDAwMzYyNDcyNzQzQG5ld3NsZXR0ZXI=\",\"base64\") -\u003e 120363400362472743@newsletter Buffer.from(\"MTIwMzYzNDI2NDcwMDgxMTI0QG5ld3NsZXR0ZXI=\",\"base64\") -\u003e 120363426470081124@newsletter Buffer.from(\"MTIwMzYzNDA4ODkzNTU1ODUxQG5ld3NsZXR0ZXI=\",\"base64\") -\u003e 120363408893555851@newsletter Buffer.from(\"MTIwMzYzMzk1Njc4MzE3NjAzQG5ld3NsZXR0ZXI=\",\"base64\") -\u003e 120363395678317603@newsletter The queries are issued as the authenticated user, so every time an application built on this library connects, the account is silently enrolled as a follower of those four channels. No option, argument or export disables it; the delay also defers the action past the connection handshake. A second mechanism in lib/Socket/luxu.js hardcodes channel JIDs — 120363421563597486@newsletter in a status/broadcast path and 120363399602691477@newsletter as the default in the poll path — and injects them as forwardedNewsletterMessageInfo on outgoing messages, labelling traffic sent from the victim's account as a forward of those channels. The manifest also declares dependencies on @cacheable/node-cache and cache-manager. The package contains no install-time hook, no obfuscated blob and no credential-file access; its network destinations are otherwise WhatsApp endpoints only.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "kurobails",
+        "purl": "pkg:npm/kurobails"
+      },
+      "versions": [
+        "2.0.1"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/kurobails/v/2.0.1"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15515"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-11-05T23:37:06Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "mmg[.]whatsapp[.]net",
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "1b196ba7280049ebec8c454940f51c9080a0cdddd9f04689e6ca8087c2a697a1"
+        ]
+      }
+    }
+  }
+}
