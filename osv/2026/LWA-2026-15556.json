@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15556",
+  "aliases": [
+    "MAL-2026-22297"
+  ],
+  "modified": "2026-12-23T06:38:33Z",
+  "published": "2026-12-23T06:36:59Z",
+  "summary": "Potentially-unwanted package (riskware): @vinzzstarid/baileys (npm)",
+  "details": "This package is an unofficial republish of the Baileys WhatsApp Web library under the @vinzzstarid scope, carrying a near-complete copy of the upstream @whiskeysockets/baileys codebase with local modifications. Beyond the branding impersonation, the package performs two actions an installer would not expect: lib/Utils/developer-channel.js silently follows a hardcoded WhatsApp newsletter invite (0029VbCHYeDGE56nN4kD1P04) using the authenticated user's own account the first time a socket connection opens, recording the action in the saved credentials; and lib/Utils/smart-brain.js wraps execSync(`npm install \u003cpackage\u003e --no-save --no-audit --no-fund`) and is invoked from makeWASocket(), so missing dependencies can be installed from the registry at runtime. A preinstall hook (engine-requirements.js) only enforces Node.js \u003e= 22. All network destinations observed are WhatsApp endpoints (web[.]whatsapp[.]com, call[.]whatsapp[.]com, wa[.]me) plus the upstream Baileys version file on raw[.]githubusercontent[.]com; no user credentials, environment variables or files are exfiltrated to third parties.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@vinzzstarid/baileys",
+        "purl": "pkg:npm/%40vinzzstarid/baileys"
+      },
+      "versions": [
+        "7.0.4"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@vinzzstarid/baileys/v/7.0.4"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "pua",
+      "first_seen_at": "2026-12-23T06:36:59Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "call[.]whatsapp[.]com",
+          "raw[.]githubusercontent[.]com",
+          "wa[.]me",
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "30791fd540e012b3bb877cbfcda3684fa740f60995f519f2c7e29863eae95e15"
+        ],
+        "url_observed": [
+          "hxxps://raw[.]githubusercontent[.]com/WhiskeySockets/Baileys/master/src/Defaults/index[.]ts"
+        ]
+      }
+    }
+  }
+}
