@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15565",
+  "modified": "2026-12-24T01:38:35Z",
+  "published": "2026-12-24T01:37:01Z",
+  "summary": "Malicious code in @nyzzpedia/baileys (npm)",
+  "details": "This package is an unofficial-scope clone of the WhatsApp Web multi-device library @whiskeysockets/baileys, published as @nyzzpedia/baileys with the upstream name reused, no upstream attribution, and a self-branded homepage; it ships the full upstream tree (lib/, WAProto/, vendor/libsignal/) with local modifications. Modifications observed: (1) package.json declares a preinstall lifecycle hook, node./engine-requirements.js, a 307-byte script that only aborts install when Node \u003c 20; (2) an added module lib/Socket/dugong.js, wired into makeWASocket in lib/Socket/index.js and exposed to callers as sock.rahmi, hardcodes the WhatsApp newsletter JID 120363423893248023@newsletter with newsletterName \"Nyzz Market Official [ TESTI ] √\", senderName \"Rixzz\" and forwardingScore 99999, and stamps that channel as forwardedNewsletterMessageInfo into outgoing message metadata built through the helper — enrolling the operator's own marketing channel into third-party message traffic rather than following a caller-supplied channel id. No network exfiltration endpoint, credential file access (.npmrc, cloud tokens) or C2 host was found in the shipped JavaScript; the outbound URLs present are upstream WhatsApp/Facebook/Emscripten assets.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@nyzzpedia/baileys",
+        "purl": "pkg:npm/%40nyzzpedia/baileys"
+      },
+      "versions": [
+        "2.0.2"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@nyzzpedia/baileys/v/2.0.2"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15565"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-24T01:37:01Z",
+      "indicators_observed": {
+        "sha256": [
+          "2ac50e7b7e3f6d650973bbc6ed1e28dd392b87dd49d018e1070368ce84372a30"
+        ]
+      }
+    }
+  }
+}
