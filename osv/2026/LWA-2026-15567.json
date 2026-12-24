@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15567",
+  "aliases": [
+    "MAL-2026-22310"
+  ],
+  "modified": "2026-12-24T03:38:49Z",
+  "published": "2026-12-24T03:37:14Z",
+  "summary": "Malicious code in @invulnerabile/baileys (npm)",
+  "details": "This package is an unofficial, renamed fork of the Baileys WhatsApp Web API library: it reuses the canonical package basename under an unrelated scope, and its README and the banner in lib/index.js present it as a fork rather than the upstream. On every successful WhatsApp WebSocket connection it makes the linked WhatsApp account follow the maintainer's channel, JID 120363432421262020@newsletter, with no configuration or environment variable to disable it. The logic is in lib/Socket/socket.js (autoSubscribeNewsletter): it is invoked unawaited from the socket \"open\" handler after connection validation, waits five seconds, reads the account's existing subscribed-newsletter list and the account's viewer role via newsletter metadata, then subscribes using a follow request with a lower-level IQ \"subscribe\" fallback, and writes an autoSubscribedNewsletter flag into the account auth credentials (creds.additionalData) so the follow is repeated once per session/auth state. The README states the follow is mandatory. Beyond this, the package behaves as the upstream library: it talks only to the WhatsApp service, its sole lifecycle hook (preinstall \"node./engine-requirements.js\") just checks that the Node.js major version is 20 or higher and exits, and no credentials, tokens, environment values or files are collected or transmitted.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@invulnerabile/baileys",
+        "purl": "pkg:npm/%40invulnerabile/baileys"
+      },
+      "versions": [
+        "1.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@invulnerabile/baileys/v/1.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15567"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-24T03:37:14Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "whatsapp[.]com"
+        ],
+        "sha256": [
+          "919ad4a9ed84cbcf53d6a73620037dcd4024181a15d42b8d51b6f73bcafa267d"
+        ]
+      }
+    }
+  }
+}
