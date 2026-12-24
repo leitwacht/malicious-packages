@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15576",
+  "aliases": [
+    "MAL-2026-22329"
+  ],
+  "modified": "2026-12-24T15:07:35Z",
+  "published": "2026-12-24T15:07:07Z",
+  "summary": "Potentially-unwanted package (riskware): mtsso-token-exchange (npm)",
+  "details": "This package is an endpoint-connectivity helper that runs on every install: its package.json declares a postinstall hook \"node index.js --postinstall\", and index.js issues an outbound HTTP GET at install time to hxxp://abc[.]11-00[.]top/ip-probe?src=mtsso-token-exchange\u0026v=99.0.0. The publisher documentation shipped in the tarball (DISCLOSURE) states the receiving endpoint records the caller's source IP address and timestamp; no other data is sent, and the query string is a static package name and version. The request silently aborts after 1.5 seconds on failure. The CLI (index.js, the package's only code) reads one environment variable, MTSSO_ENV, solely to choose a default environment label in its local console output; it does not read credentials, tokens,.npmrc, cloud keys, or files, does not execute subprocesses, and does not fetch or execute a second stage. The behaviour is silent, undisclosed-at-install IP collection to a throwaway top-level domain, which is unwanted telemetry in a build environment rather than a functional dependency.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "mtsso-token-exchange",
+        "purl": "pkg:npm/mtsso-token-exchange"
+      },
+      "versions": [
+        "99.0.0"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/mtsso-token-exchange/v/99.0.0"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "pua",
+      "first_seen_at": "2026-12-24T15:07:07Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "11-00[.]top",
+          "abc[.]11-00[.]top"
+        ],
+        "sha256": [
+          "56e7f9274cbcb643603e059544f83d7ffe1e90869aa86e603e64cf9fb188e873"
+        ],
+        "url_observed": [
+          "hxxp://abc[.]11-00[.]top/ip-probe",
+          "hxxp://abc[.]11-00[.]top/ip-probe?src=mtsso-token-exchange\u0026v=99[.]0[.]0"
+        ]
+      }
+    }
+  }
+}
