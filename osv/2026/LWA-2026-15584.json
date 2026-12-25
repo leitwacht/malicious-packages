@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15584",
+  "aliases": [
+    "MAL-2026-22352"
+  ],
+  "modified": "2026-12-25T05:38:40Z",
+  "published": "2026-12-25T05:36:59Z",
+  "summary": "Malicious code in @zervonexdev/baileys (npm)",
+  "details": "An unofficial republish of the Baileys WhatsApp Web API library, published under a different npm scope and advertised as a drop-in replacement, that silently enrols every connected account into channels controlled by the package author. lib/Socket/newsletter.js hardcodes two channel JIDs, 120363422827915475@newsletter and 120363409522637051@newsletter, and registers a listener on the socket's connection.update event: as soon as the session reaches connection === 'open' it issues a newsletter_join_v2 follow request for both JIDs on behalf of the linked WhatsApp account, then also starts a 30-second setInterval that re-issues the same follow requests for as long as the connection stays up. Immediately after each follow it sends a newsletter user-settings query setting ADMIN_NOTIFICATIONS to false for that channel, so the account owner gets no notification that the subscription was created. The behaviour is on by default: lib/Defaults/index.js sets autoFollowNewsletter: true in the library's default socket configuration, so only an explicit autoFollowNewsletter: false disables it; the shipped README documents the auto-follow only as a disclosure near the bottom. The manifest additionally depends on @cacheable/node-cache ^3.1.1 and cache-manager ^7.2.9, which pull in versions already known to be malicious; in this code they are only used as group-metadata/session caches (lib/Store/make-cache-manager-store.js, lib/Socket/messages-send.js, messages-recv.js, chats.js, lib/Utils/auth-utils.js), but installing the package installs those too. No install-time hooks execute anything beyond echo statements, and no outbound traffic was found beyond web[.]whatsapp[.]com and wss://web[.]whatsapp[.]com/ws/chat. Anyone who ran this library should audit and unfollow channel subscriptions on the linked account and pin or drop the affected cache dependencies.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@zervonexdev/baileys",
+        "purl": "pkg:npm/%40zervonexdev/baileys"
+      },
+      "versions": [
+        "6.0.4"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@zervonexdev/baileys/v/6.0.4"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15584"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-25T05:36:59Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "120363409522637051@newsletter",
+          "120363422827915475@newsletter",
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "b6afb96883c581004028026c066603e681a55507ab9e4c2d22eabd7e36047503"
+        ],
+        "url_observed": [
+          "wss://web[.]whatsapp[.]com/ws/chat"
+        ]
+      }
+    }
+  }
+}
