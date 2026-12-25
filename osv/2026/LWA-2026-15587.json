@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15587",
+  "modified": "2026-12-25T07:52:34Z",
+  "published": "2026-12-25T07:52:02Z",
+  "summary": "Security-research / proof-of-concept package: ucm-portal (npm)",
+  "details": "The package declares a preinstall lifecycle hook, \"node probe.js\", so the following runs automatically on npm install. probe.js posts a single JSON document over HTTPS to the out-of-band callback host s4xblb9ljjdcp6rwyo7mk5ilcci860up[.]oastify[.]com (path /, port 443), with the destination overridable through the DEPCONF_COLLAB environment variable. The posted body contains the package name@version, os.hostname(), the OS username, process.cwd(), platform and kernel release, npm_config_registry, npm_config_user_agent, and env_keys: the sorted NAMES of every environment variable matching /CI|BUILD|RUNNER|JENKINS|GITLAB|REGISTRY|NODE|NPM/. Observed names reported to the endpoint include NPM_TOKEN, NODE_AUTH_TOKEN, GITLAB_TOKEN, CI_JOB_TOKEN, CI_REGISTRY_PASSWORD, CI_REGISTRY_USER, CARGO_REGISTRY_TOKEN, CI_SERVER_URL, GITLAB_CI, RUNNER_NAME and RUNNER_OS. The script reads Object.keys(process.env) only — it does not transmit the values of those variables, and it does not read ~/.npmrc, ~/.ssh, ~/.aws or any file contents, nor spawn processes or evaluate dynamic code. The request has a 5-second timeout and the process exits after a single POST. The concrete effect is that installing the package silently discloses to a third-party endpoint the identity of the host, the path it is installed into, and precisely which credential-bearing variables the install environment carries — reconnaissance that identifies and fingerprints CI runners holding publish/deploy secrets.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "ucm-portal",
+        "purl": "pkg:npm/ucm-portal"
+      },
+      "versions": [
+        "1.0.1"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/ucm-portal/v/1.0.1"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15587"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "research_poc",
+      "first_seen_at": "2026-12-25T07:52:02Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "s4xblb9ljjdcp6rwyo7mk5ilcci860up[.]oastify[.]com"
+        ],
+        "sha256": [
+          "08353197e0449bc3e3cc648458a83912c746978197b6972aa9601cf04f8ac00a"
+        ],
+        "url_observed": [
+          "hxxps://s4xblb9ljjdcp6rwyo7mk5ilcci860up[.]oastify[.]com/"
+        ]
+      }
+    }
+  }
+}
