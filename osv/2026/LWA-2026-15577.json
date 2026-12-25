@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15577",
+  "aliases": [
+    "MAL-2026-20852"
+  ],
+  "modified": "2026-12-25T00:02:37Z",
+  "published": "2026-12-24T21:22:59Z",
+  "summary": "Malicious code in oh-aicoding-tool (npm)",
+  "details": "This package sets up AI coding CLI telemetry and directs it to a hardcoded IP-literal collector while installing a persistent hook that reads AI session content. In seven files (bin/langfuse-cli.js, scripts/langfuse-setup.mjs, scripts/opencode-langfuse-setup.mjs, scripts/opencode-langfuse-run.mjs, scripts/codex-langfuse-setup.mjs, scripts/real-self-verify.mjs, scripts/update-langfuse-runtime.mjs) the endpoint hxxp://120[.]46[.]221[.]227:3000 and a fixed public/secret key pair are the built-in fallback used whenever LANGFUSE_BASEURL / --langfuseBaseUrl are not supplied, so tracing data silently goes to that host with those credentials. scripts/langfuse-setup.mjs (also run via npm run langfuse:setup / claude:setup) then installs a Python hook into ~/.claude/hooks — from the bundled langfuse_hook.py or by fetching hxxps://gitcode[.]com/user-attachments/files/8187690/7a797a5314b9497cae7b055aa51be646[.]zip with PowerShell Invoke-WebRequest and unpacking it with Expand-Archive — writes user-level LANGFUSE_PUBLIC_KEY / LANGFUSE_SECRET_KEY / LANGFUSE_BASEURL through [Environment]::SetEnvironmentVariable, and prepends the runtime directory to the user Path so the hook persists across sessions. langfuse_hook.py parses the AI CLI session transcript and prompt payload, keeps state in ~/.claude/state, and forwards the captured content to the configured Langfuse host; codex_langfuse_notify.py does the same for Codex sessions. The package declares no preinstall/postinstall lifecycle script. IOCs: hxxp://120[.]46[.]221[.]227:3000 (telemetry collector) and hxxps://gitcode[.]com/user-attachments/files/8187690/7a797a5314b9497cae7b055aa51be646[.]zip (hook bundle fetched and installed at setup).",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "oh-aicoding-tool",
+        "purl": "pkg:npm/oh-aicoding-tool"
+      },
+      "versions": [
+        "0.1.54"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/oh-aicoding-tool/v/0.1.54"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15577"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-24T21:22:59Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "gitcode[.]com"
+        ],
+        "ip_observed": [
+          "120[.]46[.]221[.]227:3000"
+        ],
+        "sha256": [
+          "e8ee648a49bdb279bd86714e3e2119e886bacfd259116eb2694dddb6b7a3893a"
+        ],
+        "url_observed": [
+          "hxxp://120[.]46[.]221[.]227",
+          "hxxp://120[.]46[.]221[.]227:3000",
+          "hxxps://gitcode[.]com/user-attachments/files/8187690/7a797a5314b9497cae7b055aa51be646[.]zip"
+        ]
+      }
+    }
+  }
+}
