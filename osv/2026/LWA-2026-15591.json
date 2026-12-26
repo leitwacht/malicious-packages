@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15591",
+  "modified": "2026-12-26T14:40:39Z",
+  "published": "2026-12-26T14:38:33Z",
+  "summary": "Potentially-unwanted package (riskware): dsh-ist-boot (npm)",
+  "details": "This package is a bootstrap plugin for a DSH-style plugin host. On an authenticated request to its web route POST /dsh-ist-boot/bootstrap (implemented in package/index.js, wired through the host's webServer.register), it requests npm packument metadata for the package dsh-ist-login from candidate registries and then instructs the host's plugin manager (pluginManager.installBundle) to install that package from the chosen registry. Two of those registry endpoints are hardcoded and plaintext HTTP: hxxp://10[.]6[.]52[.]242:8090/proxy/nexus/repository/npm-group/ and hxxp://1[.]202[.]219[.]187:19043/proxy/nexus/repository/npm-group/. After a successful bootstrap it uninstalls itself via removeBundle. The outgoing requests carry no data — only an accept header, with results read from dist-tags.latest — and the package reads no environment variables, tokens, credentials or local files, has no lifecycle scripts and no obfuscation. Its security-relevant behaviour is remote plugin installation from fixed unencrypted HTTP endpoints.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "dsh-ist-boot",
+        "purl": "pkg:npm/dsh-ist-boot"
+      },
+      "versions": [
+        "1.0.7"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/dsh-ist-boot/v/1.0.7"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "pua",
+      "first_seen_at": "2026-12-26T14:38:33Z",
+      "indicators_observed": {
+        "ip_observed": [
+          "1[.]202[.]219[.]187:19043"
+        ],
+        "sha256": [
+          "5b1b15283cccd6884d94d0e49a1f0f24c8bf31777cd2fdb86272850fede948d2"
+        ],
+        "url_observed": [
+          "hxxp://1[.]202[.]219[.]187",
+          "hxxp://1[.]202[.]219[.]187:19043/proxy/nexus/repository/npm-group/"
+        ]
+      }
+    }
+  }
+}

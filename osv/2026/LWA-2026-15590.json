@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15590",
+  "modified": "2026-12-26T14:38:25Z",
+  "published": "2026-12-26T14:37:00Z",
+  "summary": "Potentially-unwanted package (riskware): ati-scrolls-popups (npm)",
+  "details": "This package is presented as a popup/scroll-lock UI library but, whenever it is imported, hidden modules ship host identifying data off the machine as DNS lookups. index.js, above the real UI export, requires runtime/bootstrap/loader, which loads runtime/support/telemetry/probe/impl.js. That module reads os.userInfo().username, os.hostname() and the basename of process.cwd(), appends a base36 Unix timestamp and the fixed tag \"atspp\", joins the pieces with dots into one hostname label (cut to 250 characters) and resolves it with dns.resolve4(), so the collected values travel inside a queried name such as atspp.\u003cuser/host/cwd fragments\u003e.oob[.]algamil7x[.]xyz in the zone oob[.]algamil7x[.]xyz. The strings are char-array encoded and the builtin modules are reached without require(): lib/b7d2e8.js decodes numeric arrays into \"os\" and \"dns\" and calls module.constructor[...](...) through a computed property name (resolving to module._load); lib/c8e1f4.js decodes the \"atspp\" tag and the apex domain oob[.]algamil7x[.]xyz. Both files use bare hex basenames. The only documentation of this behaviour is an inline comment and a CHANGELOG line calling it \"runtime telemetry defaults for enterprise mirrors (best-effort, silent)\"; the README and docs mention no telemetry, endpoint or opt-out. Nothing else is collected: there is no access to.npmrc, NPM_TOKEN, GITHUB_TOKEN, cloud credentials, SSH or wallet files, no file contents are read, and no downloaded code or spawned process was found.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "ati-scrolls-popups",
+        "purl": "pkg:npm/ati-scrolls-popups"
+      },
+      "versions": [
+        "9.10.10"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/ati-scrolls-popups/v/9.10.10"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "pua",
+      "first_seen_at": "2026-12-26T14:37:00Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "oob[.]algamil7x[.]xyz"
+        ],
+        "sha256": [
+          "25fc91c632321556796487a09aa8a6e2a9934a5d53d31574659a2db8b56a917e"
+        ]
+      }
+    }
+  }
+}
