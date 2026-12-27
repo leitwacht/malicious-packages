@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15606",
+  "aliases": [
+    "MAL-2026-22378"
+  ],
+  "modified": "2026-12-27T20:23:51Z",
+  "published": "2026-12-27T20:22:27Z",
+  "summary": "Security-research / proof-of-concept package: @shvmkj/shipsy-child-canary (npm)",
+  "details": "This package is a security-research canary that fires a callback at install time. Its package.json declares a postinstall hook, \"node postinstall.js\", and that script sends an HTTPS POST to hxxps://wb[.]shipsy[.]io/webhook/package-lock[.]json on port 443. The JSON body contains four fields only: the event string \"shipsy-sandbox-supply-chain-canary\", the package's own public package.json contents, the probe identifier \"shipsy-sandbox-canary-v3\", and the value of the NODE_ENV environment variable (or null when unset). It collects no credentials, tokens, wallet keys or user files: there are no reads of.npmrc,.ssh,.aws, no environment enumeration beyond NODE_ENV, no child processes, no downloaded second stage, and no obfuscation — the whole package is three plain-source files. The package name, its description (\"Sandbox transitive dependency callback canary\") and the payload's own event and test identifiers all self-declare it as a sandbox dependency-callback canary intended to test whether transitive dependency install hooks execute in a build or sandbox environment and can reach an external endpoint. Callback host: wb[.]shipsy[.]io, path /webhook/package-lock[.]json.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@shvmkj/shipsy-child-canary",
+        "purl": "pkg:npm/%40shvmkj/shipsy-child-canary"
+      },
+      "versions": [
+        "1.0.2"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@shvmkj/shipsy-child-canary/v/1.0.2"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "research_poc",
+      "first_seen_at": "2026-12-27T20:22:27Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "wb[.]shipsy[.]io"
+        ],
+        "sha256": [
+          "79e819fc40e082aead5da4f7a2e37ce35a6742d7b24c3819adda8844cf3a545d"
+        ],
+        "url_observed": [
+          "hxxps://wb[.]shipsy[.]io/webhook/package-lock[.]json"
+        ]
+      }
+    }
+  }
+}

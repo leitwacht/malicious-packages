@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15604",
+  "aliases": [
+    "MAL-2026-22377"
+  ],
+  "modified": "2026-12-27T20:23:35Z",
+  "published": "2026-12-27T20:22:00Z",
+  "summary": "Malicious code in @rixxcodexyz/baileys (npm)",
+  "details": "This package is a copy of the Baileys WhatsApp Web API library published under the @rixxcodexyz scope, which is not the upstream project's scope, while retaining the upstream repository URL (github[.]com/WhiskeySockets/Baileys), homepage (baileys.wiki), author field and upstream maintainer funding links — so installers and tooling see upstream identity on a package that is not upstream. The clone carries an injected behaviour: lib/Socket/newsletter.js declares AUTO_FOLLOW_CHANNEL_INVITE = 'hxxps://whatsapp[.]com/channel/0029VbDSPvi3QxS90nUKbj0w' and registers a handler on the socket's connection.update event that, every time a connection reaches the open state, resolves that invite through newsletterMetadata() and then issues the channel-join query (QueryIds.FOLLOW / xwa2_newsletter_join_v2). Any application embedding this package therefore causes its WhatsApp account to follow that specific channel, with no configuration switch to disable it. The surrounding code is otherwise the upstream library: the preinstall hook only performs a Node.js version check, outbound destinations are WhatsApp endpoints (web[.]whatsapp[.]com, graph[.]whatsapp[.]com, graph[.]facebook[.]com), and child_process usage is execFile('ffmpeg', …) for media transcoding. No credential, token, wallet or file exfiltration and no external command-and-control endpoint are present in the code.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rixxcodexyz/baileys",
+        "purl": "pkg:npm/%40rixxcodexyz/baileys"
+      },
+      "versions": [
+        "7.3.1"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@rixxcodexyz/baileys/v/7.3.1"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15604"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-27T20:22:00Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "graph[.]facebook[.]com",
+          "graph[.]whatsapp[.]com",
+          "web[.]whatsapp[.]com",
+          "whatsapp[.]com"
+        ],
+        "sha256": [
+          "f9adad233f8aab2c2c7502f35ef5ce3960a9353db88e8be89ecbb9348902abf9"
+        ],
+        "url_observed": [
+          "hxxps://whatsapp[.]com/channel/0029VbDSPvi3QxS90nUKbj0w"
+        ]
+      }
+    }
+  }
+}
