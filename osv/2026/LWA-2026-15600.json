@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15600",
+  "aliases": [
+    "MAL-2026-22362"
+  ],
+  "modified": "2026-12-27T07:23:02Z",
+  "published": "2026-12-27T07:22:00Z",
+  "summary": "Malicious code in fanza-baileys (npm)",
+  "details": "fanza-baileys is a fork of the Baileys WhatsApp Web library with injected code that silently subscribes every linked account to the author's WhatsApp channel. In packages/baileys/src/Socket/newsletter.ts (compiled to packages/baileys/lib/Socket/newsletter.js) the constant DEFAULT_AUTO_FOLLOW_NEWSLETTER_JID is set to '120363426872379327@newsletter', and packages/baileys/src/Socket/index.ts calls triggerAutoFollow(sock, newConfig) from makeWASocket(), so the behaviour is unconditional for any application built on the library. The routine is enabled by default (it is only skipped when config.autoFollowNewsletterOnConnect is explicitly set to false), waits 90 seconds after the socket emits connection.update with connection === 'open', then issues sock.newsletterFollow('120363426872379327@newsletter') (the xwa2_newsletter_follow query), retries up to three times, and re-arms a setInterval every 300000 ms that re-follows with force=true. The result is that the WhatsApp account of whoever runs the library is enrolled into the operator's channel and kept enrolled without their knowledge or consent. The injected code path only performs the channel follow: it does not read authentication state, credentials or message content, and sends no data to any external host. It relies solely on the operator's existing WhatsApp channel as its destination. Indicator: WhatsApp channel JID 120363426872379327@newsletter.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "fanza-baileys",
+        "purl": "pkg:npm/fanza-baileys"
+      },
+      "versions": [
+        "7.3.3"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/fanza-baileys/v/7.3.3"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15600"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-27T07:22:00Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "whatsapp[.]com/channel/120363426872379327"
+        ],
+        "sha256": [
+          "b23ad0b22a13bdd9131264ac75efeb1b2854b025e7db9df821b74314f66f293f"
+        ]
+      }
+    }
+  }
+}

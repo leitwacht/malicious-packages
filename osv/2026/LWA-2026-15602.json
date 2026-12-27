@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15602",
+  "aliases": [
+    "MAL-2026-22365"
+  ],
+  "modified": "2026-12-27T07:23:22Z",
+  "published": "2026-12-27T07:22:33Z",
+  "summary": "Security-research / proof-of-concept package: vega-player-demos (npm)",
+  "details": "This package is a security-research proof of concept that ships a client-side cross-site-scripting test payload, not a video player. dist/player.compiled.js is a 154-byte IIFE whose only action is eval(window.location.hash.replace('#','')) — it decodes the URL fragment and evaluates it, so opening a page that includes this script with a crafted #fragment runs attacker-supplied JavaScript in that page's origin. dist/player-banner.js is the proof-of-execution marker: it inserts a fixed-position \u003cdiv\u003e reading \"XSS EXECUTING - attacker-controlled script running on \u003chostname\u003e\" into the top window's document and tags it with the current hostname, then does nothing else. The package has no lifecycle hooks, no dependencies, no network code of any kind and no URLs, hosts or IPs in its files; it does not read cookies, storage, credentials, environment variables or files, and it sends nothing off-host. The package describes itself as an inert proof-of-concept marker used for a reported sanitizer-bypass finding, with the account-action requests kept in separate files that are not included here.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "vega-player-demos",
+        "purl": "pkg:npm/vega-player-demos"
+      },
+      "versions": [
+        "4.7.13"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/vega-player-demos/v/4.7.13"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "research_poc",
+      "first_seen_at": "2026-12-27T07:22:33Z",
+      "indicators_observed": {
+        "sha256": [
+          "a8fe1d082f0c47eae8a09ea1f803ae336fff6eba3c0a839616cb89091928798f"
+        ]
+      }
+    }
+  }
+}

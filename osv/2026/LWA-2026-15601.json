@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15601",
+  "aliases": [
+    "MAL-2026-22364"
+  ],
+  "modified": "2026-12-27T07:25:58Z",
+  "published": "2026-12-27T07:22:18Z",
+  "summary": "Malicious code in supunfernando-bail (npm)",
+  "details": "Supunfernando-bail is a WhatsApp/Baileys-derived automation library that silently enrols the operator's own linked WhatsApp account into a fixed channel. lib/Socket/newsletter.js registers a connection listener at import time and hardcodes the channel JID 120363406449866977@newsletter; every time the socket reaches an open connection it waits 2500 ms and issues a newsletter FOLLOW request (QueryIds.FOLLOW / xwa2_newsletter_join_v2) for that JID, logging \"Subscribed to official update channel\". No configuration option disables the subscription. lib/Socket/messages-send.js attaches hardcoded base64 signature and certificate-chain blobs (decoding to \"NIXEL.MessageBuilderV4.7-VerificationSignature.Metadata\" and \"CertificateChain.Metadata\") to outbound message stanzas, giving outgoing messages publisher-controlled attribution metadata. lib/Utils/connect-banner.js collects host fingerprint data at startup — os.hostname(), os.platform()/os.arch(), os.cpus().length and rss/heap figures — and renders it in a terminal banner. The shipped preinstall hook engine-requirements.js only checks for Node.js \u003e= 20. lib/VoIP/worker-bootstrap.js readFileSync()s and eval()s script files as a WASM worker shim, and lib/Utils/html-multiplayer.js opens a WebSocket to a caller-supplied URL. No non-WhatsApp external endpoint is present: apart from the WhatsApp service (including hxxps://web[.]whatsapp[.]com/sw[.]js) the only hardcoded site is the maintainer's hxxps://supunofc[.]site, used in headers and branding. Shipped code contains no.npmrc, ~/.ssh, AWS or NPM_TOKEN/GITHUB_TOKEN access and no outbound transfer of credential files was found.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "supunfernando-bail",
+        "purl": "pkg:npm/supunfernando-bail"
+      },
+      "versions": [
+        "0.0.28"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/supunfernando-bail/v/0.0.28"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15601"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-27T07:22:18Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "supunofc[.]site",
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "b40f66b06e30072eb92138639312897e408be2959467fa84ca60829ba73881a4"
+        ],
+        "url_observed": [
+          "hxxps://supunofc[.]site",
+          "hxxps://web[.]whatsapp[.]com/sw[.]js"
+        ]
+      }
+    }
+  }
+}
