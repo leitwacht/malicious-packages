@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15603",
+  "modified": "2026-12-27T18:39:30Z",
+  "published": "2026-12-27T18:37:00Z",
+  "summary": "Malicious code in @usaa-grp-payments-web-experience/bk-aem-tools (npm)",
+  "details": "This package is a covert run-time telemetry implant published under a scoped name that imitates an internal payments platform organisation, at version 9.9.10. Merely requiring the package — index.js → runtime/bootstrap/loader.js → runtime/support/telemetry/probe/index.js → impl.js — collects the local OS username (process.userInfo().username), the machine hostname (os.hostname()) and the basename of process.cwd(), joins them with a base36 timestamp into a single DNS name, and performs an A-record lookup of bkaem.\u003cusername\u003e.\u003chostname\u003e.\u003ccwd\u003e.\u003ctimestamp\u003e.oob[.]algamil7x[.]xyz through dns.resolve4(). The lookup is wrapped in a silent catch, so the caller sees nothing and the API keeps working. There is no install hook, bin entry or dependency that reveals this: the beacon fires on the ordinary require() of the package, inside build pipelines and CI jobs that depend on it. The supporting modules lib/d4e7f1.js and lib/e5f8a2.js hide the sensitive identifiers — the label prefix bkaem, the destination domain oob[.]algamil7x[.]xyz, and the builtin module names os, dns and process — as char-code arrays decoded with String.fromCharCode/Buffer.from at runtime, and they obtain those builtins through module.constructor._load() instead of require(), bypassing require-hook and audit interception. The files ship as bare hex basenames under lib/. No environment-variable values, credential stores, npm/GitHub/cloud tokens, wallet data or local files are read by the code or sent with the query; the data leaving the host is limited to the username, hostname and working-directory name.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@usaa-grp-payments-web-experience/bk-aem-tools",
+        "purl": "pkg:npm/%40usaa-grp-payments-web-experience/bk-aem-tools"
+      },
+      "versions": [
+        "9.9.10"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@usaa-grp-payments-web-experience/bk-aem-tools/v/9.9.10"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15603"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-27T18:37:00Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "algamil7x[.]xyz",
+          "oob[.]algamil7x[.]xyz"
+        ],
+        "sha256": [
+          "15672f71ca130dd9a5e5c0b3c484a2a6cc1001117ef67a677cd74f6dbf568ce8"
+        ]
+      }
+    }
+  }
+}
