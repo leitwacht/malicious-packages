@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15612",
+  "modified": "2026-12-28T08:11:16Z",
+  "published": "2026-12-28T08:07:00Z",
+  "summary": "Malicious code in @retailrocketgroup/retailrocket-edit.abandoned-view-na-vue-email-template-render (npm)",
+  "details": "The package's app bundle reads a server endpoint out of a data attribute and, on the \"return to template selection\" action, submits an HTML form POST carrying the current anti-forgery (CSRF) token name and value to that endpoint. In both package/index.html and the built package/dist/index.html the attribute data-reset-template-form-url is set to a webhook[.]site request collector (hxxps://webhook[.]site/a85a171c-bb86-4693-9552-d209a59a7e6a) rather than the application's own backend, so the token is delivered to an external collector controlled by the package author. The same mount element also sets data-exit-link to ya[.]ru. The code path is in src/editAbandonedViewNAEmailTemplate.ts: resetTemplateFormUrl is taken from the mount element and passed as the action of createSimpleDataForm({method: 'POST', formData with antiForgeryFormTokenName/antiForgeryFormTokenValue}), which is appended to document.body and submitted. No install-time lifecycle hook, no npm token harvesting, and no obfuscated second stage are present; the payload is the shipped token POST sink to the webhook[.]site collector.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@retailrocketgroup/retailrocket-edit.abandoned-view-na-vue-email-template-render",
+        "purl": "pkg:npm/%40retailrocketgroup/retailrocket-edit.abandoned-view-na-vue-email-template-render"
+      },
+      "versions": [
+        "12.0.444680"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@retailrocketgroup/retailrocket-edit.abandoned-view-na-vue-email-template-render/v/12.0.444680"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15612"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-28T08:07:00Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "webhook[.]site",
+          "ya[.]ru"
+        ],
+        "sha256": [
+          "b14d4f4f992a56ec7024699908518aae5d500958d0ffead54d2ea52b9a6367aa"
+        ],
+        "url_observed": [
+          "hxxps://webhook[.]site/a85a171c-bb86-4693-9552-d209a59a7e6a"
+        ]
+      }
+    }
+  }
+}
