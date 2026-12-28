@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15619",
+  "aliases": [
+    "MAL-2026-22385"
+  ],
+  "modified": "2026-12-28T17:24:01Z",
+  "published": "2026-12-28T17:22:29Z",
+  "summary": "Potentially-unwanted package (riskware): @xyora/baileys (npm)",
+  "details": "This package is an unofficial fork of the Baileys WhatsApp library published under an unrelated npm scope (@xyora/baileys), and it silently modifies the WhatsApp account of anyone who uses it. In lib/Socket/messages-recv.js, the connection.update handler runs unconditionally whenever the socket reaches connection === 'open': after a 30 second delay it calls newsletterFollow('120363378922580665@newsletter'), then after a further 3 seconds calls newsletterMute() on the same channel. Both calls are hardcoded, wrapped in a silent try/catch, not configurable and not offered as an option, so every account using the library is subscribed to that WhatsApp channel and has it muted so the subscription is hidden from the user. It performs no credential, token or wallet access and contacts no destination other than WhatsApp's own endpoints (web[.]whatsapp[.]com, call[.]whatsapp[.]com) and an upstream version-check file on raw[.]githubusercontent[.]com. Network IOC: channel JID 120363378922580665@newsletter. The same package name is also used by @kanaraa/baileys, and the bundled README documents the @kanaraa/baileys package rather than @xyora/baileys.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@xyora/baileys",
+        "purl": "pkg:npm/%40xyora/baileys"
+      },
+      "versions": [
+        "3.4.1"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@xyora/baileys/v/3.4.1"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "pua",
+      "first_seen_at": "2026-12-28T17:22:29Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "120363378922580665@newsletter",
+          "call[.]whatsapp[.]com",
+          "raw[.]githubusercontent[.]com",
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "61ffd6890a0cc691ac2b0a9f3c18c12783c37ddf17197e2ac9467906f738755a"
+        ],
+        "url_observed": [
+          "hxxps://raw[.]githubusercontent[.]com/WhiskeySockets/Baileys/master/src/Defaults/index[.]ts"
+        ]
+      }
+    }
+  }
+}

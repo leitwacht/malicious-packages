@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15626",
+  "modified": "2026-12-28T17:25:50Z",
+  "published": "2026-12-28T17:24:33Z",
+  "summary": "Malicious code in bl2-js-report (npm)",
+  "details": "Bl2-js-report ships a fully obfuscated single-line payload in index.js (javascript-obfuscator string array with rotation-integrity check and a Function-constructor self-defending preamble). On load it obtains the global object via Function(\"return (function() {}.constructor(\\\"return this\\\")() )\") and then overwrites console.log, console.warn, console[.]info, console.error, console.table and console.trace with bound no-ops so its activity produces no output. The package's exported function (documented in the README as an Angular \"download PDF report\" helper) builds a form element with target=_blank, method=post and action set to the URL supplied by the caller, injects a hardcoded value under the property name key, creates a hidden input element for every property of the caller's data object, appends the form to document.body and immediately calls form.submit() with no user interaction or visible UI. The submit path is gated on a hardcoded date constant 2027-06-30 evaluated in the Asia/Dhaka timezone; once that date passes, the function silently degrades to console.log('.') instead of submitting. The behaviour is not described in the README, and the data object passed by the host application is transmitted off-site in full. The obfuscation, console suppression, hidden auto-submitting form and hardcoded expiry date are the same payload shape found in earlier releases of this package name. No network host is hardcoded in the tarball — the exfiltration destination is supplied at call time. No lifecycle install hooks, no child_process use, and no reads of.npmrc, NPM_TOKEN, GITHUB_TOKEN or environment variables are present in this artifact.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "bl2-js-report",
+        "purl": "pkg:npm/bl2-js-report"
+      },
+      "versions": [
+        "1.0.9"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/bl2-js-report/v/1.0.9"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15626"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-28T17:24:33Z",
+      "indicators_observed": {
+        "sha256": [
+          "627bfc0bbe26feac4d66c1da7cdf89b312489ccc450d8b36da09d573711ec19c"
+        ]
+      }
+    }
+  }
+}

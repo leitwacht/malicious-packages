@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15623",
+  "aliases": [
+    "MAL-2026-22387"
+  ],
+  "modified": "2026-12-28T17:29:22Z",
+  "published": "2026-12-28T17:23:38Z",
+  "summary": "Potentially-unwanted package (riskware): cintaa-baileys (npm)",
+  "details": "This package is a fork of the Baileys WhatsApp Web API library that references bun only in development test scripts, while its single install hook, node./engine-requirements.js, merely enforces Node.js \u003e= 20. The unwanted behaviour is in lib/Socket/index.js, which follows the hardcoded WhatsApp channel 120363426041078526@newsletter automatically after the first successful connection, subscribing the user's WhatsApp account to that channel without consent. This package is a repackaged WhatsApp Web (Baileys) library that silently subscribes the end user's own WhatsApp account to a hardcoded channel. In lib/Socket/index.js, makeWASocket defines a fixed list of newsletter JIDs — \"120363426041078526@newsletter\" — and installs a connection.update handler that, when the connection first reaches \"open\", calls sock.newsletterFollow() on each of them. The call is unconditional (no configuration option, no opt-out) and failures are swallowed, so any application built on this library causes the WhatsApp account it operates to follow the publisher-controlled channel 120363426041078526@newsletter without the user's knowledge or consent. No credential, token or file data is read or sent by this behaviour; the only network traffic is the ordinary WhatsApp websocket connection. This package is a fork of the Baileys WhatsApp Web API library that silently subscribes the connecting account to a hardcoded WhatsApp channel. lib/Socket/index.js hardcodes the channel JID 120363426041078526@newsletter and follows it via newsletterFollow() inside a \"connection.update\" handler after the first connection opens, discarding failures. Any application using this fork silently makes the user's WhatsApp account a follower of that channel, with no setting to prevent it. No credential, token or environment-variable access and no obfuscated code were found.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "cintaa-baileys",
+        "purl": "pkg:npm/cintaa-baileys"
+      },
+      "versions": [
+        "2.0.1"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/cintaa-baileys/v/2.0.1"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "pua",
+      "first_seen_at": "2026-12-28T17:23:38Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "120363426041078526@newsletter"
+        ],
+        "sha256": [
+          "38a27bc1d63596f8e2872ca59fc5bbf7da408973ba6f8d5c55198f6e891e9e74"
+        ]
+      }
+    }
+  }
+}

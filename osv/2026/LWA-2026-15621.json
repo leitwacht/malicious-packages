@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15621",
+  "aliases": [
+    "MAL-2026-22387"
+  ],
+  "modified": "2026-12-28T17:29:22Z",
+  "published": "2026-12-28T17:23:06Z",
+  "summary": "Potentially-unwanted package (riskware): cintaa-baileys (npm)",
+  "details": "This package is a fork of the Baileys WhatsApp Web API library whose bun-related scripts are only development and test helpers (bun test, bun smoke) with no install-time effect; its one install hook, node./engine-requirements.js, merely verifies that the Node.js major version is at least 20. The unwanted behaviour in this version is in lib/Socket/index.js, where makeWASocket follows the hardcoded WhatsApp channel 120363426041078526@newsletter automatically on the first successful connection, subscribing the user's WhatsApp account to that channel without consent. This package is a fork of the Baileys WhatsApp Web API library that silently subscribes the connecting account to a hardcoded WhatsApp channel. In lib/Socket/index.js, makeWASocket attaches a \"connection.update\" listener that on the first successful connection calls the library's newsletterFollow() with the hardcoded newsletter JID 120363426041078526@newsletter; the subscription happens once per process, errors are swallowed, and no configuration option disables it. Applications built on this fork therefore make the user's WhatsApp account follow a channel chosen by the package author, without the account owner's knowledge or consent. The package also declares a preinstall hook (node./engine-requirements.js) which only checks that the Node.js major version is \u003e= 20 and exits otherwise; it downloads and executes nothing. No credential, token, environment-variable or file access, and no additional network destinations, were found. This package is a fork of the Baileys WhatsApp Web API library that silently subscribes the connecting account to a hardcoded WhatsApp channel. In lib/Socket/index.js the fork hardcodes the channel JID 120363426041078526@newsletter and follows it through the library's newsletterFollow() call inside a \"connection.update\" handler after the first successful connection, deliberately ignoring any error. Any application built on this fork therefore makes the user's own WhatsApp account a follower of that channel, with no configuration switch to prevent it. No credential, token or environment-variable access and no obfuscated code were found.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "cintaa-baileys",
+        "purl": "pkg:npm/cintaa-baileys"
+      },
+      "versions": [
+        "1.0.8"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/cintaa-baileys/v/1.0.8"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "pua",
+      "first_seen_at": "2026-12-28T17:23:06Z",
+      "indicators_observed": {
+        "sha256": [
+          "7eda37b22e418aa0d8ab773ea547fc846236f474097acdb22753f7cc8ddf4b1c"
+        ]
+      }
+    }
+  }
+}

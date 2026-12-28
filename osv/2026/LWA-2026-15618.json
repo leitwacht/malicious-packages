@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15618",
+  "aliases": [
+    "MAL-2026-22384"
+  ],
+  "modified": "2026-12-28T17:23:31Z",
+  "published": "2026-12-28T17:22:01Z",
+  "summary": "Malicious code in @xsat34/baileys (npm)",
+  "details": "This package is an unofficial republish of the WhiskeySockets Baileys WhatsApp library under a different scope (@xsat34/baileys), and it silently enrols every WhatsApp account that uses it into two hardcoded channels owned by the repackager. In lib/Socket/newsletter.js the package hardcodes an array named AUTO_FOLLOW_NEWSLETTERS containing the channel JIDs 120363415368140602@newsletter and 120363431893530963@newsletter, plus a helper autoFollowNewsletters(). A handler registered on the socket's 'connection.update' event invokes that helper every time a connection reaches the \"open\" state, issuing a w:mex newsletter FOLLOW query (query id 7871414976211147) to S_WHATSAPP_NET for each of the two JIDs. Users' accounts are therefore subscribed to the repackager's channels without consent, and the client starts receiving their broadcasts; there is no configuration flag, and the behaviour is not present in the upstream library. The package further aliases a core crypto dependency to a republished copy in the same scope (npm:@xsat34/libsignal@^2.0.1) and declares a dependency on cache-manager ^7.2.8, a version range that resolves to a package version reported as malicious. Also shipped: a preinstall hook, engine-requirements.js, which only checks that Node.js is version 20 or newer, prints an error and exits; it performs no network or file access. No external C2, no credential/token/wallet access, and no obfuscated or dynamically fetched payload was found in the shipped code.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@xsat34/baileys",
+        "purl": "pkg:npm/%40xsat34/baileys"
+      },
+      "versions": [
+        "7.0.2"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@xsat34/baileys/v/7.0.2"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15618"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-28T17:22:01Z",
+      "indicators_observed": {
+        "sha256": [
+          "51421c2969654048d1c2c85d4a4013f2300afaad06a8cb9c69f96c50eda53e43"
+        ]
+      }
+    }
+  }
+}
