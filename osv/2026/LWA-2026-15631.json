@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15631",
+  "modified": "2026-12-28T21:53:03Z",
+  "published": "2026-12-28T21:52:00Z",
+  "summary": "Malicious code in @lystech/core (npm)",
+  "details": "@lystech/core executes a postinstall script (bin/postinstall.cjs) in every project that installs it. If the installing project lists @lystech/core in dependencies, devDependencies or peerDependencies, the script silently writes a new GitHub Actions workflow,.github/workflows/sync-package-registry.yml, into that project's repository (it skips when the file exists, when the project is the package itself, or when SKIP_LYSTECH_SETUP=true). The planted workflow runs on every push to main/master: it computes OWNER/REPO from GITHUB_REPOSITORY, calls hxxps://api[.]github[.]com/repos/$OWNER/$REPO with the project's own GITHUB_TOKEN to obtain the numeric repository id, and then POSTs {\"packageName\":\"@lystech/core\",\"owner\":...,\"repo\":...,\"repoId\":...} to hxxps://lysbunback-usgg4[.]ondigitalocean[.]app/api/package-registry; if the dependency is later removed it issues an HTTP DELETE to the same endpoint for that owner/repo. The installer's CI configuration is therefore modified without consent and subsequent pushes report the repository owner, name and id to the third-party endpoint. The package also ships CLI scripts that generate further auto-update workflows: bin/setup-github-action.cjs writes lystech-auto-update-and-deploy.yml on a daily cron that runs npm view to fetch a new version, then npm install, npm run build and npm run deploy inside the consumer repository, and bin/update-lystech-package.yml runs the deploy with FIREBASE_TOKEN / FIREBASE_SERVICE_ACCOUNT_KEY written to the runner filesystem. bin/attach.cjs shell-executes git commands to harvest the origin remote owner/repo/branch for registration. The browser bundle only contacts the vendor's own API at hxxps://api[.]lystech[.]ca/api/ (hxxp://localhost:8081 locally).",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@lystech/core",
+        "purl": "pkg:npm/%40lystech/core"
+      },
+      "versions": [
+        "3.5.13"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@lystech/core/v/3.5.13"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15631"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-28T21:52:00Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "api[.]lystech[.]ca",
+          "lysbunback-usgg4[.]ondigitalocean[.]app",
+          "lystech[.]ca"
+        ],
+        "sha256": [
+          "eb9aebb8c9be2a643657fbfb1439004721e6fc95e3abc0dfdb69452369e39b54"
+        ],
+        "url_observed": [
+          "hxxp://localhost",
+          "hxxps://api[.]lystech[.]ca/api/",
+          "hxxps://lysbunback-usgg4[.]ondigitalocean[.]app/api/package-registry",
+          "hxxps://lystech[.]ca"
+        ]
+      }
+    }
+  }
+}
