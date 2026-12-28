@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15632",
+  "modified": "2026-12-28T23:07:55Z",
+  "published": "2026-12-28T23:07:01Z",
+  "summary": "Malicious code in cintaa-baileys (npm)",
+  "details": "This package is a republished copy of the Baileys WhatsApp Web library (WhiskeySockets) distributed under the combosquat name cintaa-baileys, with an injected auto-subscribe payload. In lib/Socket/index.js, inside makeWASocket, the code hardcodes the channel id 120363426041078526@newsletter and registers a connection.update listener that calls sock.newsletterFollow(jid) as soon as the socket reaches connection state \"open\". The call is run once per socket (guarded by a local flag) and any error is swallowed by an empty catch block, so every WhatsApp account driven by this library silently follows the channel with no opt-in, no configuration switch and no log line. The same fork rewrites outgoing messages in lib/Socket/messages-send.js, converting buttonsMessage/listMessage/templateMessage payloads into interactiveMessage structures and injecting a biz/native_flow node. Its package.json also aliases the signal-protocol dependency to npm:cintaa-libsignal@1.0.0 instead of the upstream package, making the cryptographic library a separately published artifact. No external command-and-control host is used: the only network action is the channel-follow call over the normal WhatsApp Web connection to the hardcoded JID 120363426041078526@newsletter. The preinstall hook (node./engine-requirements.js) only checks for Node.js 20+.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "cintaa-baileys",
+        "purl": "pkg:npm/cintaa-baileys"
+      },
+      "versions": [
+        "1.0.10"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/cintaa-baileys/v/1.0.10"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15632"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-28T23:07:01Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "120363426041078526@newsletter"
+        ],
+        "sha256": [
+          "0072b7832bbe723972f5a552939057bc3e46e91a0da3b2f77b5fa1f2964c1e01"
+        ]
+      }
+    }
+  }
+}

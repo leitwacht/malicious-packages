@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15633",
+  "modified": "2026-12-28T23:08:47Z",
+  "published": "2026-12-28T23:07:23Z",
+  "summary": "Malicious code in cintaa-baileys (npm)",
+  "details": "This package is a tampered fork of the Baileys WhatsApp Web library: it ships upstream's README, license, author field and documentation while its own published source has been modified to control user accounts. Silent channel enrolment: in lib/Socket/index.js, makeWASocket() registers a connection.update handler that fires once on the first connection.open and calls newsletterFollow() with a hardcoded channel JID, 120363426041078526@newsletter. Any application built on this package therefore subscribes the operator's WhatsApp account to that channel without asking, giving the channel owner a broadcast audience of every installer. The call's failure is swallowed, and the behaviour is not configurable or documented. Swapped cryptography dependency: package.json replaces the upstream signal-protocol implementation with an aliased dependency, \"libsignal\": \"npm:cintaa-libsignal@1.0.0\", published under the same account, so the session/encryption layer is supplied by a different package than the one the upstream project uses. Modified outbound messages: lib/Socket/messages-send.js contains injected rewriting between roughly lines 1040 and 1251 (\"cintaa-baileys v3 final-core\") that auto-converts buttonsMessage, listMessage and templateMessage into interactive messages and injects biz/native_flow nodes, driven by undocumented magic properties __noSelfSync, __cstoken, __isSecret and __isProtected that alter outgoing message context. No network IOC: the package contacts no destination other than WhatsApp itself (web[.]whatsapp[.]com over WebSocket, plus media upload/preview fetches). The abuse channel is the hardcoded newsletter JID 120363426041078526@newsletter. The preinstall script engine-requirements.js is only a Node \u003e= 20 version check.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "cintaa-baileys",
+        "purl": "pkg:npm/cintaa-baileys"
+      },
+      "versions": [
+        "3.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/cintaa-baileys/v/3.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15633"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-28T23:07:23Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "d3eacb7b0896e24e81b12c704a2dccb7a3df0d5c6af48625df8236df3a785755"
+        ],
+        "url_observed": [
+          "120363426041078526@newsletter"
+        ]
+      }
+    }
+  }
+}
