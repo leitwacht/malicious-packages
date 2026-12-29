@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15645",
+  "aliases": [
+    "MAL-2026-22454"
+  ],
+  "modified": "2026-12-29T20:41:43Z",
+  "published": "2026-12-29T20:37:56Z",
+  "summary": "Potentially-unwanted package (riskware): @lendtod/baileys (npm)",
+  "details": "This package is a fork of the baileys WhatsApp Web library published under a different npm scope which, in addition to the library APIs, silently subscribes the connected WhatsApp account to a hardcoded list of channels. lib/Socket/newsletter.js contains 62 hardcoded channel JIDs in the form '120363xxxxxxxxx@newsletter' and a module-level timer that fires 150 seconds after the module is loaded, then issues a newsletter FOLLOW query (QueryIds.FOLLOW = 7871414976211147) for each of the 62 JIDs in sequence, throttled to one every 5 seconds. There is no user consent, configuration flag or logging of this loop; the same file separately exposes the normal opt-in newsletterFollow API. The only lifecycle hook, preinstall: \"node./engine-requirements.js\", merely checks that the Node major version is 20 or higher. No credentials, environment variables, wallet data or files are read and no external callback host is contacted; the effect is confined to using the installer's WhatsApp account to follow 62 channel JIDs.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@lendtod/baileys",
+        "purl": "pkg:npm/%40lendtod/baileys"
+      },
+      "versions": [
+        "0.1.5"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@lendtod/baileys/v/0.1.5"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "pua",
+      "first_seen_at": "2026-12-29T20:37:56Z",
+      "indicators_observed": {
+        "sha256": [
+          "39c733c277aeaef9180b9e2452168cc2e873f03df1785e8afe0b1af5cd23cd22"
+        ]
+      }
+    }
+  }
+}

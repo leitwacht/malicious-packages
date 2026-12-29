@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15644",
+  "aliases": [
+    "MAL-2026-22453"
+  ],
+  "modified": "2026-12-29T20:41:54Z",
+  "published": "2026-12-29T20:37:27Z",
+  "summary": "Malicious code in @lendofficial/baileys (npm)",
+  "details": "This package is a modified fork of the Baileys WhatsApp Web library published under a different scope than the upstream project, with hidden channel-subscription logic added. In lib/Socket/newsletter.js it defines three hardcoded WhatsApp channel JIDs — 120363429884981859@newsletter, 120363432532824145@newsletter and 120363416342462552@newsletter — and starts an unconditional setTimeout with a 150000 ms delay inside the socket factory; 150 seconds after any client connects, it issues w:mex FOLLOW queries for each of the three channels, 5 seconds apart, so every WhatsApp account that uses the library is silently enrolled as a follower without any caller action. The follow calls are made directly rather than through the library's own newsletterFollow API, so a caller cannot see, disable or override them. lib/Socket/luxu.js additionally hardcodes channel JIDs used to populate forwardedNewsletterMessageInfo metadata on outgoing messages. There is no credential, token, environment-variable or file exfiltration: the package reads no environment variables and contacts only WhatsApp endpoints (web[.]whatsapp[.]com, graph[.]whatsapp[.]com, acs[.]whatsapp[.]com). Its preinstall hook (engine-requirements.js) only checks that Node.js is version 20 or newer. IOCs: the hardcoded channel JIDs listed above.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@lendofficial/baileys",
+        "purl": "pkg:npm/%40lendofficial/baileys"
+      },
+      "versions": [
+        "0.1.1"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@lendofficial/baileys/v/0.1.1"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15644"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-29T20:37:27Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "acs[.]whatsapp[.]com",
+          "graph[.]whatsapp[.]com",
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "869be58858e1edf5a4802698565d807e6dc7340c8d8e2d0da92e84cdaebd24d9"
+        ]
+      }
+    }
+  }
+}
