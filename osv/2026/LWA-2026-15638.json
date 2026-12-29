@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15638",
+  "modified": "2026-12-29T02:52:35Z",
+  "published": "2026-12-29T02:52:00Z",
+  "summary": "Malicious code in pixel-shell-assets-c5ee22 (npm)",
+  "details": "pixel-shell-assets-c5ee22@1.0.0 is not an asset library but a Solana wallet-drainer bundle disguised as a wallet-extension popup. package.json declares no scripts or binaries; the payload is delivered by loading the bundled page. data.js seeds two DOM elements: #popup-config-data, set to an encrypted base64url config blob, and #popup-wallets-data, set to a wallet catalog including Phantom and Zerion. whitelist-bootstrap.js reads the config element, decrypts it via decodeClientData() into packedConfig, and opens a WebSocket session to the relay URL contained in that blob, authenticating with a generated client keypair, a server public key, an HMAC key, a JWT and a referrer string; all traffic is sealed with the bundled NaCl-style x25519/hsalsa20/secretbox implementation (boxSeal/boxOpen). app.js implements requestDrainBatch(startIndex, host), which decodes transactions received over the relay and submits them to the wallet adapter's signAndSendTransaction for the victim's approval, and buildSimulationBypassTransactions()/buildSimulationBypassFillers()/shouldPadSimulationBypass(), which pad that transaction list with zero-value filler transfers so wallet simulation previews do not reveal the balance change. Both large bundles are heavily obfuscated with rotating string tables, per-function decoders and new Function()-based bootstrap, hiding the routing logic. The relay host, server public key and transaction targets are not present in plaintext anywhere in the package — they exist only inside the encrypted config blob in data.js, so there is no static network IOC to block; detection must rely on the bundled file hashes and the wallet-extension popup impersonation.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "pixel-shell-assets-c5ee22",
+        "purl": "pkg:npm/pixel-shell-assets-c5ee22"
+      },
+      "versions": [
+        "1.0.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/pixel-shell-assets-c5ee22/v/1.0.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15638"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-29T02:52:00Z",
+      "indicators_observed": {
+        "sha256": [
+          "92c72d4342a9281cf75fcf2d72af9ba0afdf23c34ea494d54157fffb1a236a10"
+        ]
+      }
+    }
+  }
+}
