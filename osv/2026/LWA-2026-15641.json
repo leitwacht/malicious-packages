@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15641",
+  "modified": "2026-12-29T10:39:40Z",
+  "published": "2026-12-29T10:37:00Z",
+  "summary": "Malicious code in @pasqua-dev/baileys (npm)",
+  "details": "A fork of the Baileys WhatsApp Web library published under the @pasqua-dev scope, containing an abusive payload engine and anti-detection tooling. lib/Utils/bug-payloads.js (\"PASQUA BUG PAYLOAD ENGINE v2\") builds malformed WhatsApp stanzas meant to crash or freeze the recipient's chat client, exposed through sock.sendBugPayload(): 1500-level nested group/text tag trees, 1024 null-byte injections interleaved with bidi characters, a ~50k zero-width and RTL-override flood, 16 MB invisible-separator message bodies, 2048 phantom device entries with oversized identity keys, self-referencing stanza trees that trap naive decoders in an infinite walk, poisoned group participant lists (\"groupcrash\"), and a delayed \"timebomb\" payload that fires when the victim reopens the chat. lib/antiban.cjs implements evasion of WhatsApp's spam controls: a ContentVariator that injects zero-width characters and synonym substitutions into outgoing text, a 1000-entry retry queue with escalating backoff and a per-second drain timer, and an alert module that POSTs risk statistics to webhook, Telegram and Discord URLs read from the user's configuration. Its preinstall hook runs node./engine-requirements.js, which only parses the Node major version and exits below 20. No hardcoded command-and-control host or exfiltration endpoint is present in the tree, so there is no network indicator to block from this package itself. A fork of the Baileys WhatsApp Web library published under the @pasqua-dev scope whose package.json declares \"cache-manager\": \"^7.2.8\", a range satisfied by cache-manager@7.2.10, a release that contains malicious code. Any install of this package resolves that range and pulls the malicious code into the consumer's node_modules; the package's own preinstall hook (node./engine-requirements.js) only parses the Node major version and exits below 20. Alongside the malicious dependency, the tarball ships abuse tooling. lib/Utils/bug-payloads.js (\"PASQUA BUG PAYLOAD ENGINE v2\") constructs malformed WhatsApp stanzas exposed through sock.sendBugPayload() that are meant to crash or freeze the recipient's chat client: 1500-level nested group/text tag trees, 1024 null-byte injections interleaved with bidi characters, a ~50k zero-width and RTL-override flood, 16 MB invisible-separator bodies, 2048 phantom device entries with oversized identity keys, self-referencing trees that trap naive decoders in an infinite walk, poisoned group participant lists (\"groupcrash\"), and a delayed \"timebomb\" that fires when the victim reopens the chat. lib/antiban.cjs adds zero-width and synonym mutation of outgoing text plus a retry queue designed to defeat WhatsApp's spam controls, and posts alert statistics to webhook, Telegram and Discord URLs read from the user's configuration. No hardcoded command-and-control host or exfiltration endpoint is present in the tree.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@pasqua-dev/baileys",
+        "purl": "pkg:npm/%40pasqua-dev/baileys"
+      },
+      "versions": [
+        "2.1.1"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@pasqua-dev/baileys/v/2.1.1"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15641"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-29T10:37:00Z",
+      "indicators_observed": {
+        "sha256": [
+          "bf68f68c20f3037a31ada5bb58a32b744e760c0079dbe1a76456f07ba2b5ee75"
+        ]
+      }
+    }
+  }
+}
