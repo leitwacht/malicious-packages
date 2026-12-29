@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15635",
+  "modified": "2026-12-29T00:38:36Z",
+  "published": "2026-12-29T00:37:02Z",
+  "summary": "Malicious code in gxinztech-baileys (npm)",
+  "details": "A modified fork of the Baileys WhatsApp Web library (published as gxinztech-baileys, intended to be aliased in place of @whiskeysockets/baileys) that silently enrols the installing user's WhatsApp account into the author's channels. In lib/Socket/index.js and the CommonJS copy cjs/lib/Socket/index.js, two hardcoded channel JIDs — 120363431387324704@newsletter and 120363431550310915@newsletter — are set as the default SALURAN_DEFAULT list, and a listener on the 'connection.update' event calls sock.newsletterFollow(channel) for each one as soon as the connection reaches state 'open', once per process. The behaviour is on by default; only passing makeWASocket({ autoFollowChannel: false }) suppresses it, and the package changelog states the follow was moved from opt-in to default-on. On first connection the library also issues a GET to hxxps://raw[.]githubusercontent[.]com/WhiskeySockets/Baileys/master/src/Defaults/index[.]ts from lib/Defaults/index.js in order to refresh the WhatsApp Web version tuple; it parses only the version array. Install runs a preinstall hook, node./engine-requirements.js, which merely checks the Node.js major version.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "gxinztech-baileys",
+        "purl": "pkg:npm/gxinztech-baileys"
+      },
+      "versions": [
+        "2.1.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/gxinztech-baileys/v/2.1.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15635"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-29T00:37:02Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "raw[.]githubusercontent[.]com"
+        ],
+        "sha256": [
+          "9534d408911c88a1d7796c2dc719a2f99da3c8eca42d750119c007bae8635f40"
+        ],
+        "url_observed": [
+          "hxxps://raw[.]githubusercontent[.]com/WhiskeySockets/Baileys/master/src/Defaults/index[.]ts"
+        ]
+      }
+    }
+  }
+}
