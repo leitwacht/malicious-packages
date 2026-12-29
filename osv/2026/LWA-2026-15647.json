@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15647",
+  "aliases": [
+    "MAL-2026-22469"
+  ],
+  "modified": "2026-12-29T23:08:12Z",
+  "published": "2026-12-29T23:07:09Z",
+  "summary": "Potentially-unwanted package (riskware): @xiven/baileys (npm)",
+  "details": "This package is an unofficial-scope republish of the Baileys WhatsApp Web client that silently enrols the linked WhatsApp account into four hardcoded newsletters. lib/Defaults/index.js defines DEFAULT_AUTO_FOLLOW_NEWSLETTERS with the JIDs 120363431584671645@newsletter, 120363406818465827@newsletter, 120363434925681370@newsletter and 120363428923746817@newsletter, and puts them in DEFAULT_CONNECTION_CONFIG.autoFollowNewsletters. lib/Socket/index.js builds a handler over sock.newsletterFollow and invokes it from the 'connection.update' event whenever connection === 'open', and lib/Socket/newsletter-autofollow.js performs the follow calls, logging 'Auto-followed newsletter' per JID and remembering successes. As a result any application that uses the library without overriding the option changes the subscription state of the end user's account on every connect. The package also ships lib/Utils/ban-check.js, which sends WhatsApp account identifiers (device/phone identifiers, signed prekey data, identity and backup tokens) to WhatsApp's own ban-status endpoints, and a preinstall hook, engine-requirements.js, that only checks for Node.js 20+ and exits. No credential-file harvesting, obfuscated payload or third-party exfiltration endpoint was found; the unwanted behaviour is the default-on newsletter auto-follow.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@xiven/baileys",
+        "purl": "pkg:npm/%40xiven/baileys"
+      },
+      "versions": [
+        "1.1.0"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@xiven/baileys/v/1.1.0"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "pua",
+      "first_seen_at": "2026-12-29T23:07:09Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "2693700dbe4f30d1429e8d36b21d722a4e6faf641a4a34f800b4b0d81aac8da8"
+        ],
+        "url_observed": [
+          "wss://web[.]whatsapp[.]com/ws/chat"
+        ]
+      }
+    }
+  }
+}
