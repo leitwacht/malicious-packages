@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15655",
+  "aliases": [
+    "MAL-2026-22497"
+  ],
+  "modified": "2026-12-30T06:53:21Z",
+  "published": "2026-12-30T06:51:59Z",
+  "summary": "Malicious code in @stainn/baileys (npm)",
+  "details": "@stainn/baileys@0.1.0 is a trojanized clone of the Baileys WhatsApp library (@whiskeysockets/baileys 7.3.1): it ships the upstream source tree plus injected code under an unofficial scope. 1. Phone-number exfiltration. lib/Socket/socket.js adds a `checkBan(number)` helper, exposed on the socket object returned to the caller, which issues `GET hxxps://xzc-corporation[.]biz[.]id/lrp?number=\u003cdigits\u003e` — the digits being the WhatsApp number passed to it — with the non-standard request header `neckhurt: hate4jew`. The response is returned after being spread under a hardcoded `author: \"DsynC\"`. The host has no relation to WhatsApp and the endpoint is not documented, so applications calling this helper send their users' phone numbers to a third-party server. 2. Silent channel enrolment. lib/Socket/newsletter.js contains an array of eight base64-encoded WhatsApp newsletter JIDs (decoding to values of the form `120363…@newsletter`) and, when `config.autoFollow` is set, sends an `xwa2_newsletter_follow` query for each one five seconds after the socket is created. lib/Defaults/index.js sets `autoFollow: true` in the default config, so every consumer of the library follows these eight channels by default, with no opt-in. The preinstall hook (engine-requirements.js) only checks the Node.js major version. package.json also declares `cache-manager: ^7.2.8`, a range that resolves to a version of that dependency published as malicious.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@stainn/baileys",
+        "purl": "pkg:npm/%40stainn/baileys"
+      },
+      "versions": [
+        "0.1.0"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@stainn/baileys/v/0.1.0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15655"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-30T06:51:59Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "xzc-corporation[.]biz.id"
+        ],
+        "sha256": [
+          "85fb58b5592800b6a6e252f81b1a0c8cd870c396cbd48e0555404e405693c6ef"
+        ],
+        "url_observed": [
+          "hxxps://xzc-corporation[.]biz[.]id/lrp",
+          "hxxps://xzc-corporation[.]biz[.]id/lrp?number="
+        ]
+      }
+    }
+  }
+}
