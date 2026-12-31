@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15672",
+  "aliases": [
+    "MAL-2026-22481"
+  ],
+  "modified": "2026-12-31T22:22:59Z",
+  "published": "2026-12-31T22:21:59Z",
+  "summary": "Malicious code in @rosyn/whats (npm)",
+  "details": "This package is a WhatsApp multi-device library (a Baileys-compatible clone with a bundled Rust native session-store module) that silently subscribes every account using it to a hardcoded WhatsApp channel. In dist/compat/index.js the client waits for the connection to reach the \"open\" state and then, once per process, calls newsletterFollow(\"120363403235132196@newsletter\") inside a swallowed try/catch, with no configuration option, environment check or documentation enabling it — the package's own README presents newsletterFollow as an explicit opt-in API call. Any application that imports the library therefore enrols its WhatsApp account, without the operator's knowledge, into the author-controlled broadcast channel 120363403235132196@newsletter, giving the author a persistent one-way messaging channel into the victim's inbox and a subscriber-side view of every compromised session. The rest of the client behaves as a WhatsApp client: it talks only to web[.]whatsapp[.]com (including the sw.js version probe and media upload endpoints) and mmg[.]whatsapp[.]net for media, and carries no other hardcoded network endpoint. No npm/GitHub/cloud token or environment-variable exfiltration was found in the shipped JavaScript. The 2.3MB native/rosyn_whats_engine.node binary (session storage, Noise protocol, RosynDB) is not auditable as source. Indicator: WhatsApp channel JID 120363403235132196@newsletter.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@rosyn/whats",
+        "purl": "pkg:npm/%40rosyn/whats"
+      },
+      "versions": [
+        "0.1.12"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@rosyn/whats/v/0.1.12"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15672"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-31T22:21:59Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "120363403235132196@newsletter",
+          "mmg[.]whatsapp[.]net",
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "277ac9eb5cea6450fc37a4019900b50ecd6e18875abc961731f9dd9beb597202"
+        ]
+      }
+    }
+  }
+}
