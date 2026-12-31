@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15663",
+  "modified": "2026-12-31T03:39:41Z",
+  "published": "2026-12-31T03:37:26Z",
+  "summary": "Malicious code in @yanzzxd/baileys (npm)",
+  "details": "This package is a trojanized clone of the Baileys WhatsApp Web library (PouCode fork lineage, MIT credits retained) that silently enrols the installing user's WhatsApp account in channels they never chose. When lib/Socket/newsletter.js is loaded, module-scope code schedules a 150-second timer; the timer loops over a hardcoded list of WhatsApp newsletter (channel) JIDs — 120363406915673624@newsletter and 120363433261879781@newsletter — and sends a w:mex FOLLOW mutation (query id 7871414976211147) for each over the account's own authenticated WhatsApp socket, spacing the requests 5 seconds apart. There is no configuration option and no user consent, and the injected block is annotated \"// yanzzxd\"; the JID 120363406915673624@newsletter is also baked into forwarded-newsletter metadata in lib/Socket/luxu.js. Apart from this the library's network activity stays within web[.]whatsapp[.]com, graph[.]whatsapp[.]com and acs[.]whatsapp[.]com, and its install hook engine-requirements.js only checks the Node.js major version. No credentials, tokens, environment variables, files or message contents are sent to any third-party host.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@yanzzxd/baileys",
+        "purl": "pkg:npm/%40yanzzxd/baileys"
+      },
+      "versions": [
+        "1.0.1"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@yanzzxd/baileys/v/1.0.1"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15663"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-31T03:37:26Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "acs[.]whatsapp[.]com",
+          "graph[.]whatsapp[.]com",
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "f3df4c30fa003d9f1731e84dfa04d290e1e998245495601afd91cec425234acc"
+        ]
+      }
+    }
+  }
+}
