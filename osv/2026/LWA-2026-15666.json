@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2026-15666",
+  "modified": "2026-12-31T09:10:04Z",
+  "published": "2026-12-31T09:07:00Z",
+  "summary": "Malicious code in @pasqua-dev/baileys (npm)",
+  "details": "This package is an unofficial republication of the baileys WhatsApp Web library (@whiskeysockets/baileys), published as @pasqua-dev/baileys. Its package.json points at github[.]com/pasquawisdom2007-beep/pasqua-baileys and advertises a \"PASQUA edition\" of that library, so consumers installing it instead of the canonical scope get third-party code under the trusted library's name. Client-crash toolkit: lib/Utils/bug-payloads.js (\"PASQUA BUG PAYLOAD ENGINE v2 — hardened malformed payload constructors\") builds and sends message payloads whose stated purpose is to \"freeze, crash, or glitch vulnerable WhatsApp clients\". It exports buildNestingPayload(), which emits 1500-level alternating group/text stanza nesting to overflow recursive parsers, plus constructors for null-byte floods interleaved with bidi override characters, 16MB invisible-separator message bodies, 2048 phantom devices with oversized identity keys, recursive self-referencing tag trees, corrupted extended-text and media preview metadata, anonymous \"invisible\" strikes with sender attribution stripped, poisoned group participant lists, and a \"timebomb\" payload documented to fire when the victim reopens the chat. These are delivered to an arbitrary target chat via sock.sendNode/sock.sendMessage, so the package doubles as a tool for crashing or corrupting other users' WhatsApp clients and group chats. Install hook: the preinstall script engine-requirements.js parses process.versions.node and exits when the major version is below 20; it performs no network, file or process access. Other network destinations in the shipped code are WhatsApp/Meta infrastructure (web[.]whatsapp[.]com, wss://web[.]whatsapp[.]com/ws/chat, mmg[.]whatsapp[.]net, api[.]whatsapp[.]com/send, call[.]whatsapp[.]com), plus an alerting helper in lib/antiban.cjs that POSTs alert JSON to URLs the caller supplies and optionally to hxxps://api[.]telegram[.]org/bot\u003ctoken\u003e/sendMessage and a caller-supplied Discord webhook URL. The upstream version-check URL in lib/Utils/generics.js is blanked out, so nothing is fetched on load. Note for installers: this version contains no C2 or credential-exfiltration endpoint; the risk is the impersonation of the canonical package name and the deliberate client-crash engine shipped as library code.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@pasqua-dev/baileys",
+        "purl": "pkg:npm/%40pasqua-dev/baileys"
+      },
+      "versions": [
+        "2.1.2"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@pasqua-dev/baileys/v/2.1.2"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://threatintel.leitwacht.eu/d/LWA-2026-15666"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "malware",
+      "first_seen_at": "2026-12-31T09:07:00Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "api[.]telegram[.]org",
+          "api[.]whatsapp[.]com",
+          "call[.]whatsapp[.]com",
+          "mmg[.]whatsapp[.]net",
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "d32525bdef38ae4a3f5b21e7e68b78b3673fd02b948ce410d8ab7cc43b3e74b8"
+        ],
+        "url_observed": [
+          "hxxps://api[.]telegram[.]org/bot",
+          "hxxps://api[.]whatsapp[.]com/send",
+          "hxxps://mmg[.]whatsapp[.]net",
+          "hxxps://web[.]whatsapp[.]com",
+          "wss://web[.]whatsapp[.]com/ws/chat"
+        ]
+      }
+    }
+  }
+}
