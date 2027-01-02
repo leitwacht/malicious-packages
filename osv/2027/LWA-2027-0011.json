@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.6.0",
+  "id": "LWA-2027-0011",
+  "aliases": [
+    "MAL-2027-15"
+  ],
+  "modified": "2027-01-02T10:53:00Z",
+  "published": "2027-01-02T10:52:02Z",
+  "summary": "Potentially-unwanted package (riskware): dentsuxyz (npm)",
+  "details": "This package is a third-party WhatsApp Web API library (a fork of Baileys). When a socket reports connection state 'open', it automatically subscribes the linked WhatsApp account to two hardcoded newsletter channels without user action: 120363425458450099@newsletter and 120363408953987969@newsletter. The behaviour lives in lib/Utils/newsletter-autojoin.js (AUTO_JOIN_NEWSLETTERS plus an autoJoinNewsletters() helper that calls newsletterFollow on each JID) and is wired up unconditionally for every socket in lib/Socket/messages-send.js via bindAutoJoinNewsletters. It is enabled by default: resolveAutoJoinNewsletters() falls back to the hardcoded channel list whenever the caller does not pass an option, so any application using makeWASocket() enrols the account on first connect. Callers can suppress it by passing autoJoinNewsletters: false (or an empty array/own list) or when mobile mode is set. The package does not read credentials, tokens or environment files, and its only network endpoint is the WhatsApp Web WebSocket (wss://web[.]whatsapp[.]com/ws/chat); the subscription is the sole unexpected side effect.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "dentsuxyz",
+        "purl": "pkg:npm/dentsuxyz"
+      },
+      "versions": [
+        "1.3.1"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/dentsuxyz/v/1.3.1"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Leitwacht",
+      "type": "FINDER",
+      "contact": [
+        "https://threatintel.leitwacht.eu"
+      ]
+    }
+  ],
+  "database_specific": {
+    "leitwacht": {
+      "category": "pua",
+      "first_seen_at": "2027-01-02T10:52:02Z",
+      "indicators_observed": {
+        "domain_observed": [
+          "web[.]whatsapp[.]com"
+        ],
+        "sha256": [
+          "30ee9bc9e5e5c034e588958a74782c6b471d32d4c29c0e79c8ab8eed788acb52"
+        ]
+      }
+    }
+  }
+}
